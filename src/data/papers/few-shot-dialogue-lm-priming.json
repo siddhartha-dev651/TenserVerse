@@ -1,0 +1,161 @@
+{
+  "id": "paper-few-shot-dialogue-2020",
+  "title": "Language Models as Few-Shot Learners for Task-Oriented Dialogue Systems (LM Priming)",
+  "slug": "few-shot-dialogue-lm-priming",
+  "category": "Prompt Engineering, Few-Shot LLMs & AI Assistants",
+  "level": "beginner-to-advanced",
+  "readTime": "6 min read",
+  "model3dSlot": "/models/waiter-robot.glb",
+  "scene3dComponent": "AttentionBeams3D",
+  "prestige": {
+    "year": 2020,
+    "authors": "Andrea Madotto, Zihan Liu, Zhaojiang Lin, and Pascale Fung",
+    "lab": "Center for Artificial Intelligence Research (CAIRE), HKUST",
+    "venue": "arXiv:2008.06239v2 (Aug 2020)",
+    "sourceNote": "Directly converted from Madotto et al. (HKUST, 2020), evaluating GPT-2 priming across NLU, DST, ACT, and NLG.",
+    "whyThisPaperIsLegendary": "Before prompt engineering became a mainstream developer skill, smart assistants like Alexa and Siri required 4 separately trained, expensive models with hundreds of human-labeled examples. This paper systematically tested 'LM Priming' (zero-weight-update few-shot prompting) on all four assistant modules—revealing both the magic of single-model prompting and the exact limits (context length and latency) that modern LLMs had to overcome.",
+    "modernAppsPoweredByIt": [
+      "Voice Assistants (Alexa, Siri, Google Assistant)",
+      "Customer Support & Booking AI Agents",
+      "Few-Shot Prompt Engineering in APIs",
+      "Intent & Structured Slot Extraction Pipelines"
+    ]
+  },
+  "levels": {
+    "beginner": {
+      "hinglish": {
+        "hook": "Agar aap kisi naye helper ko sirf 2 examples dikhao—'turn on the light -> light_on' aur 'turn off the light -> light_off'—aur phir kaho 'light on, please ->', toh wo turant 'light_on' bol dega! Bina kisi lambi training ke sirf examples dikha kar AI ko kaam sikhana hi 'Few-Shot Priming' hai.",
+        "problemBefore": "Alexa ya Siri jaise assistants ke 4 alag hisse hote hain (NLU, DST, Policy/ACT, NLG). Har hisse ke liye hazaaron sentences experts se tag karwana aur alag-alag models fine-tune karna bahut mehenga aur slow tha.",
+        "coreIdea": "Authors ne bina ek bhi model weight update kiye, sirf GPT-2 ke prompt mein 1 se 20 examples (prefixes) daal kar saare 4 assistant tasks karwaye. Ek hi model ne bina fine-tuning ke intent pehchanna, details nikalna (slot-filling), aur reply likhna (NLG) shuru kar diya!",
+        "realWorldUse": "Aaj jab aap apni web ya Android app mein Gemini/OpenAI API ko 3–5 examples dekar JSON ya structured intent nikalwati hain, toh aap exact yahi 'LM Priming' technique use kar rahi hoti hain."
+      },
+      "english": {
+        "hook": "Show an AI just two quick examples—'turn on the light -> light_on' and 'turn off the light -> light_off'—then type 'light on, please ->', and it immediately completes 'light_on'. Teaching an AI on the fly using prompt examples instead of retraining is called Few-Shot Priming.",
+        "problemBefore": "Task-oriented assistants like Alexa and Siri rely on four separate modules (NLU, Dialogue State Tracking, Policy/Speech-Act, and Natural Language Generation), each requiring expensive human annotation and dedicated fine-tuned models.",
+        "coreIdea": "Inspired by GPT-3, the authors benchmarked GPT-2 (117M, 762M, 1.54B) using zero-gradient prompt priming across all four dialogue tasks. Using three prefix templates (Binary, Value-based, and Generative), a single frozen model performed multiple assistant tasks simultaneously.",
+        "realWorldUse": "This early study laid out the exact practical blueprint—and warning signs—for modern few-shot prompt engineering, intent routing, and structured slot extraction inside AI agents."
+      }
+    },
+    "intermediate": {
+      "hinglish": {
+        "architectureSummary": "Task-oriented dialogue ke 4 modules: **NLU** (Intent + Slot-Filling), **DST** (multi-turn conversation state track karna), **ACT** (next speech-act detect karna, jaise INFORM/REQUEST), aur **NLG** (structured data ko natural sentence mein bolna). Inke liye 3 prompt prefix styles banaye gaye: Binary (True/False), Value-based (`slot = value` ya `None`), aur Generative (`input -> sentence`).",
+        "practicalIntuition": "Sabse important practical lesson: Binary aur Value-based priming mein agar 10 classes ya slots hain, toh AI ko 10 alag API/forward calls karni padti hain—jo slow hota hai. Aur GPT-2 ka 1024-token context limit max 15–20 shots hi fit karne deta tha!"
+      },
+      "english": {
+        "architectureSummary": "Evaluates frozen GPT-2 Small (117M), Large (762M), and XL (1.54B) on a single NVIDIA 1080Ti across SNIPS (NLU), MultiWOZ (DST & ACT), and FewShotWOZ (NLG). Three prompt prefix patterns drive inference with zero weight updates: Binary prefixes for classification, Value-based prefixes for slot extraction, and Generative prefixes for natural language responses.",
+        "practicalIntuition": "While priming matched or beat weaker fine-tuned baselines on NLU, ACT, and NLG using far fewer examples, it struggled badly on multi-turn Dialogue State Tracking (DST) and exposed two production bottlenecks: per-slot forward-pass latency and strict 1024-token context ceilings."
+      },
+      "architectureSteps": [
+        "1. Define the 4 dialogue system tasks: NLU (Intent + Slot-Filling), DST (multi-turn slot dictionary M_t), ACT (multi-label speech-act detection), and NLG (act + slots -> utterance).",
+        "2. Construct fixed few-shot prompt prefixes without updating any model parameters (no backpropagation or task-specific weights).",
+        "3. Use Binary prefixes (X_i -> True / False) for Intent & ACT, running n separate forward passes for n classes.",
+        "4. Use Value-based prefixes (X_i -> s = v_i or None) for Slot-Filling & DST, running n forward passes for n slots.",
+        "5. Use Generative prefixes (X_1 -> Y_1 ... X ->) for NLG to synthesize fluent natural-language replies."
+      ],
+      "apiAndVectorLink": "Directly connects to Track 2 (Prompt Engineering & APIs) and Track 4 (AI Agents): this paper explains why modern LLM APIs introduced Structured Outputs / JSON Mode and 128k–1M+ context windows—specifically to eliminate GPT-2's 1024-token shot cap and expensive n-pass slot looping.",
+      "keyBenchmarks": [
+        "NLU Slot-Filling (SNIPS, CoNLL F1): 15-shot GPT-2 XL reached 55.19 F1 (beating the 20-shot fine-tuned CT baseline at ~53.7, though below 20-shot Coach at ~63.1).",
+        "NLU Intent Recognition (SNIPS): 10-shot GPT-2 XL jumped from 17.0% (1-shot) to 73.0% Accuracy (vs 10-shot fine-tuned RoBERTa at ~82%).",
+        "Speech-Act Detection (MultiWOZ): 10-shot GPT-2 Large hit 83.58 Micro-F1—nearly matching 500-shot fine-tuned BERT (~84%), while unexpectedly beating GPT-2 XL (75.41).",
+        "DST & NLG (MultiWOZ / FewShotWOZ): DST Joint Accuracy stayed low (3.5% for 15-shot GPT-2 Large vs ~10.3% for 500-shot ToD-BERT); NLG 20-shot GPT-2 XL reached 15.64 BLEU and 45.94 Slot Error Rate (far better error rate than 50-shot SC-LSTM's 120.44, behind fine-tuned SC-GPT's 5.35)."
+      ]
+    },
+    "advanced": {
+      "equations": [
+        {
+          "name": "Binary Priming Prefix (Intent & Speech-Act)",
+          "formula": "Prefix = [X_1 -> True; ...; X_k* -> False; X -> ]  (repeated n times for n classes)",
+          "explanation": "Frames multi-class/multi-label classification as n independent binary completions, trading compute latency for higher accuracy than direct generative tag prediction."
+        },
+        {
+          "name": "Value-Based Priming Prefix (Slot-Filling & DST)",
+          "formula": "Prefix(s) = [X_1 -> s = v_1; X_1' -> s = None; ...; X -> s = ]  (for each slot s in M)",
+          "explanation": "Queries each slot independently (inspired by TRADE) to construct dictionary M = {s_1 = v_1, ..., s_n = v_n}."
+        },
+        {
+          "name": "Generative Priming Prefix (NLG)",
+          "formula": "Prefix = [I_1(slots_1) -> Y_1; ...; I_k(slots_k) -> Y_k; I(slots) -> ]",
+          "explanation": "Conditions autoregressive decoding on k pairs of structured dialogue acts and target natural-language utterances."
+        }
+      ],
+      "tradeOffs": [
+        "Single Frozen Model vs Fine-Tuned Specialists: Priming requires zero task-specific parameters so one model serves all tasks, but underperforms specialized fine-tuned models (SC-GPT, ToD-BERT) on complex state tracking and low slot error rates.",
+        "Per-Class/Slot Decomposition vs Single-Pass Generation: Directly generating all slot tags in one pass performed poorly on GPT-2, forcing n separate forward passes that multiply inference cost."
+      ],
+      "limitations": [
+        "Non-monotonic scaling anomaly: Contrary to GPT-3 expectations, GPT-2 Large (762M) consistently outperformed the larger GPT-2 XL (1.54B) on both DST and Speech-Act detection.",
+        "Strict 1024-token context window in GPT-2 capped few-shot prompts to at most 15–20 examples, preventing fair comparison against 50–500 shot fine-tuned baselines.",
+        "Large accuracy gap in Dialogue State Tracking (DST), where tracking multi-turn slot updates remained far weaker than 500-shot ToD-BERT."
+      ],
+      "researchTakeaways": [
+        "Even modest 762M–1.54B language models exhibit strong in-context few-shot transfer without gradient updates when given carefully structured prefixes.",
+        "Prompt format sensitivity and context-window bottlenecks directly motivated longer-context Transformers (Longformer, BigBird, Transformer-XL) and modern tool-calling/JSON-mode APIs."
+      ]
+    }
+  },
+  "glossaryTerms": [
+    {
+      "term": "LM Priming (In-Context Few-Shot Learning)",
+      "shortDefinition": "Teaching a frozen language model a new task by placing a few input-output examples directly in the prompt prefix without updating model weights.",
+      "hinglishCue": "Model ko retrain kiye bina sirf prompt mein 5–10 examples dikha kar kaam sikhana."
+    },
+    {
+      "term": "NLU (Intent & Slot-Filling)",
+      "shortDefinition": "Natural Language Understanding: classifying what the user wants (Intent) and extracting key entities/values (Slots) from a message.",
+      "hinglishCue": "'Book cab at 12:30' mein Intent = BookCab aur Slot = time:12:30 nikalna."
+    },
+    {
+      "term": "Dialogue State Tracking (DST)",
+      "shortDefinition": "Maintaining and updating the running dictionary of user goals and slot values across multiple turns of a conversation.",
+      "hinglishCue": "Poori baat-cheet ke dauran user ki saari requirements (hotel, time, budget) yaad rakhna."
+    },
+    {
+      "term": "NLG & Slot Error Rate (SER)",
+      "shortDefinition": "Natural Language Generation turns structured data into human replies; Slot Error Rate measures how often the model drops or hallucinates required slot values.",
+      "hinglishCue": "Structured data se natural reply banana, aur check karna ki koi zaroori detail miss toh nahi hui."
+    },
+    {
+      "term": "Context Window Limit",
+      "shortDefinition": "The maximum number of tokens (e.g., 1024 in GPT-2) a model can read in one prompt, limiting how many few-shot examples fit.",
+      "hinglishCue": "AI ek baar mein kitne shabd padh sakta hai—GPT-2 mein sirf 1024 tokens."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q-fsd-1",
+      "question": "How does LM Priming differ from traditional transfer-learning fine-tuning?",
+      "options": [
+        "LM Priming trains a brand-new Transformer from scratch",
+        "LM Priming updates zero model parameters and guides the model purely via prompt examples (prefixes)",
+        "LM Priming only works on images",
+        "LM Priming requires at least 500 labeled examples per task"
+      ],
+      "correctIndex": 1,
+      "explanation": "Priming keeps all model weights frozen and provides few-shot input-output examples in the prompt prefix, allowing one model to handle multiple tasks."
+    },
+    {
+      "id": "q-fsd-2",
+      "question": "What were the two main practical limitations of GPT-2 LM priming highlighted by the authors?",
+      "options": [
+        "It required 100 GPUs and could not output English text",
+        "Running n separate forward passes for n classes/slots (computational cost) and GPT-2's 1024-token context limit capping shots to ~15–20",
+        "It only worked on NLG and completely failed on NLU",
+        "It required manual HTML parsing"
+      ],
+      "correctIndex": 1,
+      "explanation": "Binary and value-based prefixes needed one forward pass per class/slot, and the 1024-token max input size restricted the number of examples."
+    },
+    {
+      "id": "q-fsd-3",
+      "question": "Which counterintuitive scaling result did the paper discover on DST and Speech-Act (ACT) detection?",
+      "options": [
+        "1-shot always beat 15-shot",
+        "GPT-2 Large (762M) outperformed the bigger GPT-2 XL (1.54B) on both DST and ACT",
+        "GPT-2 Small (117M) beat 500-shot ToD-BERT on DST",
+        "Adding more shots always lowered BLEU scores"
+      ],
+      "correctIndex": 1,
+      "explanation": "While GPT-2 XL won on NLU and NLG, GPT-2 Large (762M) outperformed XL (1.54B) on DST and ACT, showing that larger models do not automatically win on every prompt format."
+    }
+  ]
+}

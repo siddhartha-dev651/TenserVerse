@@ -1,0 +1,496 @@
+{
+  "id": "lang-python-mastery",
+  "language": "Python",
+  "slug": "python-mastery",
+  "title": "Python & AI Libraries: Basic to Advanced",
+  "tagline": "From your first print() to NumPy vectors, PyTorch tensors, and FastAPI AI backends.",
+  "model3dSlot": "/models/ai-brain.glb",
+  "stages": [
+    {
+      "id": "stage-1",
+      "name": "Stage 1: Python Core Foundations",
+      "level": "beginner",
+      "description": "Zero-to-confident Python syntax with Hinglish analogies—built for Class 9 beginners and freshers."
+    },
+    {
+      "id": "stage-2",
+      "name": "Stage 2: Intermediate Python & App Engineering",
+      "level": "intermediate",
+      "description": "OOP, JSON, APIs, error handling, decorators, and async programming used in real software."
+    },
+    {
+      "id": "stage-3",
+      "name": "Stage 3: Core Data & Math Libraries",
+      "level": "intermediate",
+      "description": "NumPy vectorization, Pandas tabular data pipelines, and Matplotlib visual analytics."
+    },
+    {
+      "id": "stage-4",
+      "name": "Stage 4: AI, Deep Learning & Backend Stack",
+      "level": "advanced",
+      "description": "Scikit-Learn ML models, PyTorch neural networks, FastAPI servers, and Python RAG pipelines."
+    }
+  ],
+  "modules": [
+    {
+      "id": "py-01-basics",
+      "stageId": "stage-1",
+      "level": "beginner",
+      "library": "Python Core",
+      "title": "Variables, Data Types & F-Strings",
+      "readTime": "5 min",
+      "pyodideSupported": true,
+      "hinglish": {
+        "analogy": "Variable ko kitchen ke labeled dabbe jaisa samjho—ek dabbe par 'name' likha hai jisme text (str) hai, doosre par 'marks' likha hai jisme number (int/float) hai.",
+        "concept": "Python dynamically typed hai, yaani aapko pehle se type (int/float) likhne ki zaroorat nahi—bas value assign karo aur Python khud samajh leta hai. Modern Python mein text aur variables ko clean tarike se jodne ke liye `f-strings` use hote hain.",
+        "proTip": "AI aur data pipelines mein data type hamesha check karo (`type(x)`), kyunki string `'95'` aur number `95` par math alag behave karta hai."
+      },
+      "english": {
+        "analogy": "Think of variables as labeled storage jars—each label points to a value in memory such as text (str), whole numbers (int), decimals (float), or True/False flags (bool).",
+        "concept": "Python is dynamically typed: you assign values directly without declaring types upfront. Modern f-strings let you embed variables and expressions cleanly inside strings.",
+        "proTip": "Always verify types using `type(x)` when parsing user input or API data—string `'95'` and integer `95` behave completely differently."
+      },
+      "codeExample": {
+        "filename": "01_basics.py",
+        "code": "student = 'Anika'\ngrade = 9\naccuracy = 94.5\nis_ready = True\n\n# Clean formatting with f-string\nprint(f'{student} (Class {grade}) scored {accuracy:.1f}% | Ready: {is_ready}')\nprint('Types:', type(student).__name__, type(grade).__name__, type(accuracy).__name__)",
+        "expectedOutput": "Anika (Class 9) scored 94.5% | Ready: True\nTypes: str int float",
+        "lineByLine": [
+          "Lines 1-4: Create str, int, float, and bool variables automatically.",
+          "Line 7: f-string injects variables directly; `:.1f` formats float to 1 decimal place.",
+          "Line 8: `type(x).__name__` prints the exact Python data type name."
+        ]
+      },
+      "quiz": {
+        "question": "What is the output of `type(10 / 2).__name__` in Python 3?",
+        "options": ["int", "float", "str", "bool"],
+        "correctIndex": 1,
+        "explanation": "Standard division `/` in Python 3 always returns a `float` (5.0). Use floor division `//` for an `int`."
+      }
+    },
+    {
+      "id": "py-02-control-flow",
+      "stageId": "stage-1",
+      "level": "beginner",
+      "library": "Python Core",
+      "title": "Conditions, Loops & List Comprehensions",
+      "readTime": "6 min",
+      "pyodideSupported": true,
+      "hinglish": {
+        "analogy": "`if/else` traffic signal jaisa hai (red toh ruko, green toh chalo) aur `for` loop ek attendance register jaisa hai jo har student par ek-ek karke chalta hai.",
+        "concept": "Python curly braces `{}` ki jagah indentation (4 spaces) use karta hai. Jab aapko ek list se doosri filtered list banani ho, toh lambe loop ki jagah 1-line **List Comprehension** likhna fast aur clean hota hai.",
+        "proTip": "AI text preprocessing (jaise stopwords hatana ya tokens lowercase karna) mein List Comprehensions har jagah use hoti hain."
+      },
+      "english": {
+        "analogy": "`if/elif/else` acts like a decision fork in the road, while `for` and `while` loops repeat actions across collections until a condition finishes.",
+        "concept": "Python uses clean indentation instead of braces. List comprehensions let you transform and filter lists in a single readable, fast expression.",
+        "proTip": "List comprehensions are the idiomatic Python way to clean text tokens or transform API payloads without bulky loops."
+      },
+      "codeExample": {
+        "filename": "02_loops_comprehension.py",
+        "code": "raw_words = ['AI', 'is', 'the', 'Future', 'of', 'Math']\nstopwords = {'is', 'the', 'of'}\n\n# Clean + lowercase in one line (List Comprehension)\ntokens = [w.lower() for w in raw_words if w.lower() not in stopwords]\n\nfor idx, tok in enumerate(tokens, start=1):\n    status = 'short' if len(tok) <= 3 else 'keyword'\n    print(f'{idx}. {tok} -> {status}')",
+        "expectedOutput": "1. ai -> short\n2. future -> keyword\n3. math -> keyword",
+        "lineByLine": [
+          "Line 5: Filters out stopwords and lowercases every word in one expression.",
+          "Line 7: `enumerate()` gives both index and item cleanly.",
+          "Line 8: Inline ternary `if/else` classifies token length."
+        ]
+      },
+      "quiz": {
+        "question": "Why is `enumerate(items)` preferred over `for i in range(len(items))`?",
+        "options": [
+          "It deletes duplicates automatically",
+          "It cleanly unpacks both index and element without manual indexing errors",
+          "It only works on dictionaries",
+          "It compiles Python into C++"
+        ],
+        "correctIndex": 1,
+        "explanation": "`enumerate()` yields `(index, value)` pairs directly, making loops cleaner and less error-prone."
+      }
+    },
+    {
+      "id": "py-03-data-structures",
+      "stageId": "stage-1",
+      "level": "beginner",
+      "library": "Python Core",
+      "title": "Lists, Tuples, Sets & Dictionaries (JSON Backbone)",
+      "readTime": "6 min",
+      "pyodideSupported": true,
+      "hinglish": {
+        "analogy": "**List** = editable shopping list; **Tuple** = locked GPS coordinate `(lat, lon)`; **Set** = unique items ka bag (no duplicates); **Dictionary** = asli dictionary jahan `key -> value` lookup instant (O(1)) hota hai.",
+        "concept": "AI aur Web APIs ka 90% data **Dictionaries** aur **Lists** ke andar nested rehta hai (bilkul JSON jaisa!). Sets ka use duplicate tokens hatane aur instant membership check (`x in set`) ke liye hota hai.",
+        "proTip": "Dictionary se value nikalte waqt `d['key']` ke bajay `d.get('key', default)` use karo—isse missing key par app crash (`KeyError`) nahi hogi."
+      },
+      "english": {
+        "analogy": "List = ordered mutable array; Tuple = immutable record; Set = unique unordered collection with O(1) lookup; Dictionary = key-value hash map mirroring JSON.",
+        "concept": "Choosing the right container makes code both simpler and exponentially faster—checking membership in a Set or Dict is O(1) constant time, whereas scanning a List is O(n).",
+        "proTip": "Use `dict.get('key', fallback)` when reading API responses so missing fields never trigger a `KeyError` crash."
+      },
+      "codeExample": {
+        "filename": "03_data_structures.py",
+        "code": "api_payload = {\n    'model': 'tensorverse-v1',\n    'tokens': ['attention', 'is', 'all', 'you', 'need', 'attention'],\n    'coords': (27.13, 81.96)\n}\n\nunique_vocab = set(api_payload['tokens'])\ntemp = api_payload.get('temperature', 0.7)\n\nprint('Model:', api_payload['model'])\nprint('Unique token count:', len(unique_vocab))\nprint('Safe temperature default:', temp)",
+        "expectedOutput": "Model: tensorverse-v1\nUnique token count: 5\nSafe temperature default: 0.7",
+        "lineByLine": [
+          "Lines 1-5: Nested dictionary holding strings, a list, and an immutable tuple.",
+          "Line 7: `set()` removes the repeated `'attention'` token instantly.",
+          "Line 8: `.get()` safely returns `0.7` because `'temperature'` is absent."
+        ]
+      },
+      "quiz": {
+        "question": "Which Python data structure gives O(1) fast lookup and automatically prevents duplicate items?",
+        "options": ["List", "Tuple", "Set", "String"],
+        "correctIndex": 2,
+        "explanation": "Sets use hash tables under the hood, guaranteeing unique elements and O(1) average membership checks."
+      }
+    },
+    {
+      "id": "py-04-functions-modules",
+      "stageId": "stage-1",
+      "level": "beginner",
+      "library": "Python Core",
+      "title": "Functions, *args/**kwargs, Lambda & Modules",
+      "readTime": "6 min",
+      "pyodideSupported": true,
+      "hinglish": {
+        "analogy": "Function ek mixer-grinder jaisa hai: andar raw inputs (arguments) daalo, button dabao, aur ready output (`return`) bahar nikalo—baar-baar wahi code nahi likhna padta.",
+        "concept": "Default parameters, `*args` (extra positional inputs) aur `**kwargs` (extra named settings, jaise API config) functions ko super flexible banate hain. Chhote 1-line sort/filter rules ke liye `lambda` functions use hote hain.",
+        "proTip": "Har real Python project mein `python -m venv .venv` se Virtual Environment zaroor banao taaki alag projects ke library versions aapas mein clash na karein."
+      },
+      "english": {
+        "analogy": "Functions package reusable logic like modular Lego blocks: pass inputs in, get clean return values out, and import them across files as modules.",
+        "concept": "Mastering default values, `*args`, `**kwargs`, and anonymous `lambda` functions unlocks reading and writing modern Python libraries like PyTorch and Scikit-Learn.",
+        "proTip": "Always isolate project dependencies inside a virtual environment (`python -m venv .venv`) before running `pip install`."
+      },
+      "codeExample": {
+        "filename": "04_functions.py",
+        "code": "def score_prompt(prompt, **config):\n    words = prompt.split()\n    max_tokens = config.get('max_tokens', 100)\n    return {'word_count': len(words), 'within_limit': len(words) <= max_tokens}\n\npapers = [('AlexNet', 2012), ('Transformer', 2017), ('ResNet', 2016)]\nsorted_papers = sorted(papers, key=lambda item: item[1])\n\nprint(score_prompt('Explain attention simply', max_tokens=50))\nprint('Chronological:', sorted_papers)",
+        "expectedOutput": "{'word_count': 3, 'within_limit': True}\nChronological: [('AlexNet', 2012), ('ResNet', 2016), ('Transformer', 2017)]",
+        "lineByLine": [
+          "Line 1: `**config` accepts arbitrary keyword options as a dictionary.",
+          "Line 7: `lambda item: item[1]` tells `sorted()` to sort tuples by year.",
+          "Line 9: Calls `score_prompt` with a custom keyword argument."
+        ]
+      },
+      "quiz": {
+        "question": "Inside a function definition `def build_model(**kwargs):`, what data type is `kwargs`?",
+        "options": ["List", "Tuple", "Dictionary", "Set"],
+        "correctIndex": 2,
+        "explanation": "`*args` collects extra positional arguments as a Tuple, while `**kwargs` collects keyword arguments as a Dictionary."
+      }
+    },
+    {
+      "id": "py-05-oop",
+      "stageId": "stage-2",
+      "level": "intermediate",
+      "library": "Python Core (OOP & Dataclasses)",
+      "title": "OOP: Classes, Inheritance, Dunder Methods & Dataclasses",
+      "readTime": "7 min",
+      "pyodideSupported": true,
+      "hinglish": {
+        "analogy": "**Class** ek ghar ka naksha (blueprint) hai, aur **Object** us nakshe se bana asli ghar. PyTorch mein har AI model (`class MyNet(nn.Module)`) isi OOP Inheritance par bana hota hai!",
+        "concept": "`__init__` object banate hi setup chalata hai, `__repr__` clean print format deta hai, aur `@dataclass` decorator boilerplate code hatakar clean data containers (jaise `Paper` ya `AgentStep`) seconds mein bana deta hai.",
+        "proTip": "Data hold karne ke liye hamesha `@dataclass` ya `Pydantic` use karo—manual `__init__` likhne se bugs kam hote hain."
+      },
+      "english": {
+        "analogy": "A Class is the architectural blueprint; an Object is a concrete instance built from it. Inheritance lets specialized classes extend a shared base blueprint.",
+        "concept": "Understanding classes, `super()`, dunder methods (`__init__`, `__call__`, `__len__`), and `@dataclass` is mandatory for writing PyTorch models, custom datasets, and AI agents.",
+        "proTip": "Use `@dataclass` for structured records so Python auto-generates `__init__`, `__repr__`, and equality checks."
+      },
+      "codeExample": {
+        "filename": "05_oop_dataclass.py",
+        "code": "from dataclasses import dataclass\n\n@dataclass\nclass AIModel:\n    name: str\n    params_billions: float\n\n    def training_flops_per_token(self) -> float:\n        return 6 * self.params_billions * 1e9  # Kaplan/Chinchilla 6N rule\n\nclass ReasoningModel(AIModel):\n    def describe(self) -> str:\n        return f'{self.name} ({self.params_billions}B) | ~{self.training_flops_per_token():.1e} FLOPs/tok'\n\nchinchilla = ReasoningModel('Chinchilla', 70)\nprint(chinchilla.describe())",
+        "expectedOutput": "Chinchilla (70B) | ~4.2e+11 FLOPs/tok",
+        "lineByLine": [
+          "Lines 3-6: `@dataclass` auto-creates constructor for `name` and `params_billions`.",
+          "Line 8: Instance method computes the 6N training FLOPs formula.",
+          "Line 11: `ReasoningModel` inherits all fields and methods from `AIModel`."
+        ]
+      },
+      "quiz": {
+        "question": "Why is OOP Inheritance essential when building deep learning models in PyTorch?",
+        "options": [
+          "PyTorch models subclass `nn.Module` to inherit parameter tracking, GPU transfer, and forward pass hooks",
+          "Python cannot run loops without inheritance",
+          "Inheritance automatically downloads datasets from the internet",
+          "Dataclasses replace GPUs"
+        ],
+        "correctIndex": 0,
+        "explanation": "Every custom PyTorch neural network inherits from `torch.nn.Module` to automatically register weights and gradients."
+      }
+    },
+    {
+      "id": "py-06-files-errors-json",
+      "stageId": "stage-2",
+      "level": "intermediate",
+      "library": "json / pathlib / requests",
+      "title": "File I/O, Error Handling, JSON & Calling AI APIs",
+      "readTime": "7 min",
+      "pyodideSupported": true,
+      "hinglish": {
+        "analogy": "`with open(...)` ek smart door jaisa hai jo kaam khatam hote hi file ko khud band kar deta hai, aur `try/except` seatbelt jaisa hai jo network/JSON error aane par program ko crash hone se bachata hai.",
+        "concept": "Har AI script ka daily bread-and-butter: `json.loads()` / `json.dumps()` se structured LLM output parse karna, `pathlib` se clean file paths handle karna, aur `requests.post()` se Gemini/OpenAI/Groq API endpoints call karna.",
+        "proTip": "API keys kabhi Python code mein hardcode mat karo—hamesha `os.getenv('API_KEY')` aur `.env` file use karo!"
+      },
+      "english": {
+        "analogy": "Context managers (`with`) guarantee files close cleanly even on failure, while `try/except` catches network drops or malformed JSON before they crash your pipeline.",
+        "concept": "Production AI engineering revolves around `pathlib`, `json` serialization, safe environment variables (`os.getenv`), and HTTP `POST` calls with timeouts and status checks.",
+        "proTip": "Never commit API keys in `.py` files—load secrets from `.env` via `os.getenv()` and always pass a `timeout=` to HTTP requests."
+      },
+      "codeExample": {
+        "filename": "06_json_errors.py",
+        "code": "import json\n\nraw_api_response = '{\"status\": 200, \"answer\": \"Attention connects tokens directly.\", \"tokens_used\": 42}'\n\ntry:\n    data = json.loads(raw_api_response)\n    if data.get('status') != 200:\n        raise ValueError('Non-200 API response')\n    print('Parsed Answer:', data['answer'])\n    print('Pretty JSON:\\n' + json.dumps(data, indent=2))\nexcept (json.JSONDecodeError, ValueError) as err:\n    print('Handled safely:', err)",
+        "expectedOutput": "Parsed Answer: Attention connects tokens directly.\nPretty JSON:\n{\n  \"status\": 200,\n  \"answer\": \"Attention connects tokens directly.\",\n  \"tokens_used\": 42\n}",
+        "lineByLine": [
+          "Line 6: `json.loads()` parses raw JSON text into a Python dictionary.",
+          "Line 10: `json.dumps(..., indent=2)` formats Python dicts back into readable JSON.",
+          "Line 11: Catches both malformed JSON and custom API status errors cleanly."
+        ]
+      },
+      "quiz": {
+        "question": "What is the safest way to store an AI API key in a Python project?",
+        "options": [
+          "Paste it directly inside `main.py` and push to GitHub",
+          "Store it in a git-ignored `.env` file and read it via `os.getenv('API_KEY')`",
+          "Put it inside `public/models/`",
+          "Hardcode it inside a JSON file in `src/data/`"
+        ],
+        "correctIndex": 1,
+        "explanation": "Using environment variables keeps secret keys out of source control and prevents unauthorized billing abuse."
+      }
+    },
+    {
+      "id": "py-07-advanced-python",
+      "stageId": "stage-2",
+      "level": "advanced",
+      "library": "Python Core (asyncio / typing)",
+      "title": "Decorators, Generators (yield), Type Hints & Async/Await",
+      "readTime": "7 min",
+      "pyodideSupported": true,
+      "hinglish": {
+        "analogy": "**Generator (`yield`)** Netflix streaming jaisa hai—poori 10GB file ek sath RAM mein bharne ke bajay ek-ek chunk bhejta hai! Aur **`async/await`** aise chef jaisa hai jo chai ubalte waqt khali khada nahi rehta, balki toast bana leta hai.",
+        "concept": "Modern AI backends (`FastAPI`, streaming chatbots, multi-tool AI agents) **Asyncio** se ek sath 10 API calls parallel mein chalate hain, **Generators** se tokens live stream karte hain, aur **Decorators** (`@app.post`, `@timer`) se clean wrappers lagate hain.",
+        "proTip": "Jab aapke laptop par 16GB RAM ho aur dataset 50GB ka ho, toh List ki jagah Generator (`yield`) use karne se RAM kabhi full nahi hoti."
+      },
+      "english": {
+        "analogy": "Generators stream data lazily one piece at a time instead of loading gigabytes into RAM; `async/await` lets your app juggle many slow network/LLM calls concurrently without blocking.",
+        "concept": "Decorators wrap functions cleanly (e.g., logging, retries, FastAPI routes), generators power token streaming and large dataset loaders, and type hints catch bugs early.",
+        "proTip": "Use `asyncio.gather()` when an AI Agent calls multiple tools or web APIs simultaneously to cut total wait time dramatically."
+      },
+      "codeExample": {
+        "filename": "07_generators_decorators.py",
+        "code": "import time\nfrom functools import wraps\n\ndef log_calls(fn):\n    @wraps(fn)\n    def wrapper(*args, **kwargs):\n        print(f'[LOG] Calling {fn.__name__}...')\n        return fn(*args, **kwargs)\n    return wrapper\n\n@log_calls\ndef stream_tokens(text: str):\n    for token in text.split():\n        yield token  # Streams one token at a time (lazy memory)\n\nfor tok in stream_tokens('TensorVerse streams tokens efficiently'):\n    print(tok, end=' | ')",
+        "expectedOutput": "[LOG] Calling stream_tokens...\nTensorVerse | streams | tokens | efficiently | ",
+        "lineByLine": [
+          "Lines 4-9: Custom decorator wraps any function to log calls without changing its core code.",
+          "Line 14: `yield` pauses and emits one token at a time—exact pattern behind LLM streaming.",
+          "Line 16: Iterating over the generator pulls tokens lazily on demand."
+        ]
+      },
+      "quiz": {
+        "question": "Why are Python generators (`yield`) ideal for reading huge datasets or streaming LLM responses?",
+        "options": [
+          "They load the entire file into RAM twice for backup",
+          "They produce items lazily one at a time, keeping memory usage tiny (O(1))",
+          "They disable error handling",
+          "They only work on Windows"
+        ],
+        "correctIndex": 1,
+        "explanation": "Generators yield elements on demand without materializing the entire sequence in memory."
+      }
+    },
+    {
+      "id": "py-08-numpy",
+      "stageId": "stage-3",
+      "level": "intermediate",
+      "library": "NumPy",
+      "title": "NumPy: Vectors, Matrices, Broadcasting & Cosine Similarity",
+      "readTime": "7 min",
+      "pyodideSupported": true,
+      "hinglish": {
+        "analogy": "Normal Python loop ek-ek eent haath se uthane jaisa hai; **NumPy** ek bulldozer hai jo C-level vectorized math se 10 lakh numbers ko ek hi jhatke mein multiply kar deta hai!",
+        "concept": "Har AI model—chahe Word2Vec ho, Transformer Attention (`Q @ K.T`) ho ya RAG Cosine Similarity—andar se NumPy-style N-dimensional arrays (`ndarray`) par chalta hai. Broadcasting alag shapes ke arrays par bina loop ke math chalane deta hai.",
+        "proTip": "AI code mein kabhi bhi pixels ya embeddings par Python `for` loop mat chalao—hamesha vectorized operations (`@`, `np.dot`, `np.linalg.norm`) use karo, 50x–100x faster hota hai!"
+      },
+      "english": {
+        "analogy": "Python loops move data one brick at a time; NumPy operates like a C-compiled bulldozer executing math across millions of vector elements in one vectorized sweep.",
+        "concept": "NumPy's `ndarray`, matrix multiplication (`@`), broadcasting, and linear algebra (`np.linalg`) form the mathematical bedrock of Word2Vec, Self-Attention, RAG search, and PyTorch.",
+        "proTip": "Replace nested Python math loops with vectorized NumPy operations for 50x–100x speedups and cleaner code."
+      },
+      "codeExample": {
+        "filename": "08_numpy_vectors.py",
+        "code": "import numpy as np\n\n# Simulated 3D embeddings for Word2Vec / RAG\nking = np.array([0.9, 0.8, 0.1])\nman = np.array([0.8, 0.2, 0.1])\nwoman = np.array([0.1, 0.2, 0.9])\nqueen = np.array([0.2, 0.8, 0.9])\n\npredicted = king - man + woman\ncos_sim = np.dot(predicted, queen) / (np.linalg.norm(predicted) * np.linalg.norm(queen))\n\nprint('Predicted vector:', np.round(predicted, 2))\nprint(f'Cosine Similarity with Queen: {cos_sim:.4f}')",
+        "expectedOutput": "Predicted vector: [0.2 0.8 0.9]\nCosine Similarity with Queen: 1.0000",
+        "lineByLine": [
+          "Lines 4-7: Represent words as dense NumPy float vectors.",
+          "Line 9: Vectorized element-wise arithmetic (`king - man + woman`) with zero loops.",
+          "Line 10: Exact Cosine Similarity formula used in RAG and our Hindi WSD paper!"
+        ]
+      },
+      "quiz": {
+        "question": "Why is NumPy dramatically faster than standard Python lists for vector/matrix math?",
+        "options": [
+          "NumPy stores homogeneous typed numbers in contiguous memory and runs vectorized operations in compiled C",
+          "NumPy skips decimal places to save time",
+          "NumPy automatically uploads arrays to ChatGPT",
+          "Python lists cannot hold numbers"
+        ],
+        "correctIndex": 0,
+        "explanation": "Contiguous C-level arrays eliminate Python object overhead and loop interpretation, unlocking SIMD/BLAS acceleration."
+      }
+    },
+    {
+      "id": "py-09-pandas",
+      "stageId": "stage-3",
+      "level": "intermediate",
+      "library": "Pandas",
+      "title": "Pandas: DataFrames, Cleaning, Filtering & GroupBy",
+      "readTime": "7 min",
+      "pyodideSupported": true,
+      "hinglish": {
+        "analogy": "Pandas ko **Supercharged Excel on Steroids** samjho—jahan 10 lakh rows ki CSV file ko aap 3 lines ke Python code se clean, filter aur summarize kar sakte ho.",
+        "concept": "AI train karne se pehle 80% asli kaam data cleaning hota hai: missing values (`dropna`/`fillna`) theek karna, boolean filtering lagana, naye feature columns banana, aur `groupby()` se category-wise insights nikalna.",
+        "proTip": "DataFrames mein `iterrows()` loop se bacho—hamesha vectorized column operations (`df['col'] * 2`) ya `groupby().agg()` use karo."
+      },
+      "english": {
+        "analogy": "Pandas is programmable Excel built for millions of rows: load CSV/JSON/SQL tables into DataFrames, clean missing entries, filter conditions, and aggregate in milliseconds.",
+        "concept": "Real-world AI datasets are messy. Pandas gives you fast `Series` and `DataFrame` APIs for inspection (`.info()`, `.describe()`), missing-data handling, merging, and `groupby()` analytics.",
+        "proTip": "Avoid `df.iterrows()` on large tables; prefer vectorized column math and `.groupby()` aggregations."
+      },
+      "codeExample": {
+        "filename": "09_pandas_pipeline.py",
+        "code": "import pandas as pd\n\ndf = pd.DataFrame({\n    'model': ['GPT-3', 'Gopher', 'Chinchilla', 'LLaMA-3-8B'],\n    'params_B': [175, 280, 70, 8],\n    'tokens_B': [300, 300, 1400, 15000]\n})\n\n# Compute tokens-per-parameter ratio (Chinchilla optimal ~ 20)\ndf['tok_per_param'] = (df['tokens_B'] / df['params_B']).round(1)\ndf['regime'] = df['tok_per_param'].apply(lambda r: 'Over-trained/Optimal' if r >= 20 else 'Undertrained')\n\nprint(df.sort_values('tok_per_param', ascending=False).to_string(index=False))",
+        "expectedOutput": "     model  params_B  tokens_B  tok_per_param               regime\nLLaMA-3-8B         8     15000         1875.0 Over-trained/Optimal\nChinchilla        70      1400           20.0 Over-trained/Optimal\n     GPT-3       175       300            1.7         Undertrained\n    Gopher       280       300            1.1         Undertrained",
+        "lineByLine": [
+          "Lines 3-7: Build a structured DataFrame of real LLM scaling benchmarks.",
+          "Line 10: Vectorized division computes tokens-per-parameter across all rows instantly.",
+          "Line 11: Tags each model against DeepMind's Chinchilla ~20 tokens/param rule."
+        ]
+      },
+      "quiz": {
+        "question": "Which Pandas method groups rows by a category column (e.g., `'category'`) to compute mean, sum, or count per group?",
+        "options": ["df.split()", "df.groupby('category')", "df.sort_index()", "df.dropna()"],
+        "correctIndex": 1,
+        "explanation": "`df.groupby('col')` splits data into groups, applies aggregation functions like `.mean()` or `.sum()`, and combines results."
+      }
+    },
+    {
+      "id": "py-10-matplotlib",
+      "stageId": "stage-3",
+      "level": "intermediate",
+      "library": "Matplotlib",
+      "title": "Matplotlib: Visualizing Loss Curves, Scaling Laws & Data",
+      "readTime": "6 min",
+      "pyodideSupported": true,
+      "hinglish": {
+        "analogy": "Numbers ka table dekh kar pattern pakadna mushkil hota hai—**Matplotlib** aapke AI ka X-ray machine hai jo training loss curve, overfitting aur scaling laws ko seedhe graph par dikha deta hai.",
+        "concept": "Har research paper (chahe Kaplan Scaling Laws ka log-log plot ho ya ResNet ka training vs validation error graph) Matplotlib ke `fig, ax = plt.subplots()` pattern se hi banta hai.",
+        "proTip": "Hamesha `plt.plot()` global shortcut ki jagah Object-Oriented `fig, ax = plt.subplots()` style use karo—multiple charts aur clean dark-mode styling bahut aasan ho jaati hai."
+      },
+      "english": {
+        "analogy": "Matplotlib is your AI experiment's X-ray camera: turning raw loss logs and accuracy arrays into clear diagnostic curves that expose overfitting or convergence immediately.",
+        "concept": "Mastering `fig, ax = plt.subplots()`, line/scatter/bar plots, log-log axes (for power laws), legends, and labels lets you reproduce research-grade figures.",
+        "proTip": "Use the explicit `fig, ax = plt.subplots()` API rather than stateful `plt.*` calls when building multi-panel figures."
+      },
+      "codeExample": {
+        "filename": "10_matplotlib_loss.py",
+        "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\nepochs = np.arange(1, 11)\ntrain_loss = 2.5 * np.exp(-0.35 * epochs) + 0.15\nval_loss = 2.5 * np.exp(-0.30 * epochs) + 0.30\n\nfig, ax = plt.subplots(figsize=(6, 3.5))\nax.plot(epochs, train_loss, marker='o', label='Train Loss')\nax.plot(epochs, val_loss, marker='s', linestyle='--', label='Validation Loss')\nax.set_title('Neural Network Training Curve')\nax.set_xlabel('Epoch')\nax.set_ylabel('Cross-Entropy Loss')\nax.legend()\nax.grid(alpha=0.3)\nprint('Plot ready -> Final Train Loss:', round(train_loss[-1], 3), '| Val Loss:', round(val_loss[-1], 3))",
+        "expectedOutput": "Plot ready -> Final Train Loss: 0.225 | Val Loss: 0.424",
+        "lineByLine": [
+          "Lines 4-6: Generate smooth exponential decay loss curves using NumPy.",
+          "Lines 8-10: Create an explicit figure/axes canvas and plot train vs validation loss.",
+          "Lines 11-15: Add clear title, axis labels, legend, and subtle grid."
+        ]
+      },
+      "quiz": {
+        "question": "Which axis scale is used in Scaling Laws papers (Kaplan / Chinchilla) so a Power Law plots as a straight line?",
+        "options": [
+          "Linear-Linear scale",
+          "Log-Log scale (`ax.set_xscale('log')` and `ax.set_yscale('log')`)",
+          "Pie chart",
+          "Polar coordinates"
+        ],
+        "correctIndex": 1,
+        "explanation": "Taking logs of y = a * x^-b gives log(y) = log(a) - b * log(x), which is a straight line on a log-log plot."
+      }
+    },
+    {
+      "id": "py-11-sklearn-pytorch",
+      "stageId": "stage-4",
+      "level": "advanced",
+      "library": "Scikit-Learn & PyTorch",
+      "title": "Scikit-Learn ML Pipelines & PyTorch Autograd + Neural Nets",
+      "readTime": "8 min",
+      "pyodideSupported": false,
+      "hinglish": {
+        "analogy": "**Scikit-Learn** ek ready-made toolbox hai (tabular data par 5 lines mein ML model train karne ke liye), aur **PyTorch** ek custom Formula-1 car factory hai jahan aap GPU tensors aur Autograd ke sath Transformers aur CNNs scratch se build karti hain!",
+        "concept": "Scikit-Learn mein golden workflow hai: `train_test_split` -> `Pipeline(Scaler + Model)` -> `.fit()` -> `.predict()`. PyTorch mein 4 magic steps har training loop mein chalte hain: Forward pass -> Loss -> `loss.backward()` (Autograd gradients) -> `optimizer.step()`.",
+        "proTip": "PyTorch loop mein `optimizer.zero_grad()` bhoolna sabse common beginner bug hai—warna har step par purane gradients judte (accumulate hote) chale jaate hain!"
+      },
+      "english": {
+        "analogy": "Scikit-Learn is a precision Swiss-army knife for classic tabular ML; PyTorch is the GPU-accelerated deep learning engine behind modern Transformers, CNNs, and Vision models.",
+        "concept": "Scikit-Learn enforces leakage-free `Pipeline` workflows, while PyTorch provides GPU Tensors, dynamic automatic differentiation (`autograd`), and modular `nn.Module` architectures.",
+        "proTip": "Always call `optimizer.zero_grad()` before `loss.backward()` in PyTorch, and use `with torch.no_grad():` during inference to save VRAM."
+      },
+      "codeExample": {
+        "filename": "11_pytorch_mini_net.py",
+        "code": "import torch\nimport torch.nn as nn\n\nclass ResidualBlock(nn.Module):\n    def __init__(self, dim: int):\n        super().__init__()\n        self.net = nn.Sequential(\n            nn.Linear(dim, dim),\n            nn.ReLU(),\n            nn.Linear(dim, dim)\n        )\n\n    def forward(self, x: torch.Tensor) -> torch.Tensor:\n        return x + self.net(x)  # ResNet / Transformer skip connection!\n\nblock = ResidualBlock(dim=64)\nopt = torch.optim.AdamW(block.parameters(), lr=1e-3)\nx = torch.randn(4, 64)\ntarget = torch.randn(4, 64)\n\nopt.zero_grad()\nloss = nn.functional.mse_loss(block(x), target)\nloss.backward()   # Autograd computes all gradients\nopt.step()        # Updates weights\nprint(f'1 training step complete | MSE Loss: {loss.item():.4f}')",
+        "expectedOutput": "1 training step complete | MSE Loss: 1.9412",
+        "lineByLine": [
+          "Lines 4-14: Implements a real ResNet-style residual skip connection (`x + self.net(x)`).",
+          "Line 17: Uses AdamW optimizer (same optimizer Chinchilla used).",
+          "Lines 21-24: The universal 4-line PyTorch training loop: zero_grad -> forward/loss -> backward -> step."
+        ]
+      },
+      "quiz": {
+        "question": "In a PyTorch training loop, what happens if you forget to call `optimizer.zero_grad()` before `loss.backward()`?",
+        "options": [
+          "PyTorch switches from GPU to CPU",
+          "Gradients accumulate (sum up) across batches instead of resetting, corrupting weight updates",
+          "The model deletes its learned weights",
+          "ReLU turns into Softmax"
+        ],
+        "correctIndex": 1,
+        "explanation": "PyTorch accumulates gradients by default (useful for gradient accumulation), so normal steps must clear old gradients first."
+      }
+    },
+    {
+      "id": "py-12-fastapi-rag-stack",
+      "stageId": "stage-4",
+      "level": "advanced",
+      "library": "FastAPI / Pydantic / RAG",
+      "title": "FastAPI AI Backends, Pydantic Schemas & Python RAG Pipeline",
+      "readTime": "8 min",
+      "pyodideSupported": false,
+      "hinglish": {
+        "analogy": "Model notebook mein banana sirf aadha kaam hai—**FastAPI** us Python AI brain ko ek secure restaurant counter (REST API endpoint) bana deta hai jisse aapki React Website aur Android APK baat kar sakein!",
+        "concept": "**Pydantic** har incoming JSON request aur outgoing AI response ka strict type check karta hai, aur **FastAPI** automatic Swagger docs + high-speed `async` endpoints deta hai. Iske andar aap apna Vector Search (RAG) aur LLM API call cleanly wrap kar sakte ho.",
+        "proTip": "Apni React/Android app ko kabhi direct OpenAI/Gemini key mat do—beech mein ek chhota FastAPI backend rakho jo key safe rakhe, RAG chunks jode, aur clean JSON return kare."
+      },
+      "english": {
+        "analogy": "A Jupyter notebook is a lab bench; FastAPI turns your Python AI logic into a fast, production-grade HTTP API that your React website and Android APK can call securely.",
+        "concept": "Pairing FastAPI with Pydantic data validation gives automatic input validation, OpenAPI docs, async concurrency, and clean orchestration of RAG retrieval + LLM calls.",
+        "proTip": "Place your LLM API keys and vector-database queries inside a FastAPI proxy server rather than exposing secrets in frontend code."
+      },
+      "codeExample": {
+        "filename": "12_fastapi_rag_api.py",
+        "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI(title='TensorVerse AI Backend')\n\nclass AskRequest(BaseModel):\n    query: str\n    level: str = 'beginner'\n\nclass AskResponse(BaseModel):\n    retrieved_source: str\n    answer: str\n\nKNOWLEDGE_BASE = {\n    'attention': 'Attention Is All You Need (2017): Q, K, V connect tokens in parallel.',\n    'resnet': 'ResNet (2016): Skip connections F(x) + x solve deep network degradation.'\n}\n\n@app.post('/api/ask', response_model=AskResponse)\nasync def ask_ai(req: AskRequest):\n    key = 'resnet' if 'resnet' in req.query.lower() else 'attention'\n    context = KNOWLEDGE_BASE[key]\n    return AskResponse(\n        retrieved_source=key,\n        answer=f'[{req.level.upper()}] Grounded in {context}'\n    )",
+        "expectedOutput": "POST /api/ask {\"query\": \"How does ResNet work?\", \"level\": \"beginner\"}\n-> 200 OK {\"retrieved_source\": \"resnet\", \"answer\": \"[BEGINNER] Grounded in ResNet (2016): Skip connections F(x) + x solve deep network degradation.\"}",
+        "lineByLine": [
+          "Lines 6-12: Pydantic schemas strictly validate incoming requests and guarantee JSON response shape.",
+          "Line 19: `@app.post` exposes an async REST endpoint ready for React `fetch()` or Android apps.",
+          "Lines 21-26: Mini RAG retrieval pattern fetches grounded context before returning a structured answer."
+        ]
+      },
+      "quiz": {
+        "question": "What role does Pydantic play inside a FastAPI AI backend?",
+        "options": [
+          "It trains 70B parameter LLMs on CPUs",
+          "It enforces strict data types and validates incoming/outgoing JSON payloads automatically",
+          "It renders 3D Blender `.glb` meshes",
+          "It replaces Python with JavaScript"
+        ],
+        "correctIndex": 1,
+        "explanation": "Pydantic validates request/response JSON schemas at runtime and automatically rejects malformed API inputs with clear 422 errors."
+      }
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "id": "paper-transformer-2017",
+  "title": "Attention Is All You Need (The Transformer Architecture)",
+  "slug": "attention-is-all-you-need",
+  "category": "Foundations & Architectures",
+  "level": "beginner-to-advanced",
+  "readTime": "7 min read",
+  "model3dSlot": "/models/ai-brain.glb",
+  "scene3dComponent": "AttentionBeams3D",
+  "prestige": {
+    "year": 2017,
+    "authors": "Ashish Vaswani et al. (Reviewed by Lakshya Padhan)",
+    "lab": "Google Brain / Google Research (Technical Review: Chandigarh University)",
+    "venue": "NeurIPS 2017 (Original Paper)",
+    "sourceNote": "Synthesized from 'Attention Is All You Need: A Technical Review of the Transformer Architecture and Its Impact on Modern Artificial Intelligence' by Lakshya Padhan.",
+    "whyThisPaperIsLegendary": "This single architecture triggered the entire Generative AI era. By throwing away slow word-by-word RNNs and organizing sequence modeling purely around Self-Attention, it unlocked massive GPU parallelization and directly birthed GPT, BERT, Vision Transformers (ViT), and modern multimodal LLMs.",
+    "modernAppsPoweredByIt": [
+      "ChatGPT & Claude",
+      "Gemini",
+      "Google Translate",
+      "GitHub Copilot & AI Coding Agents",
+      "Vision Transformers (ViT) in Image AI"
+    ]
+  },
+  "levels": {
+    "beginner": {
+      "hinglish": {
+        "hook": "Socho aap exam mein ek lamba paragraph padh rahi ho aur important words ko highlighter se mark karti ho taaki turant answer samajh aaye. Transformer AI bilkul wahi karta hai—wo poora sentence ek saath dekhta hai aur jo words aapas mein connected hain unpar spotlight daalta hai.",
+        "problemBefore": "Purane AI models (RNN aur LSTM) ek sentence ko bilkul kachhue ki tarah ek-ek word karke left se right padhte the. Agar sentence lamba hota tha, toh end tak pahunchte-pahunchte shuruat ke words bhool jaate the aur training mein bahut time lagta tha.",
+        "coreIdea": "Transformer ne kaha: ek-ek word wait karne ki zaroorat nahi! Self-Attention ki madad se har word ek hi waqt mein baaki sab words se pooch leta hai ki 'mera tumse kya rishta hai?'. Jaise sentence 'The student submitted the assignment because he completed it' mein 'he' turant 'student' se jud jaata hai.",
+        "realWorldUse": "Aaj jab aap ChatGPT se sawal poochti hain, YouTube captions translate karti hain, ya code likhwati hain—peeche yahi Transformer engine kaam kar raha hota hai."
+      },
+      "english": {
+        "hook": "Imagine reading a long exam passage and highlighting only the clues that connect to your question. The Transformer works the same way: it looks at the whole sentence at once and shines a bright spotlight on the words that matter most to each other.",
+        "problemBefore": "Older AI models like RNNs and LSTMs had to read text strictly one word at a time. Because each step waited for the previous step, training was slow on GPUs and long-distance word connections easily faded away.",
+        "coreIdea": "Instead of reading step by step, the Transformer removes recurrence completely and uses Self-Attention. Every word directly compares itself with every other word in parallel—so in 'The student submitted the assignment because he completed it', 'he' immediately connects to 'student'.",
+        "realWorldUse": "Modern chatbots, instant language translators, code assistants, and even image-recognition Vision Transformers are all built on this exact blueprint."
+      }
+    },
+    "intermediate": {
+      "hinglish": {
+        "architectureSummary": "Original Transformer ek 6-layer Encoder aur 6-layer Decoder stack hai (d_model = 512). Input tokens pehle vectors (Embeddings) bante hain, unme word order batane ke liye Sinusoidal Positional Encoding judti hai, aur phir Multi-Head Attention (8 parallel heads, har head 64-dim) alag-alag patterns ek saath pakadta hai.",
+        "practicalIntuition": "Har token ke 3 vector roles bante hain: Query (kya dhoondh raha hai), Key (apna label kya hai), aur Value (andar kya info hai). Encoder poore input ko bidirectional dekhta hai, jabki Decoder mein 'Causal Mask' lagta hai taaki AI next word predict karte waqt future words par cheating na kar sake."
+      },
+      "english": {
+        "architectureSummary": "The base Transformer pairs a 6-layer Encoder with a 6-layer Decoder (d_model = 512, d_ff = 2048). Token embeddings are combined with Sinusoidal Positional Encodings so the model knows word order without recurrence, then processed through 8 parallel attention heads (64 dimensions each), residual connections, and Layer Normalization.",
+        "practicalIntuition": "Every token projects into Query (what it searches for), Key (what it advertises), and Value (the content it passes forward). Encoder self-attention sees all tokens simultaneously, while Decoder self-attention uses causal masking so token generation stays strictly autoregressive."
+      },
+      "architectureSteps": [
+        "1. Convert input tokens into 512-D embeddings and add Sinusoidal Positional Encoding (X = E + P).",
+        "2. Project X into Query (Q), Key (K), and Value (V) across 8 parallel attention heads (d_k = d_v = 64).",
+        "3. Compute Scaled Dot-Product Attention and pass through Add & LayerNorm + Position-Wise Feed-Forward Network (FFN).",
+        "4. Repeat across 6 Encoder layers, then feed Keys & Values into the 6-layer Decoder's cross-attention.",
+        "5. Apply Masked Self-Attention in the Decoder, followed by a Linear layer + Softmax to predict the next token probability."
+      ],
+      "apiAndVectorLink": "Whenever your app calls an LLM API (like Gemini, OpenAI, or Anthropic), your prompt string is tokenized into IDs, mapped to embedding vectors, and processed by Transformer attention layers. Context window limits and API token pricing exist directly because attention matrices scale quadratically with the number of input tokens.",
+      "keyBenchmarks": [
+        "WMT 2014 English-to-German: 28.4 BLEU (Transformer Big) and 27.3 BLEU (Base), beating prior RNN/CNN ensembles by >2 BLEU.",
+        "WMT 2014 English-to-French: 41.0 BLEU (Transformer Big) in 3.5 days on 8 NVIDIA P100 GPUs.",
+        "Training compute: ~3.3e18 FLOPs (Base, 12 hours) and ~2.3e19 FLOPs (Big) vs ~1.8e20 FLOPs for GNMT + RL Ensemble."
+      ]
+    },
+    "advanced": {
+      "equations": [
+        {
+          "name": "Scaled Dot-Product Attention",
+          "formula": "Attention(Q, K, V) = softmax((Q * K^T) / sqrt(d_k)) * V",
+          "explanation": "Dividing dot products by sqrt(d_k) prevents large magnitudes from pushing softmax into regions with vanishingly small gradients."
+        },
+        {
+          "name": "Multi-Head Attention",
+          "formula": "MultiHead(Q, K, V) = Concat(head_1, ..., head_h) * W^O, where head_i = Attention(Q*W_i^Q, K*W_i^K, V*W_i^V)",
+          "explanation": "Projects representations into h=8 distinct 64-D subspaces so the model jointly attends to multiple relational patterns at roughly the same cost as single-head full attention."
+        },
+        {
+          "name": "Sinusoidal Positional Encoding",
+          "formula": "PE(pos, 2i) = sin(pos / 10000^(2i / d_model)); PE(pos, 2i+1) = cos(pos / 10000^(2i / d_model))",
+          "explanation": "Encodes absolute token positions using multi-frequency waves so relative offsets can be expressed as linear transformations."
+        },
+        {
+          "name": "Position-Wise Feed-Forward & Residual Block",
+          "formula": "Output = LayerNorm(x + Sublayer(x)); FFN(x) = max(0, x*W_1 + b_1)*W_2 + b_2",
+          "explanation": "Stabilizes deep gradient flow via residual skip paths and expands each token independently from d_model=512 to d_ff=2048 and back."
+        }
+      ],
+      "tradeOffs": [
+        "Parallelism vs Sequence Complexity: Self-attention cuts sequential operations per layer from O(n) to O(1) and maximum path length to O(1), but increases per-layer complexity to O(n^2 * d) compared to O(n * d^2) for RNNs.",
+        "No Built-in Order: Dropping recurrence maximizes GPU utilization, but forces explicit positional representation schemes (sinusoidal, relative, or rotary)."
+      ],
+      "limitations": [
+        "Quadratic memory and compute scaling O(n^2) makes raw full self-attention expensive on very long documents, motivating Reformer (LSH attention), Longformer (local + global sparse attention), and Transformer-XL (segment recurrence).",
+        "Attention weights are diagnostic clues, not guaranteed faithful explanations of model reasoning (as debated in Jain & Wallace 2019 and Wiegreffe & Pinter 2019).",
+        "Parallelizable per-step math does not make frontier models cheap—scaling parameters and data still requires massive total compute."
+      ],
+      "researchTakeaways": [
+        "The breakthrough was not inventing attention (Bahdanau 2015 already paired attention with RNNs), but making self-attention the sole backbone for sequence modeling.",
+        "Modularity enabled rapid branching: decoder-only autoregressive models (GPT, GPT-3), bidirectional encoders (BERT), and non-text patch sequences (Vision Transformer)."
+      ]
+    }
+  },
+  "glossaryTerms": [
+    {
+      "term": "Self-Attention",
+      "shortDefinition": "A mechanism allowing every token in a sequence to weigh and pull context from every other token directly.",
+      "hinglishCue": "Har word baaki words se direct connect karke context samajhta hai."
+    },
+    {
+      "term": "Query, Key, Value (Q, K, V)",
+      "shortDefinition": "Three learned vector projections per token used to compute similarity scores (Q*K) and retrieve weighted information (V).",
+      "hinglishCue": "Query = kya dhoondhna hai, Key = tag/label, Value = asli jankari."
+    },
+    {
+      "term": "Positional Encoding",
+      "shortDefinition": "Numerical wave patterns added to token embeddings so a parallel model knows word order.",
+      "hinglishCue": "Har word ka seat number taaki 'Student helped Teacher' aur 'Teacher helped Student' mix na ho."
+    },
+    {
+      "term": "Causal Masking",
+      "shortDefinition": "Blocking future tokens during decoder attention so the model predicts strictly from past words.",
+      "hinglishCue": "Exam mein aage ka answer dekhne se rokne wala parda."
+    },
+    {
+      "term": "Quadratic Complexity O(n^2)",
+      "shortDefinition": "Compute and memory growing with the square of sequence length when every token compares with every other token.",
+      "hinglishCue": "Agar words 2x badhein, toh attention ka kaam 4x badh jaata hai."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q-trans-1",
+      "question": "Why does the Transformer need Positional Encoding, whereas an RNN does not?",
+      "options": [
+        "Transformers cannot store numbers larger than 512",
+        "Transformers process all tokens in parallel without recurrence, so they have no built-in sense of word order",
+        "RNNs already use sine and cosine waves inside their gates",
+        "Positional Encoding reduces quadratic complexity to linear complexity"
+      ],
+      "correctIndex": 1,
+      "explanation": "Because self-attention views all tokens simultaneously without sequential hidden states, positional encodings must be added to embeddings to inject word order."
+    },
+    {
+      "id": "q-trans-2",
+      "question": "Why are dot-product scores divided by sqrt(d_k) in Scaled Dot-Product Attention?",
+      "options": [
+        "To prevent large dot products from pushing softmax into regions with tiny gradients",
+        "To convert English tokens into German tokens faster",
+        "To remove the need for Value (V) vectors",
+        "To limit the model to 8 GPUs"
+      ],
+      "correctIndex": 0,
+      "explanation": "When d_k is large, dot products grow large in magnitude, saturating softmax and causing vanishing gradients during training."
+    },
+    {
+      "id": "q-trans-3",
+      "question": "What is the biggest computational bottleneck of standard full self-attention as documents get very long?",
+      "options": [
+        "Sequential path length grows as O(n)",
+        "It cannot run on NVIDIA GPUs",
+        "Pairwise token comparisons scale quadratically as O(n^2)",
+        "It only supports 1 attention head"
+      ],
+      "correctIndex": 2,
+      "explanation": "Comparing every token against every other token produces an n x n attention matrix, resulting in O(n^2) memory and O(n^2 * d) compute complexity."
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "id": "paper-hindi-wsd-word2vec-2022",
+  "title": "Distributed Word Representations in Vector Space & Hindi Word Sense Disambiguation",
+  "slug": "hindi-wsd-word-embeddings",
+  "category": "Embeddings, Vectors & Indian Language NLP",
+  "level": "beginner-to-advanced",
+  "readTime": "6 min read",
+  "model3dSlot": "/models/cloud-island.glb",
+  "scene3dComponent": "VectorSpace3D",
+  "prestige": {
+    "year": 2022,
+    "authors": "Archana Kumari and D.K. Lobiyal (building on Mikolov et al. 2013 Word2Vec)",
+    "lab": "School of Computer and Systems Sciences, Jawaharlal Nehru University (JNU), New Delhi",
+    "venue": "Journal of King Saud University - Computer and Information Sciences (Elsevier, Vol. 34)",
+    "sourceNote": "Directly converted from Kumari & Lobiyal (DOI: 10.1016/j.jksuci.2021.03.008), bridging Word2Vec/FastText theory with practical Indian-language NLP.",
+    "whyThisPaperIsLegendary": "Word Sense Disambiguation (WSD) is considered an 'AI-Complete' problem—one of the hardest puzzles in AI—especially for low-resource Indian languages like Hindi where labeled datasets are scarce. This paper shows how unsupervised Word2Vec embeddings, clustering, and Cosine Similarity solve real Hindi ambiguity (like 'आम' = Mango vs Common, 'उत्तर' = North vs Answer) without needing expensive manual dictionaries.",
+    "modernAppsPoweredByIt": [
+      "Semantic Search & RAG Vector Databases",
+      "Hindi & Regional Voice Assistants",
+      "Auto-Correct & Search Autocomplete",
+      "Multilingual Translation Systems",
+      "News & Review Sentiment Analyzers"
+    ]
+  },
+  "levels": {
+    "beginner": {
+      "hinglish": {
+        "hook": "Hindi mein ek hi shabd ke kai matlab hote hain—jaise 'राम आम खाता है' mein 'आम' ka matlab fal (Mango) hai, aur 'आम आदमी' mein 'आम' ka matlab sadharan (Common) hai. Insaan aas-paas ke shabdon se turant samajh jaata hai, par computer kaise samjhe?",
+        "problemBefore": "Purane tarike (jaise Bag-of-Words) sirf ginti karte the ki kaunsa word kitni baar aaya, unhe words ka matlab ya rishta pata hi nahi hota tha. Aur Hindi ke liye English jitni badi tagged dictionaries bhi nahi thin.",
+        "coreIdea": "Word2Vec har shabd ko ek number-list (Vector) mein badal kar 3D/multi-dimensional space mein rakh deta hai. Jo shabd ek jaise mahaul mein aate hain (jaise 'हिमालय', 'भारत', 'दिशा'), unke vectors paas-paas cluster bana lete hain. Phir Cosine Similarity se AI check karta hai ki sentence ka context kis cluster ke sabse kareeb hai!",
+        "realWorldUse": "Yahi Vector Space + Cosine Similarity wala logic aaj har modern RAG chatbot, Google Search, aur Hindi-English AI apps ke andar documents aur meaning dhoondhne ke liye use hota hai."
+      },
+      "english": {
+        "hook": "A single word can carry completely different meanings depending on context: in Hindi, 'उत्तर' (Uttar) can mean either 'North direction' or 'Answer', and 'आम' (Aam) means either 'Mango' or 'Common'. Humans solve this instantly using nearby words, but computers need math.",
+        "problemBefore": "Basic count methods like Bag-of-Words and TF-IDF create huge, sparse tables that only count word frequency—they cannot tell that two words have related meanings, and low-resource languages like Hindi lacked huge hand-tagged datasets.",
+        "coreIdea": "Word2Vec learns dense number vectors (embeddings) purely from raw unlabeled text like Hindi Wikipedia. Words appearing in similar contexts land in nearby geometric clusters. To pick the right meaning of an ambiguous word, the model averages the vectors of surrounding words and measures Cosine Similarity to find the closest meaning cluster.",
+        "realWorldUse": "This exact recipe—turning text into dense vectors and ranking matches with Cosine Similarity—is the mathematical engine behind modern RAG systems, vector databases, and multilingual search."
+      }
+    },
+    "intermediate": {
+      "hinglish": {
+        "architectureSummary": "Paper 4 embedding methods compare karta hai: Bag-of-Words, TF-IDF, Word2Vec (CBOW & Skip-Gram), aur FastText (sub-word n-grams jo naye/OOV words bhi handle karta hai). 55,000 Hindi Wikipedia articles (68.6 lakh+ tokens) par unsupervised training karke context clusters banaye gaye, aur phir Cosine Similarity se best sense select kiya gaya.",
+        "practicalIntuition": "Example from paper: Sentence 'हिमालय भारत के उत्तर में स्थित है' ke liye model ne Cluster 1 (Answer) ka cosine score 0.7097 aur Cluster 2 (North direction) ka score 0.741 nikala—highest score (0.741) jeeta aur AI ne sahi matlab 'उत्तर दिशा' chuna!"
+      },
+      "english": {
+        "architectureSummary": "The study compares four text vectorization approaches—Bag-of-Words, TF-IDF, Word2Vec (CBOW and Skip-Gram), and FastText (sub-word n-grams for Out-of-Vocabulary words). Trained unsupervised on 55,000 Hindi Wikipedia articles (~6.86M tokens), the pipeline builds context clusters as an automatic sense inventory and selects the winning sense via maximum Cosine Similarity.",
+        "practicalIntuition": "For the test sentence 'Himalaya is situated in the north (उत्तर) of India', the system computes the context vector around 'उत्तर' and compares it against sense cluster centroids: Cluster 1 (Answer) scores 0.7097 while Cluster 2 (North Direction) scores 0.741—cleanly disambiguating the sense without a manual dictionary."
+      },
+      "architectureSteps": [
+        "1. Preprocess raw Hindi corpus (55,000 Wikipedia articles): strip punctuation, non-Hindi tokens, extra whitespace, and stopwords, then tokenize.",
+        "2. Train dense Word2Vec embeddings (best config: dimension=100, window=10, epochs=10, min_count=2) via Gensim.",
+        "3. Build Sense Inventory via Context Clustering: collect neighboring context vectors for every occurrence of a target word and compute each cluster's centroid.",
+        "4. Given a test sentence S and ambiguous word w, compute its Context Vector (CV) by combining/averaging the embeddings of words inside context window C.",
+        "5. Compute Cosine Similarity between CV and every sense cluster centroid; assign the sense with argmax Cosine Similarity."
+      ],
+      "apiAndVectorLink": "This paper directly bridges into Track 4 (RAG & Vector Databases): in production AI apps, you call an Embeddings API to convert documents into dense vectors, store them in a vector DB (like pgvector/Supabase), and run Cosine Similarity at query time to retrieve the exact matching context chunk.",
+      "keyBenchmarks": [
+        "Proposed Hindi WSD Model: 54.00% Accuracy, 62.00% Precision, 53.44% Recall, and 57.36% F1-score on 100 polysemous Hindi test cases.",
+        "Best Dataset Performance (BBC Hindi): 0.591 F1-score with stopwords (0.60 Accuracy) and 0.582 F1 without stopwords; optimal context window size = 8.",
+        "Intrinsic Similarity (IIIT Hyderabad Hindi 200-pair benchmark, Pearson r): 0.557 (Our Embeddings) vs 0.575 (FT-W), 0.551 (FT-WC), and 0.626 (IndicNLP).",
+        "Training Speed (157,835 vocab): Word2Vec CBOW (3.45 min) was fastest, followed by Word2Vec Skip-Gram (11.84 min), FastText CBOW (12.69 min), and FastText Skip-Gram (21.01 min)."
+      ]
+    },
+    "advanced": {
+      "equations": [
+        {
+          "name": "TF-IDF Weighting",
+          "formula": "TF-IDF(t, d) = TF(t, d) * log10(Total_Docs / Docs_Containing_t)",
+          "explanation": "Statistical baseline that rewards terms frequent in one document but rare across the corpus, yet produces sparse vectors blind to semantics."
+        },
+        {
+          "name": "Word2Vec CBOW Objective",
+          "formula": "Maximize (1/T) * sum_{t=1..T} log P(x_t | x_(t-n), ..., x_(t-1), x_(t+1), ..., x_(t+n))",
+          "explanation": "Predicts the center target word from surrounding context words; fast to train (3.45 min) but ignores word order inside the window."
+        },
+        {
+          "name": "Word2Vec Skip-Gram Objective",
+          "formula": "Maximize (1/T) * sum_{t=1..T} sum_{-m <= j <= m, j != 0} log P(x_(t+j) | x_t)",
+          "explanation": "Predicts surrounding context words from a single target word; slower than CBOW but produces stronger representations for rare words."
+        },
+        {
+          "name": "Cosine Similarity & Sense Selection",
+          "formula": "Cosine(A, B) = (A . B) / (||A|| * ||B||); s* = argmax_{s_i} Cosine(c_w, s_i)",
+          "explanation": "Measures the angle between the target context vector c_w and candidate sense centroid s_i, making similarity independent of raw document length."
+        }
+      ],
+      "tradeOffs": [
+        "Word2Vec vs FastText: Word2Vec is significantly faster to train and memory-efficient on huge vocabularies, but fails on Out-of-Vocabulary (OOV) words; FastText sums character n-grams to handle rare/OOV words at nearly 2x-3x training time.",
+        "Context Window Size: Too small (window=2) misses broader semantic clues, while too large (window=10) injects noisy unrelated words; accuracy across all 4 Hindi datasets peaked at a moderate window size of 8."
+      ],
+      "limitations": [
+        "Static Word2Vec assigns one fixed vector per word type during initial embedding training, requiring downstream context-averaging and clustering to separate polysemous senses (unlike contextual Transformer embeddings such as mBERT/IndicBERT).",
+        "Simple summation/averaging of context word vectors ignores syntactic word order and grammatical structure.",
+        "Performance strongly depends on corpus scale—low-resource languages still lag behind high-resource English corpora."
+      ],
+      "researchTakeaways": [
+        "Fully unsupervised embeddings + clustering provide a lightweight, dictionary-free baseline for low-resource Indian languages where annotated WSD corpora are unavailable.",
+        "Removing stopwords reduced training time and boosted Precision (up to 0.667 on BBC Hindi), though keeping stopwords preserved slightly higher Recall and F1 (0.591 vs 0.582)."
+      ]
+    }
+  },
+  "glossaryTerms": [
+    {
+      "term": "Word Embedding",
+      "shortDefinition": "A dense numeric vector representing a word's meaning in multi-dimensional space so semantically similar words sit close together.",
+      "hinglishCue": "Har shabd ka GPS coordinate jo uske matlab ki location batata hai."
+    },
+    {
+      "term": "Word Sense Disambiguation (WSD)",
+      "shortDefinition": "The NLP task of identifying which exact meaning of an ambiguous word fits a given sentence context.",
+      "hinglishCue": "Ye pehchanna ki 'आम' ka matlab fal hai ya 'common'."
+    },
+    {
+      "term": "Cosine Similarity",
+      "shortDefinition": "A metric measuring the cosine of the angle between two vectors (closer to 1 means more similar direction/meaning).",
+      "hinglishCue": "Do vectors kis angle par hain—jitna chhota angle, utna zyada match."
+    },
+    {
+      "term": "CBOW vs Skip-Gram",
+      "shortDefinition": "The two Word2Vec training architectures: CBOW predicts a center word from neighbors, while Skip-Gram predicts neighbors from a center word.",
+      "hinglishCue": "CBOW = padosiyon se beech ka word guess karo; Skip-Gram = beech ke word se padosi guess karo."
+    },
+    {
+      "term": "Out-of-Vocabulary (OOV) Word",
+      "shortDefinition": "A word encountered during testing that never appeared in the training dataset—handled better by FastText's sub-word n-grams than Word2Vec.",
+      "hinglishCue": "Wo naya shabd jo AI ne training mein kabhi dekha hi nahi."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q-wsd-1",
+      "question": "Why does FastText handle Out-of-Vocabulary (OOV) and rare words better than standard Word2Vec?",
+      "options": [
+        "FastText translates every Hindi word into English first",
+        "FastText breaks words into character sub-word n-grams and sums their vectors to build an embedding even for unseen words",
+        "FastText uses a 1000-way Softmax over images",
+        "FastText removes all nouns from the vocabulary"
+      ],
+      "correctIndex": 1,
+      "explanation": "While Word2Vec fails on unseen words, FastText represents each word as a sum of character n-gram vectors, allowing it to construct meaningful embeddings for rare or new words."
+    },
+    {
+      "id": "q-wsd-2",
+      "question": "In the paper's Hindi WSD example for 'उत्तर', why did the model choose 'North Direction' (Cluster 2) over 'Answer' (Cluster 1)?",
+      "options": [
+        "Cluster 2 had a higher Cosine Similarity score (0.741 vs 0.7097) with the sentence's context vector",
+        "Cluster 2 appeared earlier in alphabetical order",
+        "The user manually tagged 'हिमालय' as a noun",
+        "TF-IDF deleted the word 'जवाब'"
+      ],
+      "correctIndex": 0,
+      "explanation": "The disambiguation algorithm picks argmax Cosine Similarity between the test context vector and each sense cluster centroid (0.741 > 0.7097)."
+    },
+    {
+      "id": "q-wsd-3",
+      "question": "What did the authors observe when varying the context window size from 2 to 10 across the four Hindi datasets?",
+      "options": [
+        "Window size 2 always gave 100% accuracy",
+        "Larger windows always linearly improved accuracy without limit",
+        "Very small or very large windows hurt performance; a moderate window size (8) achieved the peak accuracy",
+        "Context window size had zero effect on accuracy"
+      ],
+      "correctIndex": 2,
+      "explanation": "Too few neighbors lack context, while too many (window=10) pull in noisy unrelated words; accuracy peaked at context size 8 across all four datasets."
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "id": "paper-alexnet-2012",
+  "title": "ImageNet Classification with Deep Convolutional Neural Networks (AlexNet)",
+  "slug": "alexnet-imagenet-cnn",
+  "category": "Computer Vision & Deep Learning Boom",
+  "level": "beginner-to-advanced",
+  "readTime": "6 min read",
+  "model3dSlot": "/models/ai-brain.glb",
+  "scene3dComponent": "NeuralNet3D",
+  "prestige": {
+    "year": 2012,
+    "authors": "Alex Krizhevsky, Ilya Sutskever, and Geoffrey E. Hinton",
+    "lab": "University of Toronto",
+    "venue": "NIPS 2012 / Communications of the ACM (June 2017)",
+    "sourceNote": "Directly converted from Krizhevsky, Sutskever, and Hinton (DOI: 10.1145/3065386).",
+    "whyThisPaperIsLegendary": "This is the 'Big Bang' paper of modern Deep Learning. Before 2012, experts rejected neural networks and hand-coded image rules. AlexNet (called SuperVision) crushed the ImageNet contest by slashing top-5 error from 26.2% down to 15.3% using GPUs, ReLU, and Dropout—proving that big data + deep networks + GPU compute beats manual programming.",
+    "modernAppsPoweredByIt": [
+      "Face Unlock & Photo Tagging",
+      "Self-Driving Car Vision",
+      "Medical X-Ray & MRI AI",
+      "Google Lens & Visual Search",
+      "Instagram / Snapchat AR Filters"
+    ]
+  },
+  "levels": {
+    "beginner": {
+      "hinglish": {
+        "hook": "Jab aap kisi billi (cat) ko dekhti hain, aapka dimaag pehle edges aur colors dekhta hai, phir kaan aur aankhein pehchanta hai, aur tab bolta hai 'ye billi hai!'. AlexNet ne computer ko bilkul isi layer-by-layer tareeke se photos dekhna sikhaya.",
+        "problemBefore": "2012 se pehle programmers haath se rules likhte the ki car ya dog kaisa dikhta hai. Par real photos mein light, angle aur background badalte hi wo purane programs fail ho jaate the.",
+        "coreIdea": "Authors ne 12 lakh (1.2 million) photos aur 2 powerful gaming GPUs lekar ek 8-layer Deep CNN train kiya. Unhone 3 smart tricks lagayi: ReLU (fast learning ke liye), Dropout (taaki AI ratta na mare), aur Data Augmentation (ek photo ko crop aur flip karke 2048x zyada practice karwana).",
+        "realWorldUse": "Aaj Google Photos aapke doston ke chehre pehchan leta hai, self-driving cars red light dekhti hain, aur crop-disease apps patton ki photo se bimari bata deti hain—is sabki shuruat AlexNet se hui."
+      },
+      "english": {
+        "hook": "When you spot a cat, your eyes first notice simple edges and colors, combine them into ears and whiskers, and finally recognize the whole cat. AlexNet taught computers to see photos using that exact layered hierarchy.",
+        "problemBefore": "Before 2012, computer vision engineers tried to hand-program visual rules. Those systems collapsed whenever lighting, camera angles, or backgrounds changed in real-world photographs.",
+        "coreIdea": "Using 1.2 million ImageNet photos and two gaming GPUs, the authors trained an 8-layer Convolutional Neural Network. They unlocked breakthrough speed and accuracy with ReLU activations, Dropout (turning off random neurons so the network cannot memorize), and Data Augmentation (cropping, flipping, and lighting-shifting photos).",
+        "realWorldUse": "Face ID, Google Lens visual search, autonomous driving cameras, and AI medical diagnostics all grew out of the deep CNN paradigm ignited by AlexNet."
+      }
+    },
+    "intermediate": {
+      "hinglish": {
+        "architectureSummary": "AlexNet mein 8 weight layers hain: 5 Convolutional layers (jo image se edges, textures aur shapes nikalte hain) aur 3 Fully Connected layers (jo final 1000-class Softmax prediction dete hain). Total 60 million parameters aur 650,000 neurons ko 2 NVIDIA GTX 580 (3GB each) GPUs par split karke 5-6 din tak train kiya gaya.",
+        "practicalIntuition": "Last hidden layer har image ko ek 4096-dimensional vector (embedding) mein badal deta hai. Agar do photos (jaise alag pose mein khade do elephants) ke 4096-D vectors ka Euclidean distance chhota ho, toh AI samajh jaata hai ki wo visually similar hain—bina pixels match kiye!"
+      },
+      "english": {
+        "architectureSummary": "AlexNet consists of 8 learned layers: 5 Convolutional layers for hierarchical feature extraction and 3 Fully Connected layers feeding a 1000-way Softmax classifier. Because its 60M parameters and 650,000 neurons exceeded one 3GB GPU, the authors split kernels across two NVIDIA GTX 580 GPUs with selective inter-GPU communication at layer 3 and the FC layers.",
+        "practicalIntuition": "Beyond classification, the final 4096-dimensional hidden layer acts as a semantic image embedding. Comparing Euclidean distances between these 4096-D vectors retrieves semantically similar images (e.g., elephants in totally different poses) even when raw pixels look completely different."
+      },
+      "architectureSteps": [
+        "1. Input: Down-sample images to 256x256, subtract mean RGB pixel value, and extract random 224x224x3 patches.",
+        "2. Conv1 (96 kernels, 11x11x3, stride 4) + ReLU + Local Response Normalization (LRN) + Overlapping Max-Pooling (s=2, z=3).",
+        "3. Conv2 (256 kernels, 5x5x48) + ReLU + LRN + Overlapping Max-Pooling.",
+        "4. Conv3 (384 kernels, 3x3x256), Conv4 (384 kernels, 3x3x192), and Conv5 (256 kernels, 3x3x192) stacked directly + Max-Pooling after Conv5.",
+        "5. Two Fully Connected layers (4096 neurons each) with Dropout (p=0.5), ending in a 1000-way Softmax probability output."
+      ],
+      "apiAndVectorLink": "Vision APIs (like image tagging, OCR, or visual product search) follow this exact embedding pipeline: an image enters a CNN or ViT backbone, gets compressed into a dense feature vector (like AlexNet's 4096-D vector), and is then matched in a vector database or classified via Softmax.",
+      "keyBenchmarks": [
+        "ILSVRC-2010 Test Set: 37.5% Top-1 error and 17.0% Top-5 error (beating SIFT+FVs at 45.7% / 25.7%).",
+        "ILSVRC-2012 Competition: Winning 15.3% Top-5 test error (7-CNN ensemble) vs 26.2% for the second-best entry.",
+        "ReLU Training Speed: Reached 25% CIFAR-10 training error 6x faster than an equivalent tanh network."
+      ]
+    },
+    "advanced": {
+      "equations": [
+        {
+          "name": "Rectified Linear Unit (ReLU)",
+          "formula": "f(x) = max(0, x)",
+          "explanation": "Non-saturating activation that avoids the slow gradient saturation of tanh(x) or sigmoid (1 + e^-x)^-1 during deep network training."
+        },
+        {
+          "name": "Local Response Normalization (LRN)",
+          "formula": "b^i_(x,y) = a^i_(x,y) / (k + alpha * sum_{j=max(0, i-n/2)}^{min(N-1, i+n/2)} (a^j_(x,y))^2)^beta",
+          "explanation": "Implements biologically inspired lateral inhibition across n=5 adjacent kernel maps (k=2, alpha=1e-4, beta=0.75), reducing top-1 error by 1.4%."
+        },
+        {
+          "name": "PCA RGB Color Augmentation",
+          "formula": "I_xy_new = I_xy + [p_1, p_2, p_3] * [alpha_1*lambda_1, alpha_2*lambda_2, alpha_3*lambda_3]^T",
+          "explanation": "Perturbs RGB intensities along principal eigenvectors (alpha ~ N(0, 0.1)) so object identity stays invariant to lighting changes, cutting top-1 error by over 1%."
+        },
+        {
+          "name": "SGD with Momentum & Weight Decay",
+          "formula": "v_(i+1) = 0.9 * v_i - 0.0005 * eps * w_i - eps * grad(L_Di); w_(i+1) = w_i + v_(i+1)",
+          "explanation": "Batch size 128, momentum 0.9, weight decay 0.0005 (which notably reduced training error too, not just overfitting)."
+        }
+      ],
+      "tradeOffs": [
+        "Dropout (p=0.5) dramatically prevents co-adaptation and overfitting in the 4096-D fully connected layers, but roughly doubles the number of iterations required to converge.",
+        "Depth vs Parameter Count: Removing any single middle convolutional layer (each holding <=1% of total parameters) drops top-1 accuracy by ~2%, proving depth matters more than raw parameter count in FC layers."
+      ],
+      "limitations": [
+        "Heavily bounded by 2012 GPU VRAM (3GB per GTX 580), forcing manual split-GPU architecture tricks and 5-6 days of training.",
+        "Purely supervised learning on static images—lacks temporal understanding of video and requires massive human-labeled datasets like ImageNet.",
+        "High-dimensional 4096-D Euclidean retrieval is computationally slow without further compression (e.g., binary hashing via autoencoders)."
+      ],
+      "researchTakeaways": [
+        "GPU specialization emerged naturally during training: GPU 1 learned largely color-agnostic edge/orientation filters, while GPU 2 learned color-specific blob filters.",
+        "Data + Compute + General Learning beat hand-engineered SIFT/Fisher Vector pipelines—a core lesson that scaled straight into modern foundation models."
+      ]
+    }
+  },
+  "glossaryTerms": [
+    {
+      "term": "Convolutional Neural Network (CNN)",
+      "shortDefinition": "A neural network that slides small learned filters (kernels) across images to detect local patterns like edges, textures, and objects.",
+      "hinglishCue": "Image par chhote magnifying glass (filters) ghumakar shapes pehchanne wala AI."
+    },
+    {
+      "term": "ReLU (Rectified Linear Unit)",
+      "shortDefinition": "An activation function f(x) = max(0, x) that keeps positive signals and zeroes out negative ones, speeding up deep training dramatically.",
+      "hinglishCue": "Negative numbers ko 0 aur positive ko same rakhne wala fast switch."
+    },
+    {
+      "term": "Dropout",
+      "shortDefinition": "A regularization technique that randomly turns off neurons (e.g., 50%) during each training step to stop overfitting.",
+      "hinglishCue": "Training mein randomly aadhe neurons ko chhutti dena taaki har neuron khud smart bane."
+    },
+    {
+      "term": "Data Augmentation",
+      "shortDefinition": "Creating label-preserving variations of training images (crops, flips, color shifts) to artificially expand a dataset.",
+      "hinglishCue": "Ek hi photo ko palat kar aur crop karke AI ko zyada practice karwana."
+    },
+    {
+      "term": "Overfitting",
+      "shortDefinition": "When a model memorizes training examples too tightly and performs poorly on unseen test data.",
+      "hinglishCue": "Kitab ke sawal rat lena par exam mein naya sawal aate hi atak jaana."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q-alex-1",
+      "question": "Why did AlexNet replace traditional tanh/sigmoid activations with ReLU neurons?",
+      "options": [
+        "ReLU reduces the image size from 256x256 to 224x224",
+        "ReLU is non-saturating, enabling deep CNNs to train several times faster (6x faster on CIFAR-10)",
+        "ReLU eliminates the need for labeled training data",
+        "ReLU automatically splits the network across two GPUs"
+      ],
+      "correctIndex": 1,
+      "explanation": "Saturating functions like tanh slow down gradient descent; ReLU f(x) = max(0, x) kept gradients flowing and trained 6x faster to 25% error on CIFAR-10."
+    },
+    {
+      "id": "q-alex-2",
+      "question": "How does Dropout prevent overfitting in AlexNet's fully connected layers?",
+      "options": [
+        "By permanently deleting half the training images",
+        "By randomly zeroing hidden neuron outputs with probability 0.5 during training so neurons cannot co-adapt",
+        "By lowering the GPU clock speed during backpropagation",
+        "By replacing Softmax with Euclidean distance"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dropout forces every neuron to learn robust features independently because it cannot rely on specific neighbor neurons being present on any forward pass."
+    },
+    {
+      "id": "q-alex-3",
+      "question": "What happened when the authors removed even a single middle convolutional layer (containing <=1% of parameters)?",
+      "options": [
+        "Accuracy improved because overfitting vanished",
+        "Top-1 performance dropped by roughly 2%, proving network depth was critical",
+        "Nothing changed because fully connected layers hold 95% of parameters",
+        "The model stopped recognizing colors"
+      ],
+      "correctIndex": 1,
+      "explanation": "Even though individual conv layers contain tiny parameter fractions, removing any one degraded top-1 accuracy by ~2%, confirming the power of hierarchical depth."
+    }
+  ]
+}

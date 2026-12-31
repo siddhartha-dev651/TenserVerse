@@ -1,0 +1,909 @@
+{
+  "id": "quiz-pytorch-bank",
+  "topic": "PyTorch",
+  "slug": "pytorch-quiz",
+  "title": "PyTorch Deep Learning Quiz Bank (Basic to Advanced)",
+  "totalQuestions": 50,
+  "questions": [
+    {
+      "id": "quiz-pytorch-bank-001",
+      "topic": "PyTorch",
+      "subtopic": "Tensors",
+      "difficulty": "basic",
+      "type": "bug-hunt",
+      "question": "What happens if you compute a + b when a is on cpu and b is on cuda:0?",
+      "codeSnippet": "c = a_cpu + b_cuda",
+      "options": [
+        "Silently copies a to GPU",
+        "Raises RuntimeError: all tensors must be on the same device",
+        "Returns zeros",
+        "Converts to NumPy"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "PyTorch hidden PCIe transfer nahi karta — explicit .to(device) chahiye.",
+      "explanation": "Device mismatches raise RuntimeError to prevent silent latency bugs."
+    },
+    {
+      "id": "quiz-pytorch-bank-002",
+      "topic": "PyTorch",
+      "subtopic": "Tensors",
+      "difficulty": "basic",
+      "type": "code-output",
+      "question": "What is the shape of torch.randn(4, 3).unsqueeze(0)?",
+      "codeSnippet": "x = torch.randn(4, 3).unsqueeze(0)\nprint(tuple(x.shape))",
+      "options": [
+        "(4, 3, 1)",
+        "(1, 4, 3)",
+        "(4, 1, 3)",
+        "(12,)"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "unsqueeze(0) dim 0 par size-1 batch axis add karta hai.",
+      "explanation": "Inserts a singleton dimension at index 0 -> (1, 4, 3)."
+    },
+    {
+      "id": "quiz-pytorch-bank-003",
+      "topic": "PyTorch",
+      "subtopic": "Tensors",
+      "difficulty": "basic",
+      "type": "code-output",
+      "question": "What does x.squeeze() do to a tensor of shape (1, 16, 1, 8)?",
+      "codeSnippet": "y = torch.zeros(1, 16, 1, 8).squeeze()",
+      "options": [
+        "(16, 8)",
+        "(1, 16, 8)",
+        "(128,)",
+        "Error"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "squeeze() saare size-1 dimensions hata deta hai.",
+      "explanation": "Removes all dimensions of length 1 -> (16, 8)."
+    },
+    {
+      "id": "quiz-pytorch-bank-004",
+      "topic": "PyTorch",
+      "subtopic": "Dtypes",
+      "difficulty": "basic",
+      "type": "bug-hunt",
+      "question": "Why does nn.CrossEntropyLoss() raise an error if targets have dtype torch.float32?",
+      "codeSnippet": "loss = nn.CrossEntropyLoss()(logits, targets_float)",
+      "options": [
+        "Class index targets must be 64-bit integers (torch.long / int64)",
+        "Logits must be int64",
+        "Batch size must be 1",
+        "Needs Softmax"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "Class labels integer index (torch.long) hone chahiye.",
+      "explanation": "Standard class-index CrossEntropyLoss expects LongTensor targets."
+    },
+    {
+      "id": "quiz-pytorch-bank-005",
+      "topic": "PyTorch",
+      "subtopic": "Broadcasting",
+      "difficulty": "basic",
+      "type": "code-output",
+      "question": "What shape does torch.randn(8, 10, 64) + torch.randn(64) produce?",
+      "codeSnippet": "out = torch.randn(8, 10, 64) + torch.randn(64)",
+      "options": [
+        "(8, 10, 64)",
+        "(64,)",
+        "(8, 10, 128)",
+        "RuntimeError"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "Right-aligned trailing dim 64 match ho jaata hai.",
+      "explanation": "1D bias (64,) broadcasts cleanly across batch 8 and sequence 10."
+    },
+    {
+      "id": "quiz-pytorch-bank-006",
+      "topic": "PyTorch",
+      "subtopic": "NumPyBridge",
+      "difficulty": "basic",
+      "type": "bug-hunt",
+      "question": "What happens to a CPU PyTorch tensor created via torch.from_numpy(arr) if you mutate arr?",
+      "codeSnippet": "t = torch.from_numpy(arr)\narr[0] = 99",
+      "options": [
+        "t also changes because they share CPU memory zero-copy",
+        "t is unaffected",
+        "RuntimeError",
+        "Moves to GPU"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "from_numpy memory share karta hai, copy nahi banata.",
+      "explanation": "Use torch.tensor(arr) if you want an independent copy."
+    },
+    {
+      "id": "quiz-pytorch-bank-007",
+      "topic": "PyTorch",
+      "subtopic": "Matmul",
+      "difficulty": "basic",
+      "type": "code-output",
+      "question": "What is the output shape of (2, 4, 5, 16) @ (2, 4, 16, 5)?",
+      "codeSnippet": "scores = q @ k.transpose(-2, -1)",
+      "options": [
+        "(2, 4, 5, 5)",
+        "(2, 4, 16, 16)",
+        "(8, 5, 5)",
+        "RuntimeError"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "Last 2 dims (5,16) @ (16,5) -> (5,5), batch dims (2,4) preserve hoti hain.",
+      "explanation": "Batched matmul produces the (B, Heads, Seq, Seq) attention matrix."
+    },
+    {
+      "id": "quiz-pytorch-bank-008",
+      "topic": "PyTorch",
+      "subtopic": "Item",
+      "difficulty": "basic",
+      "type": "architecture",
+      "question": "Why log loss.item() instead of appending the raw loss tensor to a Python list?",
+      "codeSnippet": "history.append(loss.item())",
+      "options": [
+        "Faster printing only",
+        "Appending raw loss tensors retains the entire Autograd computation graph every step, leaking VRAM",
+        "loss cannot be in a list",
+        "Converts to bf16"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Raw tensor store karne se poora computation graph RAM/VRAM mein chipka rehta hai!",
+      "explanation": ".item() detaches and extracts a plain Python float."
+    },
+    {
+      "id": "quiz-pytorch-bank-009",
+      "topic": "PyTorch",
+      "subtopic": "Autograd",
+      "difficulty": "basic",
+      "type": "code-output",
+      "question": "For w=2.0 (requires_grad=True), y = w**3; y.backward(), what is w.grad?",
+      "codeSnippet": "w = torch.tensor(2.0, requires_grad=True)\n(w**3).backward()\nprint(w.grad.item())",
+      "options": [
+        "6.0",
+        "12.0",
+        "8.0",
+        "4.0"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "d(w^3)/dw = 3*w^2 = 3 * 4 = 12.0.",
+      "explanation": "Reverse-mode autodiff evaluates 3 * 2^2 = 12.0."
+    },
+    {
+      "id": "quiz-pytorch-bank-010",
+      "topic": "PyTorch",
+      "subtopic": "TrainingLoop",
+      "difficulty": "basic",
+      "type": "bug-hunt",
+      "question": "What happens if you forget optimizer.zero_grad() inside the training loop?",
+      "codeSnippet": "loss.backward()\noptimizer.step()",
+      "options": [
+        "Gradients reset automatically",
+        "Gradients accumulate (sum) across every batch, corrupting weight updates",
+        "Loss becomes 0",
+        "PyTorch crashes"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "backward() naye gradients ko purane .grad mein jodta rehta hai.",
+      "explanation": "Always clear gradients via optimizer.zero_grad(set_to_none=True) each step."
+    },
+    {
+      "id": "quiz-pytorch-bank-011",
+      "topic": "PyTorch",
+      "subtopic": "Eval",
+      "difficulty": "basic",
+      "type": "architecture",
+      "question": "Why call BOTH model.eval() AND with torch.no_grad(): during validation?",
+      "codeSnippet": "model.eval()\nwith torch.no_grad(): ...",
+      "options": [
+        "Redundant",
+        "eval() disables Dropout/freezes BatchNorm stats; no_grad() stops graph recording to save VRAM",
+        "eval() saves disk",
+        "no_grad() deletes weights"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Dono alag kaam karte hain — ek layer behavior, doosra autograd memory.",
+      "explanation": "Always pair both for accurate, fast, low-VRAM evaluation."
+    },
+    {
+      "id": "quiz-pytorch-bank-012",
+      "topic": "PyTorch",
+      "subtopic": "Module",
+      "difficulty": "basic",
+      "type": "architecture",
+      "question": "Why invoke model(x) instead of model.forward(x)?",
+      "codeSnippet": "out = model(x)",
+      "options": [
+        "Shorter only",
+        "model(x) runs __call__, triggering registered forward/backward hooks and PyTorch internals",
+        "forward() is private",
+        "model(x) runs on GPU automatically"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Direct forward() hooks aur internals bypass kar deta hai.",
+      "explanation": "Always call the module instance directly."
+    },
+    {
+      "id": "quiz-pytorch-bank-013",
+      "topic": "PyTorch",
+      "subtopic": "Seed",
+      "difficulty": "basic",
+      "type": "architecture",
+      "question": "What does torch.manual_seed(42) help ensure?",
+      "codeSnippet": "torch.manual_seed(42)",
+      "options": [
+        "Faster CUDA kernels",
+        "Reproducible random weight initialization and data sampling across runs",
+        "Lower loss",
+        "Smaller checkpoints"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Experiments compare karne ke liye reproducible randomness.",
+      "explanation": "Fixes RNG state for weight init and CPU/CUDA ops."
+    },
+    {
+      "id": "quiz-pytorch-bank-014",
+      "topic": "PyTorch",
+      "subtopic": "Activation",
+      "difficulty": "basic",
+      "type": "architecture",
+      "question": "Why do modern Transformers (BERT, GPT, ViT) favor GELU/SiLU over plain ReLU?",
+      "codeSnippet": "nn.GELU()",
+      "options": [
+        "Zero compute",
+        "Smooth non-zero gradient near 0 avoids dead neurons and improves Transformer convergence",
+        "Outputs integers",
+        "Removes LayerNorm"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Smooth curve zero ke paas dead-ReLU issue kam karti hai.",
+      "explanation": "GELU weights inputs smoothly by Gaussian CDF."
+    },
+    {
+      "id": "quiz-pytorch-bank-015",
+      "topic": "PyTorch",
+      "subtopic": "Checkpointing",
+      "difficulty": "basic",
+      "type": "architecture",
+      "question": "Why save model.state_dict() instead of torch.save(model, path)?",
+      "codeSnippet": "torch.save(model.state_dict(), 'ckpt.pt')",
+      "options": [
+        "state_dict() stores only clean parameter tensors, avoiding fragile pickle paths to class definitions",
+        "Smaller by 100x",
+        "Auto-trains faster",
+        "Converts to ONNX"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "Pickling poori class folder refactor hone par toot jaati hai.",
+      "explanation": "Saving state_dict keeps checkpoints portable and clean."
+    },
+    {
+      "id": "quiz-pytorch-bank-016",
+      "topic": "PyTorch",
+      "subtopic": "Shapes",
+      "difficulty": "medium",
+      "type": "bug-hunt",
+      "question": "Why can x.permute(0, 2, 1).view(B, -1) raise a RuntimeError?",
+      "codeSnippet": "x.permute(0, 2, 1).view(B, -1)",
+      "options": [
+        "permute deletes data",
+        "permute changes strides making memory non-contiguous; call .contiguous().view() or .reshape()",
+        "view forbids -1",
+        "Only works on CPU"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "view() ko lagatar contiguous memory chahiye.",
+      "explanation": "reshape() returns a view if contiguous or safely copies when needed."
+    },
+    {
+      "id": "quiz-pytorch-bank-017",
+      "topic": "PyTorch",
+      "subtopic": "ModuleList",
+      "difficulty": "medium",
+      "type": "bug-hunt",
+      "question": "What bug occurs if you store layers in a plain Python list self.blocks = [Block() for _ in range(6)]?",
+      "codeSnippet": "self.blocks = [Block() for _ in range(6)]",
+      "options": [
+        "Cannot loop in forward",
+        "PyTorch does not register those blocks in model.parameters() or move them on .to(device)",
+        "Trains 6x faster",
+        "Enables LoRA"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Plain Python list nn.Module ko dikhayi nahi deti — nn.ModuleList use karo!",
+      "explanation": "Parameters inside plain lists stay frozen and stuck on CPU."
+    },
+    {
+      "id": "quiz-pytorch-bank-018",
+      "topic": "PyTorch",
+      "subtopic": "CrossEntropy",
+      "difficulty": "medium",
+      "type": "bug-hunt",
+      "question": "What happens if your classifier ends with nn.Softmax(dim=-1) AND uses nn.CrossEntropyLoss()?",
+      "codeSnippet": "loss = nn.CrossEntropyLoss()(F.softmax(logits, -1), y)",
+      "options": [
+        "Better accuracy",
+        "Double-softmax squashes gradients and degrades training; CrossEntropyLoss expects raw logits",
+        "Syntax error",
+        "Becomes MSE"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "CrossEntropyLoss andar se khud LogSoftmax lagata hai.",
+      "explanation": "Always pass unnormalized raw logits into CrossEntropyLoss."
+    },
+    {
+      "id": "quiz-pytorch-bank-019",
+      "topic": "PyTorch",
+      "subtopic": "AdamW",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "Why is AdamW preferred over classic Adam for Transformers?",
+      "codeSnippet": "torch.optim.AdamW(params, lr=3e-4, weight_decay=0.01)",
+      "options": [
+        "Uses zero memory",
+        "Decouples weight decay from adaptive gradient scaling for cleaner L2 regularization",
+        "Requires no LR",
+        "Only for CNNs"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Classic Adam mein L2 penalty adaptive variance ke saath mix hokar distort ho jaati thi.",
+      "explanation": "Decoupled weight decay directly shrinks weights consistently."
+    },
+    {
+      "id": "quiz-pytorch-bank-020",
+      "topic": "PyTorch",
+      "subtopic": "DataLoader",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "What does pin_memory=True do in a CUDA training DataLoader?",
+      "codeSnippet": "DataLoader(ds, batch_size=64, num_workers=4, pin_memory=True)",
+      "options": [
+        "Locks model weights",
+        "Allocates page-locked host RAM enabling faster async DMA copies to GPU",
+        "Disables shuffling",
+        "Quantizes inputs"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "CPU se GPU transfer fast async DMA se hota hai.",
+      "explanation": "Pair with tensor.to(device, non_blocking=True) for maximum throughput."
+    },
+    {
+      "id": "quiz-pytorch-bank-021",
+      "topic": "PyTorch",
+      "subtopic": "DataLoader",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "When do you pass a custom collate_fn to DataLoader?",
+      "codeSnippet": "DataLoader(text_ds, batch_size=16, collate_fn=pad_batch)",
+      "options": [
+        "Always required",
+        "When samples have variable lengths (like NLP sentences) that must be padded dynamically per batch",
+        "To enable CUDA",
+        "To compute loss"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Har batch mein alag-length sentences ko longest sample ke barabar pad karne ke liye.",
+      "explanation": "Dynamic padding avoids wasting compute on excessive fixed padding."
+    },
+    {
+      "id": "quiz-pytorch-bank-022",
+      "topic": "PyTorch",
+      "subtopic": "Conv2d",
+      "difficulty": "medium",
+      "type": "bug-hunt",
+      "question": "Why set bias=False on Conv2d layers directly followed by BatchNorm2d?",
+      "codeSnippet": "nn.Conv2d(32, 64, 3, padding=1, bias=False)",
+      "options": [
+        "Conv2d forbids bias",
+        "BatchNorm subtracts batch mean and adds its own learnable beta, canceling conv bias",
+        "Disables ReLU",
+        "Halves height"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "BatchNorm ka mean subtraction conv bias ko mathematically cancel kar deta hai.",
+      "explanation": "Removes redundant parameters with zero loss of expressivity."
+    },
+    {
+      "id": "quiz-pytorch-bank-023",
+      "topic": "PyTorch",
+      "subtopic": "BatchNorm",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "Why does LayerNorm (or RMSNorm) replace BatchNorm in Transformers/LLMs?",
+      "codeSnippet": "nn.LayerNorm(d_model)",
+      "options": [
+        "LayerNorm normalizes per token across feature dim, working cleanly with variable sequence lengths and batch size 1",
+        "BatchNorm is illegal in NLP",
+        "LayerNorm needs no weights",
+        "LayerNorm is faster on 2D images only"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "NLP mein variable lengths aur chhote micro-batches par batch statistics noisy hoti hain.",
+      "explanation": "LayerNorm/RMSNorm stats depend only on each token's hidden features."
+    },
+    {
+      "id": "quiz-pytorch-bank-024",
+      "topic": "PyTorch",
+      "subtopic": "Residual",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "In ResNet y = F(x) + x, why does Pre-LN (x + F(LN(x))) stabilize very deep Transformers?",
+      "codeSnippet": "x = x + self.attn(self.norm1(x))",
+      "options": [
+        "Removes attention",
+        "Keeps a clean, unnormalized identity gradient highway from output back to input",
+        "Cuts vocab in half",
+        "Disables dropout"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Identity skip path par koi LayerNorm rukawat nahi rehti, gradients seedhe flow karte hain.",
+      "explanation": "Modern GPT/LLaMA/ViT architectures default to Pre-LN (often Pre-RMSNorm)."
+    },
+    {
+      "id": "quiz-pytorch-bank-025",
+      "topic": "PyTorch",
+      "subtopic": "Pooling",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "What advantage does nn.AdaptiveAvgPool2d(1) give CNNs like ResNet?",
+      "codeSnippet": "self.pool = nn.AdaptiveAvgPool2d(1)",
+      "options": [
+        "Requires fixed 224x224 input",
+        "Pools any spatial HxW feature map to 1x1 per channel, removing giant FC layers and supporting any input resolution",
+        "Doubles channels",
+        "Adds positional encoding"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Kisi bhi image resolution par fixed (B, C, 1, 1) output deta hai.",
+      "explanation": "Powers Global Average Pooling used in ResNet and CAM."
+    },
+    {
+      "id": "quiz-pytorch-bank-026",
+      "topic": "PyTorch",
+      "subtopic": "Attention",
+      "difficulty": "medium",
+      "type": "bug-hunt",
+      "question": "Why divide Q @ K^T by sqrt(d_k) in Scaled Dot-Product Attention?",
+      "codeSnippet": "scores = (q @ k.transpose(-2, -1)) / math.sqrt(d_k)",
+      "options": [
+        "Makes shapes match",
+        "Prevents large dot-product variance from saturating softmax into near-zero gradients",
+        "Converts to cosine",
+        "Speeds matmul"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Bada d_k hone par dot products bade hokar softmax ko saturate kar dete hain.",
+      "explanation": "Scaling preserves unit variance so gradients stay healthy."
+    },
+    {
+      "id": "quiz-pytorch-bank-027",
+      "topic": "PyTorch",
+      "subtopic": "Attention",
+      "difficulty": "medium",
+      "type": "bug-hunt",
+      "question": "Why fill future positions in causal self-attention with -inf instead of 0 before softmax?",
+      "codeSnippet": "scores = scores.masked_fill(mask == 0, float('-inf'))",
+      "options": [
+        "PyTorch bans 0 in softmax",
+        "exp(0) = 1 would still leak attention to future tokens, whereas exp(-inf) = 0 blocks them completely",
+        "Saves memory",
+        "Makes attention negative"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Softmax mein exp(0) = 1 hota hai, zero nahi — isliye -inf zaroori hai.",
+      "explanation": "Guarantees strict autoregressive causality with zero future leakage."
+    },
+    {
+      "id": "quiz-pytorch-bank-028",
+      "topic": "PyTorch",
+      "subtopic": "Detach",
+      "difficulty": "medium",
+      "type": "code-output",
+      "question": "What does y = x.detach() do?",
+      "codeSnippet": "target_q = q_net(next_s).detach()",
+      "options": [
+        "Copies tensor to CPU",
+        "Returns a tensor sharing data but disconnected from Autograd so gradients do not flow through it",
+        "Zeroes values",
+        "Deletes x"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "RL target networks ya teacher models mein gradients rokne ke liye.",
+      "explanation": "Essential in DQN target updates, GANs, and knowledge distillation."
+    },
+    {
+      "id": "quiz-pytorch-bank-029",
+      "topic": "PyTorch",
+      "subtopic": "Embeddings",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "How does nn.Embedding(vocab_size, d_model) work internally?",
+      "codeSnippet": "emb = nn.Embedding(50000, 768)",
+      "options": [
+        "Runs a CNN",
+        "A fast learnable lookup table indexing rows by token IDs (equivalent to one-hot @ W without dense matmul)",
+        "Computes TF-IDF",
+        "Hashes strings"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "One-hot multiply ki bajay seedha table row lookup karta hai.",
+      "explanation": "Much faster and far lower memory than dense one-hot projections."
+    },
+    {
+      "id": "quiz-pytorch-bank-030",
+      "topic": "PyTorch",
+      "subtopic": "InPlace",
+      "difficulty": "medium",
+      "type": "bug-hunt",
+      "question": "Why can an in-place op like x += 1 or relu_(x) trigger an Autograd RuntimeError during backward?",
+      "codeSnippet": "h = F.relu(x); h += 1  # modifying saved tensor",
+      "options": [
+        "PyTorch forbids addition",
+        "Overwriting a tensor version saved for backward invalidates gradient computation",
+        "Only fails on CPU",
+        "Breaks state_dict"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Agar backward ke liye saved activation in-place badal jaye toh version counter error deta hai.",
+      "explanation": "Use out-of-place ops (h = h + 1) whenever Autograd needs the original value."
+    },
+    {
+      "id": "quiz-pytorch-bank-031",
+      "topic": "PyTorch",
+      "subtopic": "LRSchedule",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "Why use linear warmup followed by cosine decay for Transformer training?",
+      "codeSnippet": "OneCycleLR / LinearLR + CosineAnnealingLR",
+      "options": [
+        "Warms up GPU fans",
+        "Prevents large early AdamW variance spikes while weights are random, then smoothly anneals to a sharp minimum",
+        "Skips epoch 1",
+        "Increases batch size"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Shuruat mein random weights par high LR training destabilize kar deta hai.",
+      "explanation": "Standard recipe across ViT, Chinchilla, and modern LLMs."
+    },
+    {
+      "id": "quiz-pytorch-bank-032",
+      "topic": "PyTorch",
+      "subtopic": "GradClip",
+      "difficulty": "medium",
+      "type": "bug-hunt",
+      "question": "Where in the 5-step training loop must clip_grad_norm_() be placed?",
+      "codeSnippet": "loss.backward()\nclip_grad_norm_(model.parameters(), 1.0)\noptimizer.step()",
+      "options": [
+        "Before loss.backward()",
+        "After loss.backward() (and scaler.unscale_ if fp16) and BEFORE optimizer.step()",
+        "After optimizer.step()",
+        "Inside __init__"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Gradients compute hone ke baad aur weight update hone se pehle clip karna hai.",
+      "explanation": "Clipping after step() would do nothing to the current update."
+    },
+    {
+      "id": "quiz-pytorch-bank-033",
+      "topic": "PyTorch",
+      "subtopic": "InferenceMode",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "How does torch.inference_mode() improve on torch.no_grad()?",
+      "codeSnippet": "with torch.inference_mode():\n    preds = model(x)",
+      "options": [
+        "Enables training",
+        "Disables both Autograd tracking AND tensor view/version counter tracking for slightly faster pure inference",
+        "Quantizes to INT4",
+        "Exports ONNX"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Pure inference mein version-counter overhead bhi hata deta hai.",
+      "explanation": "Best default context manager for production inference."
+    },
+    {
+      "id": "quiz-pytorch-bank-034",
+      "topic": "PyTorch",
+      "subtopic": "LossMask",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "In LLM fine-tuning, how do you ignore prompt/padding tokens in CrossEntropyLoss?",
+      "codeSnippet": "nn.CrossEntropyLoss(ignore_index=-100)",
+      "options": [
+        "Delete tokens",
+        "Set target label to -100 (PyTorch's default ignore_index) for prompt and pad positions",
+        "Set logits to 0",
+        "Use MSELoss"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Target mein -100 set karne par loss sirf assistant answer tokens par calculate hota hai.",
+      "explanation": "Standard SFT masking trick for instruction tuning."
+    },
+    {
+      "id": "quiz-pytorch-bank-035",
+      "topic": "PyTorch",
+      "subtopic": "ZeroGrad",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "Why pass optimizer.zero_grad(set_to_none=True)?",
+      "codeSnippet": "optimizer.zero_grad(set_to_none=True)",
+      "options": [
+        "Disables training",
+        "Sets .grad pointers to None instead of launching memset-to-zero kernels, saving memory and speed",
+        "Resets weights to None",
+        "Deletes optimizer"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Zero fill karne ki bajay .grad ko None karke extra kernel overhead bachta hai.",
+      "explanation": "Default in modern PyTorch for lower peak memory and faster steps."
+    },
+    {
+      "id": "quiz-pytorch-bank-036",
+      "topic": "PyTorch",
+      "subtopic": "FlashAttn",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "How does FlashAttention (via F.scaled_dot_product_attention) cut attention VRAM from O(N^2) to O(N)?",
+      "codeSnippet": "F.scaled_dot_product_attention(q, k, v, is_causal=True)",
+      "options": [
+        "Approximates softmax",
+        "Tiles Q, K, V in fast GPU SRAM and computes online softmax without ever materializing the N x N matrix in HBM",
+        "Drops half the tokens",
+        "Uses CPU RAM"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Bada N x N matrix slow GPU HBM mein write hi nahi hota — SRAM tiling se exact attention nikalta hai.",
+      "explanation": "Exact mathematically, faster due to IO-awareness, and linear memory in sequence length."
+    },
+    {
+      "id": "quiz-pytorch-bank-037",
+      "topic": "PyTorch",
+      "subtopic": "AMP",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "Why does bfloat16 usually NOT need GradScaler, whereas float16 does?",
+      "codeSnippet": "torch.autocast('cuda', dtype=torch.bfloat16)",
+      "options": [
+        "bf16 has 32 bits",
+        "bf16 shares fp32's 8-bit exponent range (avoiding gradient underflow/overflow), whereas fp16 has a tiny 5-bit exponent",
+        "fp16 is CPU-only",
+        "bf16 disables backward"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "bf16 ka dynamic range fp32 jaisa wide hota hai, isliye chhote gradients zero nahi hote.",
+      "explanation": "Prefer bf16 on Ampere (RTX 30xx/A100) and newer GPUs."
+    },
+    {
+      "id": "quiz-pytorch-bank-038",
+      "topic": "PyTorch",
+      "subtopic": "GradAccum",
+      "difficulty": "advanced",
+      "type": "bug-hunt",
+      "question": "During Gradient Accumulation over K=4 micro-batches, why divide loss by 4 before backward()?",
+      "codeSnippet": "(loss / 4).backward()",
+      "options": [
+        "To avoid negative loss",
+        "Because gradients sum across 4 backward calls; dividing by 4 matches the mean gradient of a true 4x batch",
+        "To disable bf16",
+        "Optimizer multiplies by 4"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Divide na karne par effective gradient 4x bada ho jayega.",
+      "explanation": "Keep effective batch size = micro_batch * accum_steps * num_gpus."
+    },
+    {
+      "id": "quiz-pytorch-bank-039",
+      "topic": "PyTorch",
+      "subtopic": "GradCkpt",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "What trade-off does Activation (Gradient) Checkpointing make?",
+      "codeSnippet": "torch.utils.checkpoint.checkpoint(block, x, use_reentrant=False)",
+      "options": [
+        "Drops accuracy",
+        "Trades ~20-30% extra compute (recomputing activations during backward) to slash activation VRAM massively",
+        "Quantizes weights",
+        "Removes optimizer"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Intermediate activations store karne ke bajay backward mein dobara compute karta hai.",
+      "explanation": "Lets huge models and long contexts fit on limited VRAM."
+    },
+    {
+      "id": "quiz-pytorch-bank-040",
+      "topic": "PyTorch",
+      "subtopic": "LoRA",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "Why initialize LoRA matrix B to all zeros and A to random Gaussian?",
+      "codeSnippet": "self.A = nn.Parameter(torch.randn(r, in_f)*0.02)\nself.B = nn.Parameter(torch.zeros(out_f, r))",
+      "options": [
+        "Guarantees B @ A = 0 at step 0 so pre-trained model outputs start undisturbed",
+        "PyTorch bans two random matrices",
+        "Freezes B forever",
+        "Sets rank to 0"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "Step 0 par Delta_W = 0 rehne se pre-trained knowledge nahi bigadti.",
+      "explanation": "Zero-init on B (not both A and B) ensures non-zero gradients flow into B on step 1."
+    },
+    {
+      "id": "quiz-pytorch-bank-041",
+      "topic": "PyTorch",
+      "subtopic": "LoRA",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "Why does merged LoRA add ZERO inference latency after fine-tuning?",
+      "codeSnippet": "W_merged = W_base + (alpha / r) * (B @ A)",
+      "options": [
+        "Runs on CPU",
+        "Because low-rank delta (alpha/r)*(B @ A) is added directly into the base linear weight matrix W",
+        "Skips attention",
+        "Deletes layers"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Training ke baad adapter base weight mein algebraically merge ho jaata hai.",
+      "explanation": "Inference executes the exact same single linear matmul as the base model."
+    },
+    {
+      "id": "quiz-pytorch-bank-042",
+      "topic": "PyTorch",
+      "subtopic": "QLoRA",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "How does QLoRA fine-tune a 7B-8B LLM on a single 8GB-16GB GPU?",
+      "codeSnippet": "4-bit NF4 frozen base + bf16 LoRA adapters",
+      "options": [
+        "Trains 4-bit weights directly",
+        "Stores frozen base weights in 4-bit NF4, dequantizing on the fly while backpropagating only through tiny bf16 LoRA adapters",
+        "Uses only 1 layer",
+        "Drops vocabulary"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Base weights 4-bit frozen rehte hain aur gradients sirf chhote LoRA adapters par chalte hain.",
+      "explanation": "Combines NF4 quantization, double quantization, and paged optimizers."
+    },
+    {
+      "id": "quiz-pytorch-bank-043",
+      "topic": "PyTorch",
+      "subtopic": "Compile",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "How does torch.compile(model) speed up PyTorch 2.x models?",
+      "codeSnippet": "model = torch.compile(model)",
+      "options": [
+        "Rewrites Python to Java",
+        "Captures computation graphs via TorchDynamo and compiles fused Triton/C++ kernels via TorchInductor",
+        "Halves epochs",
+        "Removes LayerNorm"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Python dispatch aur memory round-trips hata kar fused GPU kernels banata hai.",
+      "explanation": "Often delivers 30%-2x speedups with one line of code."
+    },
+    {
+      "id": "quiz-pytorch-bank-044",
+      "topic": "PyTorch",
+      "subtopic": "Quantization",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "What is the difference between Dynamic and Static INT8 quantization?",
+      "codeSnippet": "torch.ao.quantization.quantize_dynamic(model, {nn.Linear}, dtype=torch.qint8)",
+      "options": [
+        "Dynamic quantizes weights offline and activations on the fly (no calibration set); Static calibrates activation scales offline too",
+        "Dynamic needs GPU only",
+        "Static skips weights",
+        "Identical"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "Dynamic mein calibration dataset nahi lagta (Linear/NLP ke liye easy); Static CNNs mein tez hota hai.",
+      "explanation": "Dynamic INT8 is a quick win for CPU/Android linear-heavy models."
+    },
+    {
+      "id": "quiz-pytorch-bank-045",
+      "topic": "PyTorch",
+      "subtopic": "ONNX",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "What must you always ensure before calling torch.onnx.export(model, dummy, 'm.onnx')?",
+      "codeSnippet": "model.eval()\ntorch.onnx.export(model, dummy, 'm.onnx', dynamic_axes=...)",
+      "options": [
+        "Set model.train()",
+        "Call model.eval() and declare dynamic_axes if batch size or sequence length varies at runtime",
+        "Delete state_dict",
+        "Enable GradScaler"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "eval() aur dynamic_axes ke bina exported model fixed batch size aur noisy Dropout mein lock ho sakta hai.",
+      "explanation": "Enables portable inference on Web (ONNX Runtime Web), Android, and Rust."
+    },
+    {
+      "id": "quiz-pytorch-bank-046",
+      "topic": "PyTorch",
+      "subtopic": "DDP",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "Why is DistributedDataParallel (DDP) strongly preferred over legacy DataParallel (DP)?",
+      "codeSnippet": "torch.nn.parallel.DistributedDataParallel(model)",
+      "options": [
+        "DDP uses one process per GPU (avoiding GIL bottleneck) with fast Ring All-Reduce instead of single-GPU gather bottleneck",
+        "DP works across nodes only",
+        "DDP needs no gradients",
+        "DP is newer"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "DP single-process GIL aur GPU-0 bottleneck se slow hota hai; DDP true multi-process scale karta hai.",
+      "explanation": "Always use DDP (or FSDP for sharded models) for multi-GPU training."
+    },
+    {
+      "id": "quiz-pytorch-bank-047",
+      "topic": "PyTorch",
+      "subtopic": "FSDP",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "What extra memory wall does FSDP / ZeRO-3 solve beyond DDP?",
+      "codeSnippet": "FullyShardedDataParallel(model)",
+      "options": [
+        "Tokenization speed",
+        "Shards model parameters, gradients, and optimizer states across GPUs instead of replicating the full model on every GPU",
+        "Replaces AdamW",
+        "Removes DataLoader"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "DDP har GPU par poora model copy rakhta hai; FSDP weights aur optimizer states ko GPUs mein baant deta hai.",
+      "explanation": "Essential when a single model's weights + AdamW states exceed one GPU's VRAM."
+    },
+    {
+      "id": "quiz-pytorch-bank-048",
+      "topic": "PyTorch",
+      "subtopic": "Hooks",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "How are PyTorch forward hooks used for explainability (like MIT CAM / Grad-CAM)?",
+      "codeSnippet": "layer.register_forward_hook(capture_features)",
+      "options": [
+        "To delete weights",
+        "To capture intermediate layer activations/gradients cleanly without rewriting the model's forward() code",
+        "To speed up DataLoader",
+        "To compress PNGs"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Bina model ka source code tode kisi bhi layer ke feature maps extract ho jaate hain.",
+      "explanation": "Powers Grad-CAM heatmaps, activation patching, and mechanistic interpretability."
+    },
+    {
+      "id": "quiz-pytorch-bank-049",
+      "topic": "PyTorch",
+      "subtopic": "Memory",
+      "difficulty": "advanced",
+      "type": "bug-hunt",
+      "question": "What is the rough FP32 VRAM cost of weights + gradients + AdamW states per 1B parameters (excluding activations)?",
+      "codeSnippet": "-- 4 bytes (weight) + 4 (grad) + 8 (Adam m,v)",
+      "options": [
+        "~4 GB",
+        "~16 GB (~16 bytes per parameter before activations)",
+        "~1 GB",
+        "~64 GB"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Weights (4B) + Grads (4B) + AdamW 1st & 2nd moments (8B) = 16 bytes/param.",
+      "explanation": "Explains why a 7B model needs >112 GB in naive FP32 without LoRA/FSDP/bf16."
+    },
+    {
+      "id": "quiz-pytorch-bank-050",
+      "topic": "PyTorch",
+      "subtopic": "Profiling",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "What is the #1 sign in torch.profiler that your training is CPU/DataLoader-bound rather than GPU-bound?",
+      "codeSnippet": "with torch.profiler.profile(...) as prof:",
+      "options": [
+        "100% CUDA utilization",
+        "Long gaps between CUDA kernels where the GPU sits idle waiting for DataLoader / CPU ops",
+        "Zero CPU usage",
+        "Fast epoch times"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "GPU timeline mein bade khali gaps dikhein toh bottleneck DataLoader ya CPU preprocessing mein hai.",
+      "explanation": "Fix by raising num_workers, using pin_memory=True, or pre-tokenizing into Parquet/memmap."
+    }
+  ]
+}

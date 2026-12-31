@@ -1,0 +1,528 @@
+{
+  "id": "lang-sql-mastery",
+  "language": "SQL",
+  "slug": "sql-mastery",
+  "title": "SQL & AI Vector Databases: Basic to Advanced",
+  "tagline": "From SELECT queries and Window Functions to B-Tree indexes, ACID transactions, and pgvector RAG search.",
+  "model3dSlot": "/models/cloud-island.glb",
+  "stages": [
+    {
+      "id": "stage-1",
+      "name": "Stage 1: SQL Core Foundations & Aggregations",
+      "level": "beginner",
+      "description": "Querying tables, filtering NULLs safely, logical execution order, GROUP BY vs HAVING, and table constraints."
+    },
+    {
+      "id": "stage-2",
+      "name": "Stage 2: Relational Power — Joins, CTEs & Window Functions",
+      "level": "intermediate",
+      "description": "Multi-table joins without filter traps, EXISTS vs IN, clean CTE pipelines, and analytical Window Functions."
+    },
+    {
+      "id": "stage-3",
+      "name": "Stage 3: Database Internals, Indexing & ACID Transactions",
+      "level": "advanced",
+      "description": "Normalization (1NF-3NF), B-Tree & composite indexes, EXPLAIN ANALYZE tuning, and concurrency/isolation levels."
+    },
+    {
+      "id": "stage-4",
+      "name": "Stage 4: Modern PostgreSQL, JSONB & pgvector for AI/RAG",
+      "level": "advanced",
+      "description": "Semi-structured JSONB querying, Row-Level Security (Supabase), and pgvector Cosine Similarity + HNSW indexes."
+    }
+  ],
+  "modules": [
+    {
+      "id": "sql-01-select-where",
+      "stageId": "stage-1",
+      "level": "beginner",
+      "library": "SQL Core (PostgreSQL / SQLite)",
+      "title": "SELECT, WHERE, Sorting, LIMIT & NULL Trap",
+      "readTime": "6 min",
+      "pyodideSupported": false,
+      "sqlJsSupported": true,
+      "hinglish": {
+        "analogy": "Database ko ek giant digital library samjho: `FROM` batata hai kis shelf (table) par jaana hai, `WHERE` faltu kitabein chhant kar alag karta hai, aur `SELECT` sirf zaroori columns aapke haath mein deta hai.",
+        "concept": "SQL declarative language hai—aap computer ko 'kaise loop chalana hai' nahi batate, sirf 'kya data chahiye' batate ho. Sabse bada beginner trap `NULL` hai: `NULL = NULL` kabhi TRUE nahi hota, wo `UNKNOWN` deta hai—isliye hamesha `IS NULL` ya `IS NOT NULL` use karo!",
+        "proTip": "Production apps mein `SELECT *` se bacho—sirf wahi columns mangwao jo UI ya API ko chahiye, warna network aur memory dono waste hote hain."
+      },
+      "english": {
+        "analogy": "Think of SQL as asking a super-fast librarian: `FROM` picks the table, `WHERE` filters out unwanted rows, `ORDER BY` sorts matches, and `SELECT` returns only the columns you need.",
+        "concept": "SQL is declarative: you describe the exact result set you want, and the database query planner chooses the fastest execution path. Remember three-valued logic—`NULL` represents unknown data, so comparisons must use `IS NULL` or `COALESCE()`.",
+        "proTip": "Avoid `SELECT *` in production queries; explicit column lists cut network payload size and enable index-only scans."
+      },
+      "codeExample": {
+        "filename": "01_select_filtering.sql",
+        "code": "CREATE TABLE ai_models (\n    id INT PRIMARY KEY,\n    name TEXT,\n    params_b REAL,\n    license TEXT\n);\n\nINSERT INTO ai_models VALUES\n(1, 'Chinchilla', 70.0, NULL),\n(2, 'LLaMA-3-8B', 8.0, 'Open'),\n(3, 'GPT-3', 175.0, 'Proprietary'),\n(4, 'Qwen-2.5-7B', 7.0, 'Open');\n\nSELECT name, params_b, COALESCE(license, 'Unknown') AS license_status\nFROM ai_models\nWHERE params_b BETWEEN 5 AND 100\n  AND (license = 'Open' OR license IS NULL)\nORDER BY params_b ASC\nLIMIT 3;",
+        "expectedOutput": "name        | params_b | license_status\n------------+----------+---------------\nQwen-2.5-7B | 7.0      | Open\nLLaMA-3-8B  | 8.0      | Open\nChinchilla  | 70.0     | Unknown",
+        "lineByLine": [
+          "Lines 1-12: Creates an `ai_models` table and seeds 4 models (including a NULL license).",
+          "Line 14: `COALESCE(license, 'Unknown')` replaces NULL cleanly in display output.",
+          "Lines 16-17: Uses `BETWEEN` and `IS NULL` (never `= NULL`) with parentheses to control `AND`/`OR` precedence."
+        ]
+      },
+      "quiz": {
+        "question": "If a column `license` contains `NULL`, what will `WHERE license != 'Open'` return for that row?",
+        "options": [
+          "It includes the row because NULL is not equal to 'Open'",
+          "It EXCLUDES the row because any comparison with NULL evaluates to UNKNOWN, not TRUE",
+          "It throws a syntax error",
+          "It converts NULL to an empty string automatically"
+        ],
+        "correctIndex": 1,
+        "explanation": "Under SQL three-valued logic, `NULL != 'Open'` evaluates to UNKNOWN, which `WHERE` filters out. You must write `license != 'Open' OR license IS NULL`."
+      }
+    },
+    {
+      "id": "sql-02-aggregates-groupby",
+      "stageId": "stage-1",
+      "level": "beginner",
+      "library": "SQL Core (Aggregations)",
+      "title": "GROUP BY, HAVING vs WHERE & SQL Execution Order",
+      "readTime": "7 min",
+      "pyodideSupported": false,
+      "sqlJsSupported": true,
+      "hinglish": {
+        "analogy": "`WHERE` class mein ghusne se PEHLE students ko filter karta hai (row-level), jabki `HAVING` groups ban jaane ke BAAD unke average marks check karke groups ko filter karta hai!",
+        "concept": "SQL us order mein execute nahi hota jis order mein aap likhte ho! Real execution order hai: `FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY -> LIMIT`. Isi wajah se `WHERE` ke andar `COUNT(*)` ya `SELECT` ka alias kaam nahi karta.",
+        "proTip": "`COUNT(*)` saari rows ginta hai (NULLs sahit), jabki `COUNT(column_name)` sirf non-NULL values ginta hai—analytics bugs se bachne ke liye ye fark yaad rakho!"
+      },
+      "english": {
+        "analogy": "`WHERE` filters individual rows before grouping; `HAVING` filters summarized groups after aggregates like `SUM` or `AVG` are computed.",
+        "concept": "Mastering SQL's true logical execution order (`FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY -> LIMIT`) instantly explains why aggregates belong in `HAVING` and why `WHERE` cannot reference `SELECT` aliases.",
+        "proTip": "Remember `COUNT(*)` counts every row including NULLs, whereas `COUNT(col)` ignores NULL entries."
+      },
+      "codeExample": {
+        "filename": "02_groupby_having.sql",
+        "code": "CREATE TABLE papers (\n    title TEXT,\n    category TEXT,\n    citations INT\n);\n\nINSERT INTO papers VALUES\n('Transformer', 'NLP', 120000),\n('BERT', 'NLP', 95000),\n('Word2Vec', 'NLP', 45000),\n('AlexNet', 'Vision', 140000),\n('ResNet', 'Vision', 210000),\n('TinyToy', 'Audio', 500);\n\nSELECT category,\n       COUNT(*) AS paper_count,\n       ROUND(AVG(citations), 0) AS avg_citations\nFROM papers\nWHERE citations >= 1000\nGROUP BY category\nHAVING COUNT(*) >= 2\nORDER BY avg_citations DESC;",
+        "expectedOutput": "category | paper_count | avg_citations\n---------+-------------+--------------\nVision   | 2           | 175000\nNLP      | 3           | 86667",
+        "lineByLine": [
+          "Line 19: `WHERE` drops `'TinyToy'` (citations < 1000) before grouping even starts.",
+          "Line 20: `GROUP BY category` buckets remaining rows into Vision and NLP.",
+          "Line 21: `HAVING COUNT(*) >= 2` filters out any category bucket with fewer than 2 papers."
+        ]
+      },
+      "quiz": {
+        "question": "Why does `SELECT category, AVG(score) AS avg_s FROM exams WHERE avg_s > 80 GROUP BY category;` fail?",
+        "options": [
+          "Because `AVG` cannot be aliased",
+          "Because `WHERE` executes before `GROUP BY` and `SELECT`, so neither aggregates nor `SELECT` aliases exist yet—use `HAVING AVG(score) > 80`",
+          "Because SQL only allows `SUM` inside `WHERE`",
+          "Because `ORDER BY` is missing"
+        ],
+        "correctIndex": 1,
+        "explanation": "Logical execution order runs `WHERE` before `GROUP BY` and `SELECT`; group-level conditions must be placed in `HAVING`."
+      }
+    },
+    {
+      "id": "sql-03-ddl-dml-constraints",
+      "stageId": "stage-1",
+      "level": "beginner",
+      "library": "SQL DDL & DML",
+      "title": "Schema Constraints, Safe UPDATE/DELETE & UPSERT",
+      "readTime": "6 min",
+      "pyodideSupported": false,
+      "sqlJsSupported": true,
+      "hinglish": {
+        "analogy": "Database constraints (`PRIMARY KEY`, `FOREIGN KEY`, `CHECK`, `UNIQUE`) building ke security guards hain—wo galat ya duplicate data ko table ke andar ghusne hi nahi dete!",
+        "concept": "Table design sirf columns banana nahi hai—sahi constraints lagane se backend bugs adhe ho jaate hain. Aur `UPDATE` ya `DELETE` chalate waqt agar `WHERE` bhool gaye toh poora production table saaf ho jaata hai!",
+        "proTip": "Golden safety habit: koi bhi risky `DELETE` ya `UPDATE` chalane se pehle exact usi `WHERE` clause par `SELECT *` run karke affected rows check kar lo."
+      },
+      "english": {
+        "analogy": "Constraints act as strict gatekeepers built right into the database engine, enforcing valid relationships, unique IDs, and value ranges regardless of which app writes to the table.",
+        "concept": "Combining `PRIMARY KEY`, `FOREIGN KEY`, `NOT NULL`, `UNIQUE`, and `CHECK` guarantees data integrity at the storage layer. Modern SQL also supports `UPSERT` (`ON CONFLICT DO UPDATE`) to insert or update atomically.",
+        "proTip": "Before running a destructive `UPDATE` or `DELETE`, always preview the exact rows with a `SELECT` using the same `WHERE` filter."
+      },
+      "codeExample": {
+        "filename": "03_constraints_upsert.sql",
+        "code": "CREATE TABLE users (\n    user_id INT PRIMARY KEY,\n    handle TEXT UNIQUE NOT NULL,\n    xp INT NOT NULL DEFAULT 0 CHECK (xp >= 0)\n);\n\nINSERT INTO users (user_id, handle, xp) VALUES\n(1, 'siddhartha_dev', 120),\n(2, 'anika_ai', 90);\n\n-- Atomic UPSERT: insert new user or add XP if user_id already exists\nINSERT INTO users (user_id, handle, xp)\nVALUES (1, 'siddhartha_dev', 50)\nON CONFLICT(user_id) DO UPDATE SET xp = users.xp + excluded.xp;\n\nSELECT handle, xp FROM users ORDER BY xp DESC;",
+        "expectedOutput": "handle         | xp\n---------------+----\nsiddhartha_dev | 170\nanika_ai       | 90",
+        "lineByLine": [
+          "Lines 2-4: Enforces unique IDs, non-null unique handles, and forbids negative XP via `CHECK`.",
+          "Lines 12-14: `ON CONFLICT ... DO UPDATE` atomically adds +50 XP without duplicate-key crashes.",
+          "Line 16: Confirms `siddhartha_dev` updated cleanly from 120 to 170 XP."
+        ]
+      },
+      "quiz": {
+        "question": "What happens if you execute `UPDATE users SET xp = 0;` without a `WHERE` clause?",
+        "options": [
+          "SQL automatically updates only the first row",
+          "It resets `xp` to 0 for EVERY SINGLE ROW in the `users` table",
+          "The database blocks it with a syntax error",
+          "It only updates rows where `xp` is NULL"
+        ],
+        "correctIndex": 1,
+        "explanation": "Without a `WHERE` filter, `UPDATE` and `DELETE` apply unconditionally to every row in the table."
+      }
+    },
+    {
+      "id": "sql-04-joins-mastery",
+      "stageId": "stage-2",
+      "level": "intermediate",
+      "library": "SQL Relational Algebra",
+      "title": "INNER, LEFT, SELF Joins & The Classic LEFT JOIN Filter Trap",
+      "readTime": "7 min",
+      "pyodideSupported": false,
+      "sqlJsSupported": true,
+      "hinglish": {
+        "analogy": "`INNER JOIN` sirf unhi students ko dikhata hai jinhone quiz diya hai; `LEFT JOIN` saare students ko dikhata hai—jinhone quiz nahi diya unke aage `NULL` likh kar!",
+        "concept": "Interview ka #1 SQL trap: agar aap `LEFT JOIN` ke baad right table ke column par `WHERE right.score > 50` laga do, toh saari `NULL` rows udd jaati hain aur aapka `LEFT JOIN` chupke se `INNER JOIN` ban jaata hai! Right table ka filter hamesha `ON` clause ke andar rakho.",
+        "proTip": "Missing matches dhoondhne ke liye (jaise 'wo kaunse users hain jinhone ek bhi quiz nahi diya') **Anti-Join** pattern use karo: `LEFT JOIN ... WHERE right.id IS NULL`."
+      },
+      "english": {
+        "analogy": "`INNER JOIN` returns the intersection of matching rows; `LEFT JOIN` keeps every row from the left table and fills unmatched right-side columns with `NULL`.",
+        "concept": "Placing a condition on the right table inside `WHERE` turns a `LEFT JOIN` into an `INNER JOIN` because NULLs fail the filter. Filter the right table inside `ON` to preserve unmatched left rows.",
+        "proTip": "Use the `LEFT JOIN ... WHERE right.key IS NULL` anti-join pattern to cleanly find unmatched or inactive records."
+      },
+      "codeExample": {
+        "filename": "04_joins_and_trap.sql",
+        "code": "CREATE TABLE students (id INT PRIMARY KEY, name TEXT);\nCREATE TABLE quiz_runs (student_id INT, topic TEXT, score INT);\n\nINSERT INTO students VALUES (1, 'Aarav'), (2, 'Meera'), (3, 'Kabir');\nINSERT INTO quiz_runs VALUES (1, 'Python', 92), (1, 'Rust', 45), (2, 'Python', 88);\n\n-- Correct LEFT JOIN: filter high scores INSIDE ON so Kabir stays visible!\nSELECT s.name, COUNT(q.topic) AS passed_quizzes\nFROM students s\nLEFT JOIN quiz_runs q\n  ON s.id = q.student_id AND q.score >= 80\nGROUP BY s.id, s.name\nORDER BY passed_quizzes DESC, s.name ASC;",
+        "expectedOutput": "name  | passed_quizzes\n------+---------------\nAarav | 1\nMeera | 1\nKabir | 0",
+        "lineByLine": [
+          "Lines 1-5: Kabir has zero quiz runs; Aarav passed Python (92) but failed Rust (45).",
+          "Line 11: Placing `AND q.score >= 80` inside `ON` filters quiz rows BEFORE joining, preserving Kabir with 0.",
+          "Line 8: `COUNT(q.topic)` counts only non-NULL matches, giving Kabir `0` instead of `1`."
+        ]
+      },
+      "quiz": {
+        "question": "In the query above, what changes if you move `AND q.score >= 80` out of the `ON` clause and into a `WHERE q.score >= 80` clause?",
+        "options": [
+          "Nothing changes—results are identical",
+          "Kabir disappears completely because his `q.score` is NULL, silently converting the LEFT JOIN into an INNER JOIN",
+          "Kabir's `passed_quizzes` becomes 1 instead of 0",
+          "SQL throws a foreign-key violation error"
+        ],
+        "correctIndex": 1,
+        "explanation": "`WHERE` runs after the join and discards rows where `q.score` is NULL, defeating the purpose of `LEFT JOIN`."
+      }
+    },
+    {
+      "id": "sql-05-subqueries-ctes",
+      "stageId": "stage-2",
+      "level": "intermediate",
+      "library": "SQL Analytical Pipelines",
+      "title": "CTEs (WITH), Subqueries, EXISTS vs IN & CASE WHEN",
+      "readTime": "7 min",
+      "pyodideSupported": false,
+      "sqlJsSupported": true,
+      "hinglish": {
+        "analogy": "Nested subqueries padhna ek uljhe hue earphone wire jaisa hota hai. **CTE (`WITH`)** aapki query ko clean step-by-step recipe bana deta hai—Step 1 table banao, Step 2 us par calculation chalao!",
+        "concept": "`NOT IN` ek khatarnak NULL trap rakhta hai: agar subquery ke result mein ek bhi `NULL` aa gaya toh `NOT IN` **0 rows** return kar deta hai! Isliye existence checks ke liye hamesha **`NOT EXISTS`** use karo—ye NULL-safe bhi hai aur fast short-circuit bhi karta hai.",
+        "proTip": "Multi-step metrics (jaise retention, funnel conversion, ya LLM latency percentiles) hamesha CTEs + `CASE WHEN` pivot counts mein likho taaki code 6 mahine baad bhi readable rahe."
+      },
+      "english": {
+        "analogy": "Common Table Expressions (`WITH`) turn tangled nested subqueries into readable, top-to-bottom data pipeline stages—like variables in Python.",
+        "concept": "Prefer `EXISTS` / `NOT EXISTS` over `IN` / `NOT IN` when checking subqueries against nullable columns: a single `NULL` inside `NOT IN` makes the entire predicate evaluate to UNKNOWN and return zero rows.",
+        "proTip": "Combine `SUM(CASE WHEN condition THEN 1 ELSE 0 END)` inside a CTE to build fast conditional pivot tables in a single table scan."
+      },
+      "codeExample": {
+        "filename": "05_cte_exists_case.sql",
+        "code": "CREATE TABLE api_logs (user_id INT, model TEXT, status INT, latency_ms INT);\nINSERT INTO api_logs VALUES\n(1, 'flash', 200, 180), (1, 'pro', 500, 950),\n(2, 'flash', 200, 210), (2, 'flash', 200, 190),\n(3, 'pro', 200, 820);\n\nWITH user_stats AS (\n    SELECT user_id,\n           COUNT(*) AS total_calls,\n           SUM(CASE WHEN status = 200 THEN 1 ELSE 0 END) AS ok_calls,\n           ROUND(AVG(latency_ms), 0) AS avg_ms\n    FROM api_logs\n    GROUP BY user_id\n)\nSELECT user_id, total_calls, ok_calls, avg_ms,\n       CASE\n           WHEN ok_calls = total_calls THEN 'Healthy'\n           ELSE 'Needs Retry Check'\n       END AS health_flag\nFROM user_stats\nORDER BY avg_ms ASC;",
+        "expectedOutput": "user_id | total_calls | ok_calls | avg_ms | health_flag\n--------+-------------+----------+--------+------------------\n2       | 2           | 2        | 200    | Healthy\n1       | 2           | 1        | 565    | Needs Retry Check\n3       | 1           | 1        | 820    | Healthy",
+        "lineByLine": [
+          "Lines 7-14: CTE `user_stats` computes total calls, conditional success count, and average latency in one scan.",
+          "Lines 16-19: `CASE WHEN` tags every user's reliability cleanly.",
+          "Line 21: Sorts fastest users first."
+        ]
+      },
+      "quiz": {
+        "question": "What happens if `SELECT name FROM users WHERE id NOT IN (SELECT user_id FROM banned);` runs when `banned.user_id` contains even a single `NULL`?",
+        "options": [
+          "SQL ignores the NULL and returns all non-banned users",
+          "The query returns ZERO rows because `id != NULL` yields UNKNOWN for every comparison—use `NOT EXISTS` instead",
+          "It returns only banned users",
+          "It deletes the NULL row from `banned`"
+        ],
+        "correctIndex": 1,
+        "explanation": "`x NOT IN (1, NULL)` expands to `x != 1 AND x != NULL`, which is never TRUE; `NOT EXISTS` handles NULLs safely."
+      }
+    },
+    {
+      "id": "sql-06-window-functions",
+      "stageId": "stage-2",
+      "level": "intermediate",
+      "library": "SQL Analytical Functions",
+      "title": "Window Functions: OVER, PARTITION BY, RANK, LAG & Running Totals",
+      "readTime": "8 min",
+      "pyodideSupported": false,
+      "sqlJsSupported": true,
+      "hinglish": {
+        "analogy": "`GROUP BY` 10 rows ko nichod kar 1 summary row bana deta hai. **Window Function (`OVER`)** har row ko ZINDA rakhta hai, aur bas uske padosi rows ko khidki (window) se jhaank kar rank, running total, ya pichhle din ka comparison jodne deta hai!",
+        "concept": "Data Science aur FAANG SQL interviews ka sabse favourite topic: **`ROW_NUMBER()`** (strict 1,2,3), **`RANK()`** (tie par number skip: 1,1,3), **`DENSE_RANK()`** (tie par skip nahi: 1,1,2), aur **`LAG()`/`LEAD()`** (pichhli/agli row se delta nikalna—jaise har epoch mein loss kitna gira!).",
+        "proTip": "Window functions `WHERE` mein directly filter nahi ho sakte kyunki wo `SELECT` phase mein calculate hote hain—top-N per group nikalne ke liye Window Function ko ek CTE mein rakho, phir outer query mein `WHERE rnk <= 2` lagao!"
+      },
+      "english": {
+        "analogy": "While `GROUP BY` collapses rows into summaries, Window Functions keep every individual row intact and attach calculations computed across a sliding 'window' of related rows.",
+        "concept": "Using `OVER (PARTITION BY group ORDER BY metric)`, you can rank top-N items per category (`ROW_NUMBER`, `RANK`, `DENSE_RANK`), compare consecutive time steps (`LAG`/`LEAD`), and compute cumulative sums without slow self-joins.",
+        "proTip": "Wrap window functions in a CTE before filtering on rank (`WHERE rnk = 1`), since `WHERE` executes before window functions are evaluated."
+      },
+      "codeExample": {
+        "filename": "06_window_functions.sql",
+        "code": "CREATE TABLE training_logs (run_name TEXT, epoch INT, val_loss REAL);\nINSERT INTO training_logs VALUES\n('ResNet', 1, 1.40), ('ResNet', 2, 0.95), ('ResNet', 3, 0.72),\n('ViT',    1, 1.85), ('ViT',    2, 1.10), ('ViT',    3, 0.65);\n\nWITH scored AS (\n    SELECT run_name,\n           epoch,\n           val_loss,\n           ROUND(val_loss - LAG(val_loss) OVER (PARTITION BY run_name ORDER BY epoch), 2) AS loss_delta,\n           DENSE_RANK() OVER (PARTITION BY run_name ORDER BY val_loss ASC) AS best_epoch_rank\n    FROM training_logs\n)\nSELECT run_name, epoch, val_loss, loss_delta, best_epoch_rank\nFROM scored\nORDER BY run_name, epoch;",
+        "expectedOutput": "run_name | epoch | val_loss | loss_delta | best_epoch_rank\n---------+-------+----------+------------+----------------\nResNet   | 1     | 1.40     | NULL       | 3\nResNet   | 2     | 0.95     | -0.45      | 2\nResNet   | 3     | 0.72     | -0.23      | 1\nViT      | 1     | 1.85     | NULL       | 3\nViT      | 2     | 1.10     | -0.75      | 2\nViT      | 3     | 0.65     | -0.45      | 1",
+        "lineByLine": [
+          "Line 11: `LAG(val_loss)` fetches the previous epoch's loss within each `run_name` partition to measure improvement.",
+          "Line 12: `DENSE_RANK()` ranks lowest loss as #1 independently for ResNet and ViT.",
+          "Lines 7-15: Wrapping in a CTE lets you easily add `WHERE best_epoch_rank = 1` to grab each model's best checkpoint."
+        ]
+      },
+      "quiz": {
+        "question": "If three models tie with scores `[95, 95, 90]`, what ranks do `ROW_NUMBER()`, `RANK()`, and `DENSE_RANK()` assign to the score `90`?",
+        "options": [
+          "ROW_NUMBER = 3, RANK = 3, DENSE_RANK = 2",
+          "ROW_NUMBER = 2, RANK = 2, DENSE_RANK = 2",
+          "ROW_NUMBER = 3, RANK = 2, DENSE_RANK = 3",
+          "All three assign rank 3"
+        ],
+        "correctIndex": 0,
+        "explanation": "`ROW_NUMBER` assigns 1,2,3; `RANK` assigns 1,1,3 (skipping 2); `DENSE_RANK` assigns 1,1,2 without gaps."
+      }
+    },
+    {
+      "id": "sql-07-normalization-er",
+      "stageId": "stage-3",
+      "level": "advanced",
+      "library": "Database Design (1NF-3NF)",
+      "title": "Normalization (1NF, 2NF, 3NF) & Strategic Denormalization",
+      "readTime": "7 min",
+      "pyodideSupported": false,
+      "sqlJsSupported": true,
+      "hinglish": {
+        "analogy": "Agar har order ke sath customer ka phone number aur address baar-baar repeat likhoge, toh number badalte hi 500 jagah update karna padega! Normalization data ko clean alag tables mein tod kar duplicate kachra khatam karti hai.",
+        "concept": "3 Golden Rules: 1NF (ek cell mein sirf ek atomic value), 2NF (composite key ke har part par dependency), aur 3NF (non-key columns sirf Primary Key par depend karein). Heavy analytics dashboards mein speed ke liye kabhi-kabhi selective Denormalization ki jaati hai.",
+        "proTip": "Transactional apps (OLTP) ko 3NF mein rakho; analytics dashboards (OLAP) mein pre-aggregated denormalized tables fast hoti hain."
+      },
+      "english": {
+        "analogy": "Normalization organizes data like a tidy warehouse where every fact lives in one single place, eliminating update anomalies and duplicate storage.",
+        "concept": "1NF forbids repeating groups inside a single cell; 2NF removes partial dependencies on composite keys; 3NF eliminates transitive dependencies between non-key columns.",
+        "proTip": "Normalize OLTP application schemas to 3NF by default, and denormalize selectively only after profiling real read bottlenecks."
+      },
+      "codeExample": {
+        "filename": "07_normalization_3nf.sql",
+        "code": "CREATE TABLE labs (lab_id INT PRIMARY KEY, lab_name TEXT UNIQUE NOT NULL);\nCREATE TABLE papers_3nf (paper_id INT PRIMARY KEY, title TEXT NOT NULL, lab_id INT NOT NULL REFERENCES labs(lab_id));\nINSERT INTO labs VALUES (1, 'Google Brain'), (2, 'DeepMind');\nINSERT INTO papers_3nf VALUES (101, 'Attention Is All You Need', 1), (102, 'ViT', 1), (103, 'Chinchilla', 2);\nUPDATE labs SET lab_name = 'Google DeepMind' WHERE lab_id = 1;\nSELECT p.title, l.lab_name FROM papers_3nf p JOIN labs l ON p.lab_id = l.lab_id;",
+        "expectedOutput": "title | lab_name\nAttention Is All You Need | Google DeepMind\nViT | Google DeepMind\nChinchilla | DeepMind",
+        "lineByLine": [
+          "Lines 1-2: Splits lab metadata out of papers_3nf and links via FOREIGN KEY.",
+          "Line 5: Updating one row in labs avoids inconsistent spelling across linked papers.",
+          "Line 6: Clean JOIN reconstructs the full view on demand."
+        ]
+      },
+      "quiz": {
+        "question": "Which normal form is violated if a students table stores skills = 'Python, Rust, SQL' as a comma-separated string in one cell?",
+        "options": [
+          "First Normal Form (1NF) - columns must hold atomic, single values",
+          "Third Normal Form (3NF) only",
+          "No normal form is violated",
+          "ACID Durability"
+        ],
+        "correctIndex": 0,
+        "explanation": "1NF requires atomic column values with no repeating groups or comma-delimited lists inside a single cell."
+      }
+    },
+    {
+      "id": "sql-08-indexes-btree",
+      "stageId": "stage-3",
+      "level": "advanced",
+      "library": "Database Internals (B-Tree)",
+      "title": "B-Tree Indexes, Composite Leftmost-Prefix & Covering Indexes",
+      "readTime": "8 min",
+      "pyodideSupported": false,
+      "sqlJsSupported": true,
+      "hinglish": {
+        "analogy": "Bina index ke 10 lakh rows search karna 1000-page kitab ko page 1 se palatne jaisa hai (Full Table Scan). B-Tree Index kitab ke peeche wale alphabetical Index jaisa hai jo O(log n) mein seedha page par pahuncha deta hai!",
+        "concept": "Composite Index (user_id, created_day) mein Leftmost-Prefix Rule chalta hai: user_id ya (user_id, created_day) filter par index hit hoga, par sirf created_day filter par ye index kaam nahi aayega.",
+        "proTip": "Composite index mein equality (=) column ko PEHLE rakho aur range (>, BETWEEN) ya ORDER BY column ko BAAD mein rakho."
+      },
+      "english": {
+        "analogy": "Without an index, the database reads every page of a book (Full Table Scan). A B-Tree index jumps straight to the exact row in O(log n) pointer hops.",
+        "concept": "Composite indexes obey the Leftmost-Prefix Rule: an index on (a, b) accelerates queries filtering on a or (a, b), but not b alone.",
+        "proTip": "Order composite index columns as Equality (=) first, Range (>, <, BETWEEN) second."
+      },
+      "codeExample": {
+        "filename": "08_btree_composite_index.sql",
+        "code": "CREATE TABLE chat_messages (msg_id INT PRIMARY KEY, user_id INT NOT NULL, created_day INT NOT NULL, tokens INT NOT NULL);\nCREATE INDEX idx_chat_user_day ON chat_messages (user_id, created_day);\nINSERT INTO chat_messages VALUES (1, 10, 20261229, 120), (2, 10, 20261230, 340), (3, 10, 20261231, 210);\nEXPLAIN QUERY PLAN\nSELECT msg_id, tokens FROM chat_messages WHERE user_id = 10 AND created_day >= 20261230;",
+        "expectedOutput": "SEARCH chat_messages USING INDEX idx_chat_user_day (user_id=? AND created_day>?)",
+        "lineByLine": [
+          "Line 2: Builds a B-Tree index ordered by user_id then created_day.",
+          "Line 4: EXPLAIN QUERY PLAN verifies the planner uses SEARCH USING INDEX instead of SCAN.",
+          "Line 5: Equality on user_id + range on created_day hits the composite index optimally."
+        ]
+      },
+      "quiz": {
+        "question": "You have a composite B-Tree index on (customer_id, status, order_date). Which query CANNOT efficiently use the leading key of this index?",
+        "options": [
+          "WHERE customer_id = 42",
+          "WHERE customer_id = 42 AND status = 'paid'",
+          "WHERE order_date >= '2026-12-01' (without filtering on customer_id)",
+          "WHERE customer_id = 42 AND status = 'paid' AND order_date >= '2026-12-01'"
+        ],
+        "correctIndex": 2,
+        "explanation": "Skipping the leftmost column (customer_id) breaks the Leftmost-Prefix Rule and typically forces a full scan."
+      }
+    },
+    {
+      "id": "sql-09-query-tuning",
+      "stageId": "stage-3",
+      "level": "advanced",
+      "library": "Query Optimization (EXPLAIN ANALYZE)",
+      "title": "EXPLAIN ANALYZE, SARGable Queries & Keyset Pagination",
+      "readTime": "7 min",
+      "pyodideSupported": false,
+      "sqlJsSupported": true,
+      "hinglish": {
+        "analogy": "Agar aap indexed column ko function ke andar band kar do (jaise LOWER(email) ya YEAR(created_at)), toh B-Tree index andha ho jaata hai aur poori table scan karni padti hai!",
+        "concept": "SARGable queries mein indexed column ko akela rakha jaata hai aur half-open range filter lagate hain. Bade feeds mein slow OFFSET ki jagah Keyset Pagination (WHERE id > last_seen_id LIMIT 20) use karo.",
+        "proTip": "Leading wildcard LIKE '%tensor%' B-Tree index tod deta hai; prefix LIKE 'tensor%' index use kar sakta hai."
+      },
+      "english": {
+        "analogy": "Wrapping an indexed column inside a function hides the raw key from the B-Tree, forcing the engine back into a slow sequential scan.",
+        "concept": "SARGable predicates keep indexed columns bare. Keyset Pagination (WHERE id > cursor LIMIT 20) stays O(log n) even at deep pages, unlike high OFFSET values.",
+        "proTip": "Always run EXPLAIN ANALYZE in PostgreSQL to spot unexpected Seq Scans or Nested Loops."
+      },
+      "codeExample": {
+        "filename": "09_sargable_keyset.sql",
+        "code": "CREATE TABLE events (id INT PRIMARY KEY, event_date TEXT, kind TEXT);\nCREATE INDEX idx_events_date ON events (event_date);\nINSERT INTO events VALUES (1, '2025-11-10', 'login'), (2, '2026-02-14', 'quiz'), (3, '2026-08-21', 'paper'), (4, '2026-12-30', 'lab');\nSELECT id, event_date, kind FROM events\nWHERE event_date >= '2026-01-01' AND event_date < '2027-01-01' AND id > 2\nORDER BY id ASC LIMIT 2;",
+        "expectedOutput": "id | event_date | kind\n3 | 2026-08-21 | paper\n4 | 2026-12-30 | lab",
+        "lineByLine": [
+          "Line 5: SARGable half-open date range preserves B-Tree index usage.",
+          "Line 5: id > 2 implements O(log n) Keyset Pagination instead of slow OFFSET.",
+          "Line 6: Fetches the exact next page of 2 records."
+        ]
+      },
+      "quiz": {
+        "question": "Why does WHERE LOWER(handle) = 'siddhartha' fail to use a standard B-Tree index on handle?",
+        "options": [
+          "LOWER() only works on numbers",
+          "Wrapping the indexed column in a function makes the predicate non-SARGable unless an expression index exists",
+          "B-Tree indexes cannot store text",
+          "Equality is slower than LIKE"
+        ],
+        "correctIndex": 1,
+        "explanation": "A standard index stores raw handle values; either store normalized data or create an expression index on LOWER(handle)."
+      }
+    },
+    {
+      "id": "sql-10-transactions-acid",
+      "stageId": "stage-3",
+      "level": "advanced",
+      "library": "SQL Transactions & Concurrency",
+      "title": "ACID Transactions, Isolation Levels & Row Locking (FOR UPDATE)",
+      "readTime": "8 min",
+      "pyodideSupported": false,
+      "sqlJsSupported": true,
+      "hinglish": {
+        "analogy": "UPI transfer socho: account A se Rs 300 kate aur B mein Rs 300 jude - beech mein crash ho jaye toh ya toh dono honge (COMMIT) ya dono cancel (ROLLBACK)!",
+        "concept": "ACID = Atomicity, Consistency, Isolation, Durability. Concurrent double-spend rokne ke liye PostgreSQL mein SELECT ... FOR UPDATE row-level lock lagata hai.",
+        "proTip": "Deadlocks se bachne ke liye multiple rows ko hamesha sorted ID order mein lock karo."
+      },
+      "english": {
+        "analogy": "An ACID transaction executes a multi-step transfer as one indivisible unit: either every step commits together or all changes roll back cleanly.",
+        "concept": "Isolation levels trade throughput against read anomalies, while row locks (SELECT ... FOR UPDATE) prevent concurrent race conditions on balances or inventory.",
+        "proTip": "Always acquire row locks in a deterministic sorted key order across transactions to prevent deadlocks."
+      },
+      "codeExample": {
+        "filename": "10_acid_transactions.sql",
+        "code": "CREATE TABLE wallets (user_id INT PRIMARY KEY, balance INT NOT NULL CHECK (balance >= 0));\nINSERT INTO wallets VALUES (1, 1000), (2, 500);\nBEGIN TRANSACTION;\n  UPDATE wallets SET balance = balance - 300 WHERE user_id = 1;\n  UPDATE wallets SET balance = balance + 300 WHERE user_id = 2;\nCOMMIT;\nSELECT user_id, balance FROM wallets ORDER BY user_id;",
+        "expectedOutput": "user_id | balance\n1 | 700\n2 | 800",
+        "lineByLine": [
+          "Line 1: CHECK (balance >= 0) enforces Consistency against overdrafts.",
+          "Lines 3-6: Wraps debit and credit atomically inside one transaction.",
+          "Line 7: Verifies total money conserved (700 + 800 = 1500)."
+        ]
+      },
+      "quiz": {
+        "question": "Which ACID property guarantees that if a server crashes halfway between debiting Account A and crediting Account B, neither change is left half-applied?",
+        "options": [
+          "Atomicity",
+          "Normalization",
+          "Partitioning",
+          "Pagination"
+        ],
+        "correctIndex": 0,
+        "explanation": "Atomicity ensures a transaction executes as an indivisible unit - all operations commit together or all roll back."
+      }
+    },
+    {
+      "id": "sql-11-postgres-jsonb-rls",
+      "stageId": "stage-4",
+      "level": "advanced",
+      "library": "PostgreSQL / Supabase (JSONB & RLS)",
+      "title": "PostgreSQL JSONB, GIN Indexes & Row-Level Security (RLS)",
+      "readTime": "8 min",
+      "pyodideSupported": false,
+      "sqlJsSupported": false,
+      "hinglish": {
+        "analogy": "JSONB PostgreSQL ke andar MongoDB jaisi flexibility deta hai, aur Row-Level Security (RLS) har row par bouncer laga deta hai ki User A sirf apna data hi dekh sake!",
+        "concept": "Supabase + PostgreSQL stack mein JSONB operators (->, ->>, @>) + GIN Index millisecond lookup dete hain, aur RLS policies database level par multi-tenant security lock karti hain.",
+        "proTip": "Supabase par jab bhi naya table banao, ENABLE ROW LEVEL SECURITY turant on karo."
+      },
+      "english": {
+        "analogy": "JSONB gives you schema-flexible documents inside PostgreSQL, while Row-Level Security (RLS) attaches per-user access guards directly onto every row.",
+        "concept": "GIN indexes accelerate JSONB containment (@>) lookups, and RLS policies enforce strict tenant isolation at the database layer.",
+        "proTip": "Use binary jsonb instead of plain text json, and pair Supabase tables with explicit RLS policies."
+      },
+      "codeExample": {
+        "filename": "11_postgres_jsonb_rls.sql",
+        "code": "CREATE TABLE ai_sessions (id UUID PRIMARY KEY DEFAULT gen_random_uuid(), owner_id UUID NOT NULL, metadata JSONB NOT NULL);\nCREATE INDEX idx_sessions_meta_gin ON ai_sessions USING GIN (metadata);\nALTER TABLE ai_sessions ENABLE ROW LEVEL SECURITY;\nCREATE POLICY \"Own sessions only\" ON ai_sessions FOR SELECT USING (auth.uid() = owner_id);\nSELECT id, metadata->>'model' AS model_used FROM ai_sessions WHERE metadata @> '{\"tags\": [\"rag\"]}';",
+        "expectedOutput": "id | model_used\n8f3a1c2e-9b4d-4e7a-a12f-001122334455 | gemini-pro",
+        "lineByLine": [
+          "Line 1: Stores flexible AI session tags and settings in binary JSONB.",
+          "Line 2: GIN index accelerates @> JSON containment queries.",
+          "Lines 3-4: Database-enforced RLS blocks cross-user data leaks automatically."
+        ]
+      },
+      "quiz": {
+        "question": "Why should you use JSONB with a GIN index instead of plain JSON in PostgreSQL?",
+        "options": [
+          "JSONB stores parsed binary data supporting fast GIN indexing and @> containment queries",
+          "JSONB can only store integers",
+          "Plain JSON automatically enables RLS",
+          "GIN indexes delete duplicate rows"
+        ],
+        "correctIndex": 0,
+        "explanation": "JSONB decomposes JSON into an indexed binary format, making containment and key lookups dramatically faster."
+      }
+    },
+    {
+      "id": "sql-12-pgvector-rag",
+      "stageId": "stage-4",
+      "level": "advanced",
+      "library": "PostgreSQL + pgvector (AI RAG)",
+      "title": "pgvector: Storing Embeddings, Cosine Distance (<=>) & HNSW Hybrid RAG",
+      "readTime": "8 min",
+      "pyodideSupported": false,
+      "sqlJsSupported": false,
+      "hinglish": {
+        "analogy": "pgvector aapke normal PostgreSQL/Supabase database ko hi Vector DB bana deta hai jahan SQL filters aur AI Cosine Similarity search EK HI QUERY mein chalte hain!",
+        "concept": "vector(768) column embeddings store karta hai, <=> operator Cosine Distance (1 - Cosine Similarity) nikalta hai, aur HNSW Index millions of chunks par fast ANN search deta hai.",
+        "proTip": "Production RAG mein Hybrid Search (SQL metadata filter + pgvector similarity) pure vector search se zyada accurate hoti hai."
+      },
+      "english": {
+        "analogy": "pgvector turns standard PostgreSQL into an AI semantic search engine, combining relational filters with neural vector similarity in one ACID-safe query.",
+        "concept": "Store dense embeddings in vector(d) columns, rank closest chunks via Cosine Distance (<=>), and attach an HNSW index for sub-10ms retrieval at scale.",
+        "proTip": "Convert Cosine Distance to similarity via 1 - (embedding <=> query_vec)."
+      },
+      "codeExample": {
+        "filename": "12_pgvector_rag_search.sql",
+        "code": "CREATE EXTENSION IF NOT EXISTS vector;\nCREATE TABLE paper_chunks (id BIGSERIAL PRIMARY KEY, paper_slug TEXT NOT NULL, chunk_text TEXT NOT NULL, year INT NOT NULL, embedding vector(3));\nCREATE INDEX idx_chunks_hnsw ON paper_chunks USING hnsw (embedding vector_cosine_ops);\nSELECT paper_slug, chunk_text, ROUND((1 - (embedding <=> '[0.88, 0.45, 0.12]'))::numeric, 4) AS cosine_sim\nFROM paper_chunks WHERE year >= 2016\nORDER BY embedding <=> '[0.88, 0.45, 0.12]' ASC LIMIT 3;",
+        "expectedOutput": "paper_slug | chunk_text | cosine_sim\nattention-is-all-you-need | Self-attention connects tokens | 0.9912",
+        "lineByLine": [
+          "Line 1: Activates pgvector directly inside PostgreSQL.",
+          "Line 3: Creates an HNSW vector index using vector_cosine_ops.",
+          "Lines 4-6: Combines relational filter (year >= 2016) with Cosine Distance ordering."
+        ]
+      },
+      "quiz": {
+        "question": "In pgvector, what does ORDER BY embedding <=> $1 ASC LIMIT 5 retrieve?",
+        "options": [
+          "The 5 oldest rows",
+          "The 5 chunks with the smallest Cosine Distance (highest semantic similarity) to $1",
+          "The 5 longest texts",
+          "Random rows"
+        ],
+        "correctIndex": 1,
+        "explanation": "In pgvector, <=> computes Cosine Distance (1 - cosine_similarity), so ASC returns closest semantic matches first."
+      }
+    }
+  ]
+}

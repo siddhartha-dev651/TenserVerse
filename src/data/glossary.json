@@ -1,0 +1,100 @@
+[
+  {
+    "id": "gl-api",
+    "term": "API (Application Programming Interface)",
+    "category": "APIs & Apps",
+    "shortDefinition": "A structured messenger protocol that lets your app send requests to another service (like an AI model) and receive data back.",
+    "hinglishCue": "Restaurant ka waiter jo aapke app ka order AI kitchen tak le jaata hai."
+  },
+  {
+    "id": "gl-token",
+    "term": "Token",
+    "category": "APIs & LLMs",
+    "shortDefinition": "The smallest text chunk (a word, sub-word, or punctuation piece) that an AI language model reads and generates.",
+    "hinglishCue": "AI poore sentence ko chhote Lego tukdon (tokens) mein tod kar padhta hai."
+  },
+  {
+    "id": "gl-embedding",
+    "term": "Embedding (Vector)",
+    "category": "Vectors & RAG",
+    "shortDefinition": "A dense list of numbers capturing the semantic meaning of text or images so similar concepts sit close together in math space.",
+    "hinglishCue": "Kisi word ya photo ka number-address jahan same meaning wale cheezein padosi hoti hain."
+  },
+  {
+    "id": "gl-cosine-similarity",
+    "term": "Cosine Similarity",
+    "category": "Vectors & RAG",
+    "shortDefinition": "Measures how closely two vectors point in the same direction (from -1 to 1), independent of text length.",
+    "hinglishCue": "Do vectors ke beech ka angle check karke meaning match nikalna."
+  },
+  {
+    "id": "gl-self-attention",
+    "term": "Self-Attention",
+    "category": "Transformers",
+    "shortDefinition": "Mechanism allowing every token in a sequence to compute relevance scores with every other token in parallel.",
+    "hinglishCue": "Sentence ke har word ka baaki important words par spotlight daalna."
+  },
+  {
+    "id": "gl-positional-encoding",
+    "term": "Positional Encoding",
+    "category": "Transformers",
+    "shortDefinition": "Wave-based or learned position vectors added to token embeddings so Transformers know word order.",
+    "hinglishCue": "Parallel reading mein har word ko uska sequence number yaad dilana."
+  },
+  {
+    "id": "gl-cnn",
+    "term": "Convolutional Neural Network (CNN)",
+    "category": "Computer Vision",
+    "shortDefinition": "Deep neural architecture using sliding local filters (kernels) to learn visual hierarchies from edges to whole objects.",
+    "hinglishCue": "Image ko chhote patches mein scan karke shapes pehchanne wala vision network."
+  },
+  {
+    "id": "gl-relu",
+    "term": "ReLU",
+    "category": "Deep Learning",
+    "shortDefinition": "Rectified Linear Unit: f(x) = max(0, x). Keeps positive neuron signals and zeroes negatives for much faster deep training.",
+    "hinglishCue": "Negative ko 0 aur positive ko seedha aage bhejne wala fast activation switch."
+  },
+  {
+    "id": "gl-dropout",
+    "term": "Dropout",
+    "category": "Deep Learning",
+    "shortDefinition": "Randomly deactivating a fraction of neurons during training steps so the network generalizes instead of memorizing.",
+    "hinglishCue": "Training mein aadhe neurons ko random break dena taaki ratta na lage."
+  },
+  {
+    "id": "gl-rag",
+    "term": "RAG (Retrieval-Augmented Generation)",
+    "category": "Agents & RAG",
+    "shortDefinition": "Fetching relevant external documents via vector search and injecting them into an LLM prompt for accurate, grounded answers.",
+    "hinglishCue": "Open-book exam: AI pehle sahi page dhoondhta hai, phir answer likhta hai."
+  },
+  {
+    "id": "gl-ai-agent",
+    "term": "AI Agent",
+    "category": "Agents & RAG",
+    "shortDefinition": "An AI system that can plan multi-step goals, call external tools/APIs, inspect results, and iterate autonomously.",
+    "hinglishCue": "Sirf jawab dene wala chatbot nahi, balki tools chalakar kaam poora karne wala digital helper."
+  },
+  {
+    "id": "gl-rl",
+    "term": "Reinforcement Learning (RL)",
+    "category": "Agents & RL",
+    "shortDefinition": "Learning optimal actions in an environment through trial and error by maximizing cumulative rewards and avoiding penalties.",
+    "hinglishCue": "Sahi move par +10 points aur galat par -5 se seekhne ka game-like tarika."
+  },
+  {
+    "id": "gl-wsd",
+    "term": "Word Sense Disambiguation (WSD)",
+    "category": "NLP",
+    "shortDefinition": "Determining the intended meaning of an ambiguous word from its surrounding sentence context.",
+    "hinglishCue": "Context dekh kar samajhna ki 'उत्तर' matlab North hai ya Answer."
+  },
+  {
+    "id": "gl-glb-draco",
+    "term": "GLB & Draco Compression",
+    "category": "3D Backend",
+    "shortDefinition": "Binary 3D file format (.glb) combined with Google's Draco mesh compression so Blender models load fast in web browsers.",
+    "hinglishCue": "Heavy 3D models ko chhota zip-style format dena taaki website turant khule."
+  }
+]

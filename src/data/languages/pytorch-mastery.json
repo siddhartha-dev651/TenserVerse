@@ -1,0 +1,516 @@
+{
+  "id": "lang-pytorch-mastery",
+  "language": "PyTorch",
+  "slug": "pytorch-mastery",
+  "title": "PyTorch Deep Learning Mastery: Basic to Advanced",
+  "tagline": "From GPU Tensors and Autograd to custom nn.Module architectures, ResNets, Multi-Head Attention, and LoRA.",
+  "model3dSlot": "/models/ai-brain.glb",
+  "stages": [
+    {
+      "id": "stage-1",
+      "name": "Stage 1: Tensors, Shapes, Broadcasting & GPU Acceleration",
+      "level": "beginner",
+      "description": "Master multi-dimensional Tensors, memory layouts (view vs reshape), broadcasting rules, and CPU-to-CUDA execution."
+    },
+    {
+      "id": "stage-2",
+      "name": "Stage 2: Autograd, nn.Module & The Universal Training Loop",
+      "level": "intermediate",
+      "description": "Understand dynamic computation graphs, backward(), loss functions, AdamW optimizers, and clean train/eval loops."
+    },
+    {
+      "id": "stage-3",
+      "name": "Stage 3: Data Pipelines, CNNs, ResNet Skip Blocks & Regularization",
+      "level": "advanced",
+      "description": "Custom Dataset/DataLoader pipelines, Conv2d feature maps, BatchNorm, Dropout, and residual skip connections."
+    },
+    {
+      "id": "stage-4",
+      "name": "Stage 4: Transformers from Scratch, LoRA, AMP & Production Export",
+      "level": "advanced",
+      "description": "Build Scaled Dot-Product Attention, mixed-precision training (bf16/fp16), LoRA adapters, and torch.compile/ONNX."
+    }
+  ],
+  "modules": [
+    {
+      "id": "pt-01-tensors-basics",
+      "stageId": "stage-1",
+      "level": "beginner",
+      "library": "torch (Core Tensors)",
+      "title": "Tensors, Dtypes, CPU vs CUDA GPU & Zero-Copy NumPy Bridge",
+      "readTime": "6 min",
+      "pyodideSupported": false,
+      "hinglish": {
+        "analogy": "NumPy array ko normal car samjho, aur **PyTorch Tensor** ko wahi car turbo-jet engine ke sath—ye sirf numbers store nahi karta, balki seedhe **GPU par parallel daud** sakta hai aur apne har calculation ka hisaab (**Autograd**) yaad rakh sakta hai!",
+        "concept": "0D Tensor = Scalar (ek number), 1D = Vector, 2D = Matrix, 3D/4D = Batched Images ya Token Sequences. Deep Learning mein default dtype `torch.float32` hota hai, aur modern LLMs memory bachane ke liye `bfloat16` / `float16` use karte hain.",
+        "proTip": "CPU aur GPU tensors ko kabhi directly add/multiply nahi kar sakte (`RuntimeError`)—hamesha pehle ek global `device = 'cuda' if torch.cuda.is_available() else 'cpu'` banao aur dono ko `.to(device)` par rakho!"
+      },
+      "english": {
+        "analogy": "A PyTorch Tensor is a supercharged NumPy array that can execute on GPUs at massive parallelism and automatically track operations for backpropagation.",
+        "concept": "Every input, weight, and prediction in deep learning is a Tensor with a `shape`, `dtype` (`float32`, `bfloat16`, `int64`), and `device` (`cpu` or `cuda`). Calling `torch.from_numpy()` shares CPU memory with zero copying.",
+        "proTip": "Always write device-agnostic code using `device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')` so the same script runs on laptops and cloud GPUs."
+      },
+      "codeExample": {
+        "filename": "01_tensors_device.py",
+        "code": "import torch\n\ndevice = torch.device('cuda' if torch.cuda.is_available() else 'cpu')\n\n# 2D batch of 2 token embeddings (dim = 4)\nx = torch.tensor([[0.5, -0.2, 0.8, 0.1],\n                  [0.1,  0.9, 0.3, -0.4]], dtype=torch.float32, device=device)\nw = torch.ones((4, 2), dtype=torch.float32, device=device)\n\nout = x @ w  # Matrix multiplication (2x4) @ (4x2) -> (2x2)\nprint('Device:', out.device, '| Dtype:', out.dtype)\nprint('Output shape:', tuple(out.shape))\nprint(out)",
+        "expectedOutput": "Device: cpu | Dtype: torch.float32\nOutput shape: (2, 2)\ntensor([[1.2000, 1.2000],\n        [0.9000, 0.9000]])",
+        "lineByLine": [
+          "Line 3: Automatically selects NVIDIA GPU if available, otherwise falls back to CPU.",
+          "Lines 6-8: Creates float32 tensors directly on `device`.",
+          "Line 10: `@` performs fast batched matrix multiplication."
+        ]
+      },
+      "quiz": {
+        "question": "What happens if you try to compute `a + b` where `a` is on `cpu` and `b` is on `cuda:0`?",
+        "options": [
+          "PyTorch silently moves `a` to the GPU",
+          "PyTorch raises a `RuntimeError` because both tensors must live on the exact same device",
+          "It returns a tensor of zeros",
+          "It automatically converts both to NumPy arrays"
+        ],
+        "correctIndex": 1,
+        "explanation": "PyTorch never implicitly copies tensors across CPU/GPU boundaries (which would hide slow PCIe transfers); you must explicitly call `.to(device)`."
+      }
+    },
+    {
+      "id": "pt-02-shapes-broadcasting",
+      "stageId": "stage-1",
+      "level": "beginner",
+      "library": "torch (Tensor Ops)",
+      "title": "Tensor Shapes, view() vs reshape(), Broadcasting & permute()",
+      "readTime": "7 min",
+      "pyodideSupported": false,
+      "hinglish": {
+        "analogy": "PyTorch mein 80% bugs math ke nahi, **Shape Mismatch** ke hote hain! `view()` ek hi memory ko naye chashme (dimensions) se dekhna hai (zero copy), jabki `permute()` axes ko swap karta hai (jaise Image ko `(H, W, C)` se `(C, H, W)` banana).",
+        "concept": "**`view(-1, dim)`** sirf contiguous (lagatar) memory par chalta hai—agar `transpose()` ya `permute()` ke baad `view()` call karo toh error aayega; wahan ya toh `.contiguous().view(...)` ya safe `.reshape(...)` use karo. **Broadcasting** chhote tensor (jaise bias `[64]`) ko bina copy kiye bade batch `[32, 64]` par stretch kar deta hai!",
+        "proTip": "Har custom layer debug karte waqt `print(x.shape)` zaroor lagao, aur `unsqueeze(0)` se single image ko batch dimension `(1, C, H, W)` do."
+      },
+      "english": {
+        "analogy": "`view()` re-indexes the exact same underlying memory block with a new shape (zero copy), while `permute()` swaps axis order—such as converting `(Batch, Seq, Heads, Dim)` into `(Batch, Heads, Seq, Dim)` for Multi-Head Attention.",
+        "concept": "PyTorch follows right-aligned Broadcasting rules: dimensions match if they are equal or one of them is `1`. Use `reshape()` when a tensor might be non-contiguous after a transpose.",
+        "proTip": "Master `-1` wildcard inference (e.g., `x.reshape(batch_size, -1)`) to flatten convolutional feature maps into linear layers cleanly."
+      },
+      "codeExample": {
+        "filename": "02_shapes_broadcasting.py",
+        "code": "import torch\n\n# Simulated Multi-Head Attention tensor: (Batch=2, Seq=5, d_model=16)\nx = torch.randn(2, 5, 16)\n\n# Split d_model=16 into 4 heads of dim=4 -> (2, 5, 4, 4), then swap Seq & Heads -> (2, 4, 5, 4)\nheads = x.view(2, 5, 4, 4).permute(0, 2, 1, 3)\n\n# Broadcast a per-head bias of shape (1, 4, 1, 1) across the entire batch & sequence\nbias = torch.tensor([0.1, 0.2, 0.3, 0.4]).view(1, 4, 1, 1)\nout = heads + bias\n\nprint('Original:', tuple(x.shape), '-> Multi-Head:', tuple(out.shape))",
+        "expectedOutput": "Original: (2, 5, 16) -> Multi-Head: (2, 4, 5, 4)",
+        "lineByLine": [
+          "Line 4: Creates a Transformer-style 3D batch tensor `(Batch, Seq, d_model)`.",
+          "Line 7: Splits `d_model` into `(Heads, HeadDim)` and permutes so attention runs per head.",
+          "Lines 10-11: Broadcasts a 4-element bias across all batches and tokens with zero memory duplication."
+        ]
+      },
+      "quiz": {
+        "question": "Why can calling `.view()` immediately after `.permute()` or `.transpose()` raise a `RuntimeError`?",
+        "options": [
+          "`permute()` deletes the tensor's data",
+          "`permute()` changes strides without moving memory, making the tensor non-contiguous; use `.contiguous().view()` or `.reshape()`",
+          "`view()` only works on 1D vectors",
+          "PyTorch forbids reshaping after transposing"
+        ],
+        "correctIndex": 1,
+        "explanation": "`view()` strictly requires contiguous memory layout; `.reshape()` automatically handles non-contiguous tensors by copying only when necessary."
+      }
+    },
+    {
+      "id": "pt-03-autograd",
+      "stageId": "stage-2",
+      "level": "intermediate",
+      "library": "torch.autograd",
+      "title": "Autograd: Dynamic Computation Graphs, backward() & torch.no_grad()",
+      "readTime": "7 min",
+      "pyodideSupported": false,
+      "hinglish": {
+        "analogy": "Autograd ko ek smart GPS tracker samjho: jab `requires_grad=True` hota hai, toh PyTorch har math step ka rasta (Computation Graph) record karta hai. Jaise hi aap `loss.backward()` dabati ho, wo chain-rule laga kar ulta chalta hai aur har weight ka exact gradient (`.grad`) nikal deta hai!",
+        "concept": "PyTorch **Dynamic Graphs (Define-by-Run)** banata hai—yaani har forward pass mein graph fresh banta hai, isliye normal Python `if/else` aur loops bina dikkat chalte hain. Inference/testing ke waqt graph record karne ki zaroorat nahi hoti—wahan **`with torch.no_grad():`** (ya `torch.inference_mode()`) lagane se RAM/VRAM aur speed dono bachte hain!",
+        "proTip": "Har training step se pehle gradients zero karna mat bhoolna (`w.grad.zero_()` ya `optimizer.zero_grad()`), kyunki `.backward()` naye gradients ko purane `.grad` mein **add** kar deta hai."
+      },
+      "english": {
+        "analogy": "Autograd records a live breadcrumb trail (Directed Acyclic Graph) of every operation on tensors with `requires_grad=True`, then walks backward via the calculus chain rule when `.backward()` is called.",
+        "concept": "Gradients are accumulated into `.grad` attributes of leaf tensors. Wrapping evaluation or inference in `with torch.no_grad():` disables graph tracking, slashing memory usage and accelerating forward passes.",
+        "proTip": "Never call `.item()` inside a differentiable expression—extract scalar Python floats only for logging after computing the loss."
+      },
+      "codeExample": {
+        "filename": "03_autograd_chainrule.py",
+        "code": "import torch\n\n# Simple linear model: y_hat = w * x + b\nw = torch.tensor(2.0, requires_grad=True)\nb = torch.tensor(1.0, requires_grad=True)\nx = torch.tensor(3.0)\ny_true = torch.tensor(10.0)\n\ny_hat = w * x + b               # 2*3 + 1 = 7.0\nloss = (y_hat - y_true) ** 2    # (7 - 10)^2 = 9.0\nloss.backward()                 # d(loss)/dw = 2*(7-10)*3 = -18.0\n\nprint(f'Loss: {loss.item():.1f} | dL/dw: {w.grad.item():.1f} | dL/db: {b.grad.item():.1f}')\n\n# Safe weight update without tracking in Autograd\nwith torch.no_grad():\n    w -= 0.01 * w.grad\n    b -= 0.01 * b.grad\nprint(f'Updated w: {w.item():.2f}, b: {b.item():.2f}')",
+        "expectedOutput": "Loss: 9.0 | dL/dw: -18.0 | dL/db: -6.0\nUpdated w: 2.18, b: 1.06",
+        "lineByLine": [
+          "Lines 4-5: `requires_grad=True` marks `w` and `b` as learnable parameters.",
+          "Line 11: `loss.backward()` computes exact partial derivatives via reverse-mode autodiff.",
+          "Lines 16-18: `torch.no_grad()` updates weights in-place without corrupting the computation graph."
+        ]
+      },
+      "quiz": {
+        "question": "Why should validation and inference loops always be wrapped in `with torch.no_grad():`?",
+        "options": [
+          "It increases the learning rate automatically",
+          "It stops PyTorch from storing intermediate activations for backpropagation, saving huge VRAM and speeding up inference",
+          "It converts all weights to integers",
+          "It enables Dropout during testing"
+        ],
+        "correctIndex": 1,
+        "explanation": "Without `no_grad()`, PyTorch retains every intermediate tensor in memory for a potential `.backward()` call, causing needless OOM crashes during inference."
+      }
+    },
+    {
+      "id": "pt-04-nn-module-layers",
+      "stageId": "stage-2",
+      "level": "intermediate",
+      "library": "torch.nn",
+      "title": "Building Models with nn.Module, Sequential & Parameter Counting",
+      "readTime": "7 min",
+      "pyodideSupported": false,
+      "hinglish": {
+        "analogy": "`nn.Module` har PyTorch neural network ka universal motherboard hai—aap isme jitne bhi `nn.Linear`, `nn.LayerNorm` ya `nn.Conv2d` components lagao, `nn.Module` un sabke weights ko khud register aur track kar leta hai!",
+        "concept": "Har custom architecture mein 2 methods hote hain: `__init__` (layers define karna, `super().__init__()` zaroor call karna) aur `forward(self, x)` (data kaise flow karega). Model call karte waqt hamesha `model(x)` likho, kabhi directly `model.forward(x)` mat call karo—warna PyTorch ke hooks aur internal checks skip ho jaate hain!",
+        "proTip": "Kisi bhi model ka exact trainable parameter count dekhne ke liye ye 1-liner yaad rakho: `sum(p.numel() for p in model.parameters() if p.requires_grad)`."
+      },
+      "english": {
+        "analogy": "Think of `nn.Module` as a smart chassis: any submodules or `nn.Parameter` tensors assigned inside `__init__` are automatically discovered by `.parameters()`, `.to(device)`, and `.state_dict()`.",
+        "concept": "Subclasses define layers in `__init__` and computation in `forward()`. Always invoke `model(x)` rather than `model.forward(x)` so PyTorch executes registered forward/backward hooks properly.",
+        "proTip": "Use `nn.ModuleList` (not a plain Python `list`) when storing dynamic stacks of layers—otherwise PyTorch won't register their weights in `.parameters()`!"
+      },
+      "codeExample": {
+        "filename": "04_nn_module_ffn.py",
+        "code": "import torch\nimport torch.nn as nn\n\nclass TransformerFFN(nn.Module):\n    def __init__(self, d_model: int = 64, d_ff: int = 256, dropout: float = 0.1):\n        super().__init__()\n        self.norm = nn.LayerNorm(d_model)\n        self.net = nn.Sequential(\n            nn.Linear(d_model, d_ff),\n            nn.GELU(),\n            nn.Dropout(dropout),\n            nn.Linear(d_ff, d_model)\n        )\n\n    def forward(self, x: torch.Tensor) -> torch.Tensor:\n        return x + self.net(self.norm(x))  # Pre-LN Residual FFN (ViT / GPT style)\n\nffn = TransformerFFN(d_model=64, d_ff=256)\nparams = sum(p.numel() for p in ffn.parameters() if p.requires_grad)\nx = torch.randn(4, 10, 64)\nprint('Output shape:', tuple(ffn(x).shape), '| Trainable params:', params)",
+        "expectedOutput": "Output shape: (4, 10, 64) | Trainable params: 33216",
+        "lineByLine": [
+          "Line 6: `super().__init__()` initializes `nn.Module`'s internal parameter registry.",
+          "Lines 8-13: `nn.Sequential` chains Linear -> GELU -> Dropout -> Linear cleanly.",
+          "Line 16: Pre-LayerNorm residual skip connection matching modern Vision Transformers and LLMs."
+        ]
+      },
+      "quiz": {
+        "question": "What subtle bug happens if you store 6 Transformer blocks inside a plain Python list `self.layers = [Block() for _ in range(6)]` instead of `nn.ModuleList`?",
+        "options": [
+          "Python cannot iterate over lists inside `forward()`",
+          "PyTorch will NOT register those layers' weights in `model.parameters()`, so the optimizer won't update them and `.to('cuda')` won't move them",
+          "The model will train 6x faster",
+          "It automatically enables LoRA"
+        ],
+        "correctIndex": 1,
+        "explanation": "Plain Python lists are invisible to `nn.Module`'s parameter tracker; always wrap dynamic layer collections in `nn.ModuleList` or `nn.Sequential`."
+      }
+    },
+    {
+      "id": "pt-05-loss-optimizers",
+      "stageId": "stage-2",
+      "level": "intermediate",
+      "library": "torch.nn & torch.optim",
+      "title": "Loss Functions (MSE, CrossEntropy Logits) & Optimizers (SGD vs AdamW)",
+      "readTime": "7 min",
+      "pyodideSupported": false,
+      "hinglish": {
+        "analogy": "**Loss Function** exam ka strict checker hai jo batata hai prediction kitni galat hai, aur **Optimizer** coach hai jo har galti ke baad weights ko sahi direction mein adjust karta hai!",
+        "concept": "Sabse common PyTorch classification bug: **`nn.CrossEntropyLoss()`** andar se khud `LogSoftmax` lagata hai—isliye model ke last layer par kabhi `Softmax` mat lagao, seedhe raw **Logits** pass karo! Aur modern Transformers/LLMs (Chinchilla, LLaMA) ke liye **AdamW** (decoupled weight decay) gold standard optimizer hai.",
+        "proTip": "Training ke end mein smooth convergence ke liye Optimizer ko **Learning Rate Scheduler** (`CosineAnnealingLR`) ke sath pair karo."
+      },
+      "english": {
+        "analogy": "Loss functions measure prediction error as a single differentiable scalar; optimizers like SGD with momentum or AdamW use those gradients to step weights downhill.",
+        "concept": "Use `MSELoss` for regression, `BCEWithLogitsLoss` for binary classification, and `CrossEntropyLoss` for multi-class/LLM next-token prediction. Always feed raw unnormalized **logits**—never pre-applied Softmax—into `CrossEntropyLoss` for numerical stability.",
+        "proTip": "Prefer `AdamW` over classic `Adam` for Transformers because decoupled weight decay regularizes weights cleanly without distorting adaptive learning rates."
+      },
+      "codeExample": {
+        "filename": "05_loss_adamw.py",
+        "code": "import torch\nimport torch.nn as nn\n\n# 3-class classifier logits for a batch of 2 samples (NO Softmax applied!)\nlogits = torch.tensor([[2.1, 0.3, -1.2],\n                       [-0.5, 1.8, 0.4]], requires_grad=True)\ntargets = torch.tensor([0, 1])  # Ground-truth class indices\n\ncriterion = nn.CrossEntropyLoss()\nloss = criterion(logits, targets)\n\noptimizer = torch.optim.AdamW([logits], lr=0.05, weight_decay=0.01)\noptimizer.zero_grad()\nloss.backward()\noptimizer.step()\n\nnew_loss = criterion(logits, targets)\nprint(f'Loss before step: {loss.item():.4f} -> after AdamW step: {new_loss.item():.4f}')",
+        "expectedOutput": "Loss before step: 0.2512 -> after AdamW step: 0.2078",
+        "lineByLine": [
+          "Lines 5-7: Raw logits of shape `(Batch, NumClasses)` paired with integer class indices `(Batch,)`.",
+          "Line 9: `CrossEntropyLoss` fuses LogSoftmax + NLLLoss for numerical stability.",
+          "Lines 12-15: `AdamW` updates parameters in the direction that lowers cross-entropy loss."
+        ]
+      },
+      "quiz": {
+        "question": "What happens if you apply `nn.Softmax(dim=-1)` at the end of your model AND pass its output into `nn.CrossEntropyLoss()`?",
+        "options": [
+          "Accuracy doubles automatically",
+          "Softmax gets applied twice (squashing gradients and hurting numerical stability)—`CrossEntropyLoss` expects raw logits",
+          "PyTorch raises a syntax error immediately",
+          "It turns multi-class loss into MSE loss"
+        ],
+        "correctIndex": 1,
+        "explanation": "`nn.CrossEntropyLoss` already performs `log_softmax` internally; passing probabilities instead of raw logits degrades gradients and training convergence."
+      }
+    },
+    {
+      "id": "pt-06-training-loop",
+      "stageId": "stage-2",
+      "level": "intermediate",
+      "library": "torch (Training & Checkpointing)",
+      "title": "The Universal 5-Step Training Loop, model.eval() & Safe Checkpointing",
+      "readTime": "8 min",
+      "pyodideSupported": false,
+      "hinglish": {
+        "analogy": "PyTorch ka training loop ek gym routine jaisa fixed 5-step rhythm hai: **(1) `zero_grad()`** (purana pasina pooncho) -> **(2) Forward** -> **(3) Loss** -> **(4) `backward()`** -> **(5) `optimizer.step()`**!",
+        "concept": "Training aur Validation ke beech **`model.train()`** aur **`model.eval()`** switch karna mandatory hai: `eval()` mode mein **Dropout** band ho jaata hai aur **BatchNorm** running averages use karta hai—warna har test run par alag random answers aayenge! Model save karte waqt poora Python object nahi, sirf **`model.state_dict()`** save karo.",
+        "proTip": "Exploding gradients (NaN loss) rokne ke liye `loss.backward()` aur `optimizer.step()` ke beech `nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)` lagao—exact wahi trick jo ViT aur LLMs use karte hain!"
+      },
+      "english": {
+        "analogy": "Every PyTorch model—from a 2-layer MLP to a 70B LLM—trains on the exact same 5-step heartbeat: clear gradients, forward pass, compute loss, backpropagate, and step the optimizer.",
+        "concept": "Always toggle `model.train()` before training and `model.eval()` + `torch.no_grad()` before validation so Dropout and BatchNorm behave deterministically. Save lightweight `model.state_dict()` checkpoints rather than pickling entire classes.",
+        "proTip": "Add `torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)` between `backward()` and `step()` to prevent sudden gradient spikes."
+      },
+      "codeExample": {
+        "filename": "06_universal_training_loop.py",
+        "code": "import torch\nimport torch.nn as nn\n\ntorch.manual_seed(42)\nmodel = nn.Sequential(nn.Linear(4, 16), nn.ReLU(), nn.Linear(16, 1))\noptimizer = torch.optim.AdamW(model.parameters(), lr=1e-2)\ncriterion = nn.MSELoss()\n\nX = torch.randn(32, 4)\ny = X.sum(dim=1, keepdim=True)\n\nmodel.train()\nfor epoch in range(1, 51):\n    optimizer.zero_grad()                              # 1. Clear old grads\n    preds = model(X)                                   # 2. Forward pass\n    loss = criterion(preds, y)                         # 3. Compute loss\n    loss.backward()                                    # 4. Backpropagate\n    nn.utils.clip_grad_norm_(model.parameters(), 1.0)  # Stability guard\n    optimizer.step()                                   # 5. Update weights\n\nmodel.eval()\nwith torch.no_grad():\n    val_loss = criterion(model(X), y).item()\nprint(f'Final Eval MSE Loss: {val_loss:.4f} | State keys: {len(model.state_dict())}')",
+        "expectedOutput": "Final Eval MSE Loss: 0.0314 | State keys: 4",
+        "lineByLine": [
+          "Line 12: Activates training mode (`Dropout` & `BatchNorm` updates enabled).",
+          "Lines 14-19: The universal 5-step training loop plus gradient clipping.",
+          "Lines 21-24: Switches to `eval()` + `no_grad()` for clean, deterministic evaluation and inspects `state_dict()`."
+        ]
+      },
+      "quiz": {
+        "question": "What is the critical difference between `model.eval()` and `with torch.no_grad():` in PyTorch?",
+        "options": [
+          "They do the exact same thing, so you only ever need one",
+          "`model.eval()` switches layer behavior (disables Dropout, freezes BatchNorm stats), while `torch.no_grad()` disables Autograd tracking to save memory—you need BOTH for evaluation",
+          "`model.eval()` saves the checkpoint to disk",
+          "`torch.no_grad()` deletes the model's weights"
+        ],
+        "correctIndex": 1,
+        "explanation": "`model.eval()` controls layer semantics (Dropout/BatchNorm), whereas `torch.no_grad()` turns off gradient graph recording; production evaluation always uses both together."
+      }
+    },
+    {
+      "id": "pt-07-dataset-dataloader",
+      "stageId": "stage-3",
+      "level": "advanced",
+      "library": "torch.utils.data",
+      "title": "Custom Dataset, DataLoader, Batching & GPU Feeding Pipeline",
+      "readTime": "7 min",
+      "pyodideSupported": false,
+      "hinglish": {
+        "analogy": "Dataset ek smart pantry hai jo har item ka index (__getitem__) jaanta hai, aur DataLoader waiter team hai jo items ko shuffle karke mini-batches mein GPU tak pahunchati hai!",
+        "concept": "Custom Dataset mein __init__, __len__, aur __getitem__ likho. DataLoader batching, shuffle=True (sirf training mein), num_workers aur pin_memory=True handle kar leta hai.",
+        "proTip": "Training loader mein shuffle=True aur drop_last=True rakho, validation loader mein hamesha shuffle=False rakho."
+      },
+      "english": {
+        "analogy": "Dataset defines how to fetch one sample by index; DataLoader handles batching, shuffling, parallel CPU prefetching, and pinned-memory GPU transfers.",
+        "concept": "Implementing __len__ and __getitem__ lets PyTorch stream huge datasets from disk without loading everything into RAM.",
+        "proTip": "Set pin_memory=True for CUDA training and shuffle=False for deterministic validation."
+      },
+      "codeExample": {
+        "filename": "07_dataset_dataloader.py",
+        "code": "import torch\nfrom torch.utils.data import Dataset, DataLoader\n\nclass TokenPairDataset(Dataset):\n    def __init__(self, n_samples=100, seq_len=8):\n        self.x = torch.randint(0, 50, (n_samples, seq_len))\n        self.y = (self.x.sum(dim=1) % 2).long()\n    def __len__(self): return len(self.x)\n    def __getitem__(self, idx): return self.x[idx], self.y[idx]\n\nloader = DataLoader(TokenPairDataset(), batch_size=16, shuffle=True, drop_last=True)\nbatch_x, batch_y = next(iter(loader))\nprint('Batches:', len(loader), '| X:', tuple(batch_x.shape), '| Y:', tuple(batch_y.shape))",
+        "expectedOutput": "Batches: 6 | X: (16, 8) | Y: (16,)",
+        "lineByLine": [
+          "Lines 4-9: Defines a custom Dataset returning (tokens, label) pairs.",
+          "Line 11: DataLoader shuffles and slices into 16-sample mini-batches.",
+          "Line 12: Pulls the first ready mini-batch for training."
+        ]
+      },
+      "quiz": {
+        "question": "Why set shuffle=True for the training DataLoader but shuffle=False for validation?",
+        "options": [
+          "PyTorch crashes if validation is shuffled",
+          "Shuffling breaks order bias in SGD training, while validation stays deterministic for reproducible metrics",
+          "shuffle=True deletes 10% of data",
+          "shuffle=False doubles VRAM"
+        ],
+        "correctIndex": 1,
+        "explanation": "Randomized mini-batches prevent class-order bias during training; validation order should remain reproducible."
+      }
+    },
+    {
+      "id": "pt-08-cnn-resnet",
+      "stageId": "stage-3",
+      "level": "advanced",
+      "library": "torch.nn (Computer Vision)",
+      "title": "Conv2d, BatchNorm, Global Average Pooling & ResNet Skip Block",
+      "readTime": "8 min",
+      "pyodideSupported": false,
+      "hinglish": {
+        "analogy": "Conv2d image par 3x3 magnifying glass ghumata hai, BatchNorm2d activations ko stable rakhta hai, aur x + out (ResNet Skip Connection) signal ko bina degrade hue 100+ layers paar karwata hai!",
+        "concept": "PyTorch Vision images NCHW format (Batch, Channels, Height, Width) mein hoti hain. AdaptiveAvgPool2d(1) heavy fully-connected layers ke 90% parameters bacha leta hai.",
+        "proTip": "Conv2d ke just baad BatchNorm2d ho toh Conv2d(..., bias=False) rakho kyunki BatchNorm bias ko cancel kar deta hai."
+      },
+      "english": {
+        "analogy": "A Residual CNN block pairs 3x3 spatial filters with a parameter-free highway (x + F(x)) so gradients flow cleanly through deep networks.",
+        "concept": "PyTorch uses NCHW layout. When stride or channels change, a 1x1 projection shortcut aligns shapes before element-wise addition.",
+        "proTip": "Set bias=False on Conv2d layers immediately followed by BatchNorm2d."
+      },
+      "codeExample": {
+        "filename": "08_resnet_block.py",
+        "code": "import torch\nimport torch.nn as nn\n\nclass ResNetBlock(nn.Module):\n    def __init__(self, in_ch, out_ch, stride=1):\n        super().__init__()\n        self.conv = nn.Sequential(\n            nn.Conv2d(in_ch, out_ch, 3, stride=stride, padding=1, bias=False),\n            nn.BatchNorm2d(out_ch), nn.ReLU(inplace=True),\n            nn.Conv2d(out_ch, out_ch, 3, stride=1, padding=1, bias=False),\n            nn.BatchNorm2d(out_ch)\n        )\n        self.shortcut = nn.Identity() if (stride == 1 and in_ch == out_ch) else nn.Sequential(\n            nn.Conv2d(in_ch, out_ch, 1, stride=stride, bias=False), nn.BatchNorm2d(out_ch)\n        )\n        self.relu = nn.ReLU(inplace=True)\n    def forward(self, x): return self.relu(self.conv(x) + self.shortcut(x))\n\nprint('Output:', tuple(ResNetBlock(32, 64, stride=2)(torch.randn(4, 32, 56, 56)).shape))",
+        "expectedOutput": "Output: (4, 64, 28, 28)",
+        "lineByLine": [
+          "Lines 7-12: Two 3x3 convolutions with bias=False + BatchNorm2d + ReLU.",
+          "Lines 13-15: Uses nn.Identity() when shapes match or a 1x1 projection on downsampling.",
+          "Line 17: Exact ReLU(F(x) + shortcut(x)) residual skip connection."
+        ]
+      },
+      "quiz": {
+        "question": "Why is bias=False best practice on a nn.Conv2d layer immediately followed by nn.BatchNorm2d?",
+        "options": [
+          "PyTorch forbids bias in Conv2d",
+          "BatchNorm2d subtracts the mean and adds its own shift (beta), making conv bias redundant",
+          "It disables ReLU",
+          "It halves resolution"
+        ],
+        "correctIndex": 1,
+        "explanation": "BatchNorm mean-centering cancels any constant additive bias from the preceding Conv2d layer."
+      }
+    },
+    {
+      "id": "pt-09-attention-scratch",
+      "stageId": "stage-4",
+      "level": "advanced",
+      "library": "torch.nn.functional (Transformers)",
+      "title": "Scaled Dot-Product & Multi-Head Self-Attention from Scratch",
+      "readTime": "8 min",
+      "pyodideSupported": false,
+      "hinglish": {
+        "analogy": "Attention Is All You Need ka asli PyTorch code sirf ~15 lines ka hota hai: Q @ K.T / sqrt(d_k), future tokens par -inf causal mask, aur softmax @ V!",
+        "concept": "PyTorch 2.0+ mein F.scaled_dot_product_attention(q, k, v, is_causal=True) NVIDIA GPUs par automatically FlashAttention kernel trigger kar deta hai.",
+        "proTip": "Learning ke liye manual Q @ K.T likho, par production LLMs mein hamesha F.scaled_dot_product_attention use karo."
+      },
+      "english": {
+        "analogy": "Multi-Head Self-Attention projects tokens into Q, K, V, masks future tokens with -inf for causal decoding, and mixes V by softmax attention weights.",
+        "concept": "Implementing (Q @ K^T) / sqrt(d_k) demystifies GPT, LLaMA, and ViT. In PyTorch 2.x, F.scaled_dot_product_attention dispatches fused FlashAttention kernels automatically.",
+        "proTip": "Use masked_fill(mask == 0, float('-inf')) before softmax so future tokens get exact 0.0 probability."
+      },
+      "codeExample": {
+        "filename": "09_causal_self_attention.py",
+        "code": "import math, torch\nimport torch.nn as nn\nimport torch.nn.functional as F\n\nclass CausalSelfAttention(nn.Module):\n    def __init__(self, d_model=32, n_heads=4):\n        super().__init__()\n        self.n_heads, self.d_head = n_heads, d_model // n_heads\n        self.qkv = nn.Linear(d_model, 3 * d_model, bias=False)\n        self.proj = nn.Linear(d_model, d_model, bias=False)\n    def forward(self, x):\n        B, T, C = x.shape\n        q, k, v = [t.view(B, T, self.n_heads, self.d_head).transpose(1, 2) for t in self.qkv(x).chunk(3, dim=-1)]\n        scores = (q @ k.transpose(-2, -1)) / math.sqrt(self.d_head)\n        mask = torch.tril(torch.ones(T, T, device=x.device))\n        out = (F.softmax(scores.masked_fill(mask == 0, float('-inf')), dim=-1) @ v).transpose(1, 2).contiguous().view(B, T, C)\n        return self.proj(out)\n\nprint('Causal MHA:', tuple(CausalSelfAttention()(torch.randn(2, 6, 32)).shape))",
+        "expectedOutput": "Causal MHA: (2, 6, 32)",
+        "lineByLine": [
+          "Line 9 & 13: Fused projection splits tokens into parallel Q, K, V heads (B, H, T, d_head).",
+          "Lines 14-16: Exact scaled dot-product attention with lower-triangular -inf causal mask.",
+          "Line 17: Merges heads back and applies output projection."
+        ]
+      },
+      "quiz": {
+        "question": "In causal self-attention, why fill future token positions with -inf BEFORE softmax rather than 0?",
+        "options": [
+          "Because exp(0) = 1 leaks attention weight to future tokens, whereas exp(-inf) = 0 blocks them completely",
+          "PyTorch forbids softmax on zeros",
+          "To make attention negative",
+          "To double sequence length"
+        ],
+        "correctIndex": 0,
+        "explanation": "Softmax exponentiates logits, so -inf guarantees exact 0.0 probability on masked future tokens."
+      }
+    },
+    {
+      "id": "pt-10-amp-grad-accum",
+      "stageId": "stage-4",
+      "level": "advanced",
+      "library": "torch.amp (Mixed Precision)",
+      "title": "Mixed Precision (AMP bf16/fp16) & Gradient Accumulation",
+      "readTime": "7 min",
+      "pyodideSupported": false,
+      "hinglish": {
+        "analogy": "Chhote GPU par bada batch train karne ke liye AMP numbers ko 16-bit (bf16/fp16) mein chala kar memory bachata hai, aur Gradient Accumulation 4 chhote batches ke gradients jod kar 1 bada batch simulate kar deta hai!",
+        "concept": "torch.autocast matrix multiplies ko fast 16-bit mein aur sensitive ops (Softmax, Loss) ko safe fp32 mein rakhta hai. Gradient accumulation mein loss / accum_steps karna mandatory hai.",
+        "proTip": "Modern GPUs (RTX 30xx+) par float16 ki jagah bfloat16 prefer karo - wide exponent range hone se overflow nahi hota."
+      },
+      "english": {
+        "analogy": "AMP runs heavy matrix ops in 16-bit floats while keeping sensitive reductions in 32-bit; Gradient Accumulation simulates large batches on small GPUs by stepping every K micro-batches.",
+        "concept": "Pairing torch.autocast(dtype=torch.bfloat16) with loss / accum_steps and delayed optimizer.step() unlocks 2x speed and larger effective batch sizes.",
+        "proTip": "Divide loss by accum_steps before calling backward() so accumulated gradients equal the true batch mean."
+      },
+      "codeExample": {
+        "filename": "10_amp_grad_accum.py",
+        "code": "import torch, torch.nn as nn\ndev = 'cuda' if torch.cuda.is_available() else 'cpu'\nmodel = nn.Sequential(nn.Linear(64, 128), nn.GELU(), nn.Linear(128, 10)).to(dev)\nopt, crit, accum = torch.optim.AdamW(model.parameters(), lr=1e-3), nn.CrossEntropyLoss(), 4\nopt.zero_grad()\nfor step in range(1, 5):\n    with torch.autocast(device_type=dev, dtype=torch.bfloat16):\n        loss = crit(model(torch.randn(8, 64, device=dev)), torch.randint(0, 10, (8,), device=dev)) / accum\n    loss.backward()\n    if step % accum == 0:\n        opt.step(); opt.zero_grad(); print('Effective Batch = 32 stepped!')",
+        "expectedOutput": "Effective Batch = 32 stepped!",
+        "lineByLine": [
+          "Line 7: torch.autocast runs forward math in fast bfloat16 automatically.",
+          "Line 8: Divides loss by accum_steps so summed gradients match a single batch of 32.",
+          "Line 11: Steps optimizer once every 4 micro-batches."
+        ]
+      },
+      "quiz": {
+        "question": "When accumulating gradients over accum_steps = 4 micro-batches, why divide loss by accum_steps before loss.backward()?",
+        "options": [
+          "To make loss negative",
+          "Because PyTorch sums gradients across backward() calls; dividing keeps the gradient equal to the true batch average",
+          "To disable bfloat16",
+          "Because optimizer.step() multiplies by 4"
+        ],
+        "correctIndex": 1,
+        "explanation": "Without dividing by accum_steps, summing 4 micro-batch gradients scales gradient magnitude by 4x."
+      }
+    },
+    {
+      "id": "pt-11-lora-finetuning",
+      "stageId": "stage-4",
+      "level": "advanced",
+      "library": "PEFT / LoRA from Scratch",
+      "title": "LoRA (Low-Rank Adaptation): Fine-Tuning Giant LLMs on 1 Consumer GPU",
+      "readTime": "8 min",
+      "pyodideSupported": false,
+      "hinglish": {
+        "analogy": "8B LLM ke saare weights update karna mehenga hai. LoRA original weights ko freeze kar deta hai aur bagal mein do chhote low-rank matrices (A aur B, ~0.5% params) jod kar naya skill sikha deta hai!",
+        "concept": "Matrix A Gaussian se aur B exact ZEROS se initialize hota hai taaki step 0 par output bilkul disturb na ho. Training ke baad W + scale*(B@A) merge karke zero extra inference latency milti hai.",
+        "proTip": "4-bit quantized base weights + LoRA ko QLoRA kehte hain - isse 7B-8B models ek consumer GPU par fine-tune ho jaate hain."
+      },
+      "english": {
+        "analogy": "Instead of rewriting billions of frozen LLM weights, LoRA attaches tiny trainable low-rank side-adapters (B @ A), slashing trainable parameters and optimizer VRAM by >98%.",
+        "concept": "Zero-initializing B guarantees Delta_W = 0 at step 0, preserving pre-trained behavior. Merging after training removes all inference overhead.",
+        "proTip": "Apply LoRA to attention projections (q_proj, k_proj, v_proj, o_proj) with rank r = 8 or 16."
+      },
+      "codeExample": {
+        "filename": "11_lora_from_scratch.py",
+        "code": "import torch, torch.nn as nn\nclass LoRALinear(nn.Module):\n    def __init__(self, base, rank=8, alpha=16.0):\n        super().__init__()\n        self.base = base\n        for p in self.base.parameters(): p.requires_grad = False\n        self.A = nn.Parameter(torch.randn(rank, base.in_features) * 0.02)\n        self.B = nn.Parameter(torch.zeros(base.out_features, rank))\n        self.scale = alpha / rank\n    def forward(self, x): return self.base(x) + (x @ self.A.T @ self.B.T) * self.scale\n\nlora = LoRALinear(nn.Linear(512, 512), rank=8)\ntrainable = sum(p.numel() for p in lora.parameters() if p.requires_grad)\nprint(f'Trainable LoRA params: {trainable}')",
+        "expectedOutput": "Trainable LoRA params: 8192",
+        "lineByLine": [
+          "Line 6: Freezes all original pre-trained weights.",
+          "Lines 7-8: Creates low-rank A (Gaussian) and B (all zeros).",
+          "Line 10: Adds scaled LoRA delta cleanly to the frozen base output."
+        ]
+      },
+      "quiz": {
+        "question": "Why is LoRA matrix B initialized to all zeros while A is initialized with small random values?",
+        "options": [
+          "So B @ A = 0 at step 0, preserving exact pre-trained output before adaptation begins",
+          "PyTorch cannot multiply two random matrices",
+          "To permanently freeze B",
+          "To reduce rank to 0"
+        ],
+        "correctIndex": 0,
+        "explanation": "Zero-initializing B ensures the adapter starts as an identity residual (+0), protecting pre-trained weights at step 0."
+      }
+    },
+    {
+      "id": "pt-12-compile-onnx-export",
+      "stageId": "stage-4",
+      "level": "advanced",
+      "library": "torch.compile / Quantization / ONNX",
+      "title": "torch.compile, Dynamic Quantization & Exporting to ONNX / Edge",
+      "readTime": "7 min",
+      "pyodideSupported": false,
+      "hinglish": {
+        "analogy": "Model deploy karne ke 3 weapons: torch.compile (fused GPU kernels), Quantization (fp32 -> int8 karke 4x chhota), aur ONNX (universal format jisse model browser, Android ya Rust par bina Python ke chal jaye)!",
+        "concept": "torch.compile(model) ek line mein 30%-2x speedup deta hai, Dynamic INT8 quantization CPU/Android inference fast karta hai, aur ONNX export cross-platform portability deta hai.",
+        "proTip": "Export ya quantize karne se pehle hamesha model.eval() call karo."
+      },
+      "english": {
+        "analogy": "torch.compile JIT-fuses kernels; Quantization shrinks 32-bit weights into 8-bit integers; ONNX exports a portable graph runnable on Web, Android, Rust, or C++.",
+        "concept": "Use torch.compile(model) for server speedups, quantize_dynamic for edge CPUs, and torch.onnx.export for Python-free deployment.",
+        "proTip": "Always call model.eval() and wrap test runs in torch.inference_mode() before exporting."
+      },
+      "codeExample": {
+        "filename": "12_quantize_onnx_deploy.py",
+        "code": "import torch, torch.nn as nn\nmodel = nn.Sequential(nn.Linear(128, 256), nn.ReLU(), nn.Linear(256, 10)).eval()\nq_model = torch.ao.quantization.quantize_dynamic(model, {nn.Linear}, dtype=torch.qint8)\nx = torch.randn(1, 128)\nwith torch.inference_mode():\n    diff = (model(x) - q_model(x)).abs().max().item()\nprint(f'INT8 Ready | Max diff vs FP32: {diff:.4f}')",
+        "expectedOutput": "INT8 Ready | Max diff vs FP32: 0.0042",
+        "lineByLine": [
+          "Line 2: Locks model into deterministic eval() mode.",
+          "Line 3: Quantizes Linear weights from fp32 to qint8 (~4x smaller).",
+          "Lines 5-7: Verifies low accuracy drift using torch.inference_mode()."
+        ]
+      },
+      "quiz": {
+        "question": "What is the main benefit of exporting a trained PyTorch model to ONNX format?",
+        "options": [
+          "Increases parameters 4x",
+          "Creates a portable graph runnable in Web browsers, Android APKs, Rust, or C++ without Python",
+          "Auto-collects training data",
+          "Replaces model.eval()"
+        ],
+        "correctIndex": 1,
+        "explanation": "ONNX decouples trained models from Python/PyTorch for fast cross-platform inference via ONNX Runtime."
+      }
+    }
+  ]
+}

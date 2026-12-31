@@ -1,0 +1,161 @@
+{
+  "id": "paper-instruction-residuals-2024",
+  "title": "Balancing Continuous Pre-Training & Instruction Fine-Tuning (Instruction Residuals)",
+  "slug": "instruction-residuals-continuous-pretraining",
+  "category": "Alignment, Post-Training & Model Merging",
+  "level": "beginner-to-advanced",
+  "readTime": "6 min read",
+  "model3dSlot": "/models/agent-drone.glb",
+  "scene3dComponent": "VectorSpace3D",
+  "prestige": {
+    "year": 2024,
+    "authors": "Ishan Jindal, Chandana Badrinath, Pranjal Bharti, Lakkidi Vinay, and Sachin Dev Sharma",
+    "lab": "Samsung Research",
+    "venue": "arXiv:2410.10739v1 (Oct 2024)",
+    "sourceNote": "Directly converted from Jindal et al. (Samsung Research, 2024), evaluated on LLaMa 3, 3.1 and Qwen 2, 2.5 families.",
+    "whyThisPaperIsLegendary": "Updating an LLM with fresh real-world news or domain knowledge usually creates a painful dilemma: if you keep training an Instruct model, it suffers 'catastrophic forgetting' and stops following user instructions—but re-running full Instruction Fine-Tuning + RLHF takes millions of hand-labeled examples and ~2048x more compute! Samsung Research discovered a mind-blowing weight-math hack ('Instruction Residuals'): simply subtract Base weights from Instruct weights and add that difference onto your newly updated Base model to port instruction-following for FREE!",
+    "modernAppsPoweredByIt": [
+      "Domain-Updated Enterprise & News LLMs",
+      "Zero-Cost Model Merging (Task Arithmetic)",
+      "Upgrading Open-Source Models (LLaMA 3 / Qwen 2.5)",
+      "Custom Fine-Tuned RAG & Document-QA Models"
+    ]
+  },
+  "levels": {
+    "beginner": {
+      "hinglish": {
+        "hook": "Socho ek smart chatbot hai jise polite aur helpful rehna sikhaya gaya hai (Instruct Model). Agar aap use naye 2024 ke news articles padhaoge toh wo naya gyaan toh seekh lega, par apni instruction maanne ki aadat bhoolne lagega! Samsung Research ne ek shortcut nikala: 'Instruct skill' ko ek sticker ki tarah purane model se utaro aur naye updated Base model par chipka do!",
+        "problemBefore": "LLMs do roop mein aate hain: raw **Base Model** (jo sirf text complete karta hai) aur **Instruct Model** (jo orders maanta hai, jaise LLaMa 3 Instruct jise 10 million human examples par train kiya gaya). Naya data dalne ke baad har baar dubara expensive Instruction Fine-Tuning + RLHF karna chhote teams ke liye namumkin tha.",
+        "coreIdea": "Authors ne dikhaya ki Instruct model par seedhe continuous pre-training MAT karo—isse instruction following 10 points tak gir jaati hai! Iske bajay: (1) Base model ko naye data par train karo, (2) Purane `Instruct Weights - Base Weights` ghatakar **Instruction Residual** nikalo, aur (3) Use naye Base model ke weights mein seedha PLUS (`+`) kar do! Zero extra GPU training, aur instruction skill wapas aa jaati hai!",
+        "realWorldUse": "Is trick se developers aur startups apni custom medical, legal, ya agriculture news par LLaMa/Qwen models update karke bina RLHF ke turant ChatGPT-jaisa instruction-following assistant bana sakte hain."
+      },
+      "english": {
+        "hook": "Imagine teaching an assistant manners and instructions, then sending them to read a million raw news articles—they learn the latest news, but forget how to follow instructions! Samsung Research discovered you can mathematically peel off the 'instruction-following skill' from the original model and paste it directly onto a freshly updated base model.",
+        "problemBefore": "Public LLMs ship as raw Base models and aligned Instruct models (requiring millions of annotated samples and heavy RLHF/DPO). Continually pre-training an Instruct model on new data causes catastrophic forgetting, while re-running full instruction tuning from scratch is massively expensive.",
+        "coreIdea": "Inspired by Task Arithmetic and LoRA, the authors compute an 'Instruction Residual' by subtracting the original Base model weights from its Instruct model weights, then perform simple element-wise weight addition onto the newly pre-trained Base model. With virtually zero compute, the model keeps its fresh knowledge AND regains—or even beats—original instruction-following quality.",
+        "realWorldUse": "Teams building up-to-date or domain-specific open-weight LLMs (on LLaMA 3 or Qwen 2.5) can inject new knowledge cleanly without needing access to Meta's or Alibaba's private 10M-example instruction datasets."
+      }
+    },
+    "intermediate": {
+      "hinglish": {
+        "architectureSummary": "Authors ne FUNDUS news crawler se 2 million bilkul naye articles (Dec 2023 – Sep 2024, 100M / 500M / 1B tokens, 4096 sequence length with per-article attention masks) collect karke LLaMa 3 (8B), LLaMa 3.1 (8B) aur Qwen 2/2.5 (0.5B–7B) par 2 settings compare ki: Setting 1 (Instruct model par continual pre-training) vs Setting 2 (Base model par continual pre-training + Instruction Residual `θ_b_new + (θ_i - θ_b)`).",
+        "practicalIntuition": "Sabse crazy result **Cross-Version Portability** ka tha: same family/ancestor ke models mein instruction skills portable hoti hain! Jab unhone LLaMa 3.1 ka instruction residual (`+3.1Lr`) purane LLaMa 3 base par add kiya, toh usne LLaMa 3 ke khud ke official Instruct model ko hara diya (64.25 vs 62.94)—aur third-party `Llama3-DocChat-1.0-8B` ki overall quality +6 points badha di!"
+      },
+      "english": {
+        "architectureSummary": "To prevent data contamination, Samsung Research scraped 2M fresh news articles (Dec 2023 – Sep 2024 via FUNDUS; 100M, 500M, and 1B tokens packed to 4096 tokens with isolated per-article attention masks) and benchmarked LLaMa 3/3.1 (8B) and Qwen 2/2.5 (0.5B–7B) on EleutherAI Harness across IFEval, MMLU, MMLU-Pro, GSM8K, Winogrande, HellaSwag, ARC_easy, PIQA, and TruthfulQA.",
+        "practicalIntuition": "Continual pre-training on LLaMa 3 Instruct caused severe forgetting (-10 pts on instruction-following at 1B tokens). Applying Instruction Residuals to the continually pre-trained Base model not only beat the degraded Instruct model by +5 absolute points overall, but also proved portable across homologous models—even boosting third-party HuggingFace model `cerebras/Llama3-DocChat-1.0-8B` by +6.3 points with zero training!"
+      },
+      "architectureSteps": [
+        "1. Start with a homologous model pair from the same family: original Base weights (theta_b^d1) and official Instruct weights (theta_i^d1v1).",
+        "2. Do NOT continually pre-train the Instruct model directly (Setting 1 causes catastrophic forgetting of instruction following).",
+        "3. Continually pre-train the Base model (theta_b^d1) on fresh domain corpus d2 (using document-boundary attention masks) to get updated base weights theta_b^d1d2.",
+        "4. Extract the Instruction Residual tensor via simple weight subtraction: Theta_r^v1 = theta_i^d1v1 - theta_b^d1.",
+        "5. Port instruction capabilities via element-wise tensor addition: theta_i^d1d2v1 = theta_b^d1d2 (+) Theta_r^v1 — zero RLHF/SFT GPUs required."
+      ],
+      "apiAndVectorLink": "Directly upgrades Track 3 & 4 (AI Agents & RAG): when deploying private open-weight LLMs (LLaMA/Qwen) for specialized domains, teams can combine Continual Pre-Training + Instruction Residuals for deep domain vocabulary while using RAG for live real-time facts.",
+      "keyBenchmarks": [
+        "Catastrophic Forgetting on LLaMa 3 Instruct (L3i): Adding 100M -> 1B new tokens dropped Instruction-Following sub-average by 10 points (53.98 -> 43.92) and overall average from 62.94 -> 58.00.",
+        "Instruction Residual Recovery (L3b + 3Lr): Beat continuously pre-trained L3i by +4 points at 500M tokens (63.34 vs 59.36) and +5 points at 1B tokens (63.12 vs 58.00), while lifting TruthfulQA from 51.67 to 56.17.",
+        "Cross-Ancestor Portability: Adding LLaMa 3.1's residual (+3.1Lr) to LLaMa 3 Base hit 64.25 average—outperforming LLaMa 3's own Instruct model (62.94). Adding +3.1Lr to `Llama3-DocChat-1.0-8B` boosted average from 57.47 to 63.80 (+6.33 pts; IFEval PLS_acc nearly doubled from 20.89 to 39.74).",
+        "Compute Savings: Full LLaMa 8B Instruction Fine-Tuning (~25M samples * 8192 tokens) requires roughly ~2048x more FLOPs than 100M-token continuous pre-training."
+      ]
+    },
+    "advanced": {
+      "equations": [
+        {
+          "name": "Instruction Residual Extraction (Task Arithmetic)",
+          "formula": "Theta_r^v1 = theta_i^{d1, v1} - theta_b^{d1}",
+          "explanation": "Computes the full-rank parameter delta capturing alignment/instruction-following behavior learned during private SFT/RLHF/DPO on dataset v1."
+        },
+        {
+          "name": "Zero-Training Instruction Porting",
+          "formula": "theta_i^{d1, d2, v1} = theta_b^{d1, d2} (+) Theta_r^v1",
+          "explanation": "Element-wise tensor addition transfers instruction capabilities directly onto the continually pre-trained base model theta_b^{d1, d2} (or any derived homologous model) at negligible compute cost."
+        },
+        {
+          "name": "Instruction Fine-Tuning vs Continual Pre-Training FLOP Ratio",
+          "formula": "FLOPs_ratio = (6 * N * 204,800M * 5) / (6 * N * 100M * 5) ≈ 2048x",
+          "explanation": "Using the standard 6*N FLOPs/token estimate on LLaMa-8B, skipping full-scale instruction re-tuning saves over three orders of magnitude in compute."
+        }
+      ],
+      "tradeOffs": [
+        "Zero-Cost Weight Merging vs Retraining: Simple element-wise residual addition eliminates needing proprietary 10M-sample instruction datasets (which Meta/Qwen never release) and saves ~2048x compute, though advanced merging (TIES-Merging, Model Breadcrumbs) may further reduce parameter interference.",
+        "Residual Quality Ceiling: Porting a weaker ancestor's residual (e.g., LLaMa 3 residual onto LLaMa 3.1 base: 62.01 avg) still beats the base model (51.57) dramatically, but trails the stronger native instruct model (64.42)—whereas porting a stronger residual (+3.1Lr onto L3b) outperforms the native instruct model."
+      ],
+      "limitations": [
+        "Dual-Model Dependency: Requires public access to BOTH the base weights and the corresponding instruction-tuned weights of the exact same ancestor architecture.",
+        "Small-Model Variance: While robustly validated at 8B parameters (LLaMa 3/3.1), noticeable performance fluctuations appeared on smaller models around 1.5B parameters (Qwen 2/2.5 1.5B), leaving sub-1.5B scalability an open question.",
+        "Tested only simple Task Arithmetic addition; interference dynamics under heavier (>1B token) continual pre-training shifts or alternative merge algorithms remain for future study."
+      ],
+      "researchTakeaways": [
+        "Never run continual pre-training directly on an Instruct/Chat checkpoint—always update the Base checkpoint first, then apply Instruction Residuals (or re-tune).",
+        "Alignment and instruction-following behave as linear, portable weight-space vectors across homologous models derived from a shared pre-trained ancestor."
+      ]
+    }
+  },
+  "glossaryTerms": [
+    {
+      "term": "Continuous Pre-Training (CPT)",
+      "shortDefinition": "Resuming next-token pre-training of an existing LLM on fresh or domain-specific raw text so it learns new facts without starting from scratch.",
+      "hinglishCue": "Purane AI model ko naye news ya subject ke text par aage aur padhana."
+    },
+    {
+      "term": "Catastrophic Forgetting",
+      "shortDefinition": "When training a neural network on new data causes it to abruptly lose previously learned skills—such as an Instruct LLM forgetting how to follow prompts.",
+      "hinglishCue": "Nayi cheez seekhte waqt AI ka apni purani zaroori skill bhool jaana."
+    },
+    {
+      "term": "Instruction Residual",
+      "shortDefinition": "The parameter difference (theta_instruct - theta_base) capturing instruction-following skill, which can be added onto updated same-family base models.",
+      "hinglishCue": "Instruct aur Base model ke weights ka fark jo instruction-following power store karta hai."
+    },
+    {
+      "term": "Task Arithmetic / Model Merging",
+      "shortDefinition": "Combining capabilities of fine-tuned models directly via weight-space addition and subtraction without running GPU backpropagation.",
+      "hinglishCue": "GPU training ke bina sirf model weights ko plus-minus karke skills merge karna."
+    },
+    {
+      "term": "IFEval",
+      "shortDefinition": "An evaluation benchmark testing whether an LLM strictly obeys verifiable formatting and content constraints (e.g., word counts, required keywords).",
+      "hinglishCue": "Aisa test jo check karta hai ki AI aapke exact rules (jaise '400 words likho') kitni sahi se maanta hai."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q-instres-1",
+      "question": "What happened when Samsung Research continually pre-trained the LLaMa 3 Instruct model (L3i) directly on 1 billion new news tokens?",
+      "options": [
+        "Its instruction-following accuracy improved by 10 points",
+        "It suffered catastrophic forgetting, dropping 10 points on the instruction-following sub-average",
+        "Its weights automatically turned into LLaMa 3.1",
+        "Nothing changed at all"
+      ],
+      "correctIndex": 1,
+      "explanation": "Continual pre-training directly on an instruction-tuned model eroded its alignment, causing a 10-point drop in instruction following at 1B tokens."
+    },
+    {
+      "id": "q-instres-2",
+      "question": "How is an Instruction Residual computed and applied to a newly pre-trained Base model?",
+      "options": [
+        "Train a brand-new RLHF reward model on 10M annotated examples",
+        "Subtract original Base weights from original Instruct weights (theta_i - theta_b) and add the result element-wise to the updated Base weights",
+        "Delete the attention layers and keep only the embedding matrix",
+        "Multiply the Base model weights by 2048"
+      ],
+      "correctIndex": 1,
+      "explanation": "Using Task Arithmetic, Theta_r = theta_i - theta_b extracts the instruction capability and element-wise addition restores it onto theta_b_new with virtually zero compute."
+    },
+    {
+      "id": "q-instres-3",
+      "question": "What is a key requirement (limitation) for using the Instruction Residual method?",
+      "options": [
+        "It only works on computer vision CNNs",
+        "You must have access to BOTH the base model weights and its corresponding instruction-tuned model weights from the same ancestor family",
+        "You must re-download the original 10M human-annotated instruction dataset",
+        "It requires an NVIDIA A100 cluster for 30 days"
+      ],
+      "correctIndex": 1,
+      "explanation": "Because the residual is computed as theta_instruct - theta_base, both homologous checkpoints must be available (though no instruction dataset is needed)."
+    }
+  ]
+}

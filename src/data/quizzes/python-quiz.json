@@ -1,0 +1,909 @@
+{
+  "id": "quiz-python-bank",
+  "topic": "Python",
+  "slug": "python-quiz",
+  "title": "Python & Data Stack Quiz Bank (Basic to Advanced)",
+  "totalQuestions": 50,
+  "questions": [
+    {
+      "id": "quiz-python-bank-001",
+      "topic": "Python",
+      "subtopic": "Types",
+      "difficulty": "basic",
+      "type": "code-output",
+      "question": "What does type(10 / 2).__name__ return in Python 3?",
+      "codeSnippet": "x = 10 / 2\nprint(type(x).__name__)",
+      "options": [
+        "int",
+        "float",
+        "str",
+        "bool"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Python 3 mein / division hamesha float deta hai.",
+      "explanation": "True division / always returns float (5.0); use // for floor division."
+    },
+    {
+      "id": "quiz-python-bank-002",
+      "topic": "Python",
+      "subtopic": "Types",
+      "difficulty": "basic",
+      "type": "code-output",
+      "question": "What is printed by print(bool('False'))?",
+      "codeSnippet": "print(bool('False'))",
+      "options": [
+        "False",
+        "True",
+        "None",
+        "ValueError"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Koi bhi non-empty string truthy hoti hai.",
+      "explanation": "Any non-empty string evaluates to True, even when its text is 'False'."
+    },
+    {
+      "id": "quiz-python-bank-003",
+      "topic": "Python",
+      "subtopic": "Strings",
+      "difficulty": "basic",
+      "type": "code-output",
+      "question": "What does 'tensorverse'[-3:] return?",
+      "codeSnippet": "s = 'tensorverse'\nprint(s[-3:])",
+      "options": [
+        "ten",
+        "rse",
+        "ese",
+        "ver"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Negative slice end se last 3 chars uthata hai.",
+      "explanation": "[-3:] slices from 3 characters before the end to the end ('rse')."
+    },
+    {
+      "id": "quiz-python-bank-004",
+      "topic": "Python",
+      "subtopic": "Lists",
+      "difficulty": "basic",
+      "type": "bug-hunt",
+      "question": "Why is a = b = [] risky when mutating a?",
+      "codeSnippet": "a = b = []\na.append(1)\nprint(b)",
+      "options": [
+        "SyntaxError",
+        "Both a and b reference the same list, so b becomes [1]",
+        "append returns a copy",
+        "Lists are immutable"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Dono variables ek hi list object ko point karte hain.",
+      "explanation": "Chained assignment binds both names to the same mutable list."
+    },
+    {
+      "id": "quiz-python-bank-005",
+      "topic": "Python",
+      "subtopic": "Dicts",
+      "difficulty": "basic",
+      "type": "architecture",
+      "question": "Which dict method safely returns a fallback instead of KeyError?",
+      "codeSnippet": "cfg = {'lr': 0.001}",
+      "options": [
+        "cfg['temp']",
+        "cfg.get('temp', 0.7)",
+        "cfg.pop('temp')",
+        "cfg.keys('temp')"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Missing key par crash bachane ke liye default value do.",
+      "explanation": "dict.get(key, default) returns default when the key is absent."
+    },
+    {
+      "id": "quiz-python-bank-006",
+      "topic": "Python",
+      "subtopic": "Sets",
+      "difficulty": "basic",
+      "type": "code-output",
+      "question": "What is len({1, 1, 2, 3, 3, 3})?",
+      "codeSnippet": "print(len({1, 1, 2, 3, 3, 3}))",
+      "options": [
+        "6",
+        "3",
+        "4",
+        "TypeError"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Set sirf unique elements rakhta hai.",
+      "explanation": "Set literals deduplicate values into {1, 2, 3}."
+    },
+    {
+      "id": "quiz-python-bank-007",
+      "topic": "Python",
+      "subtopic": "Loops",
+      "difficulty": "basic",
+      "type": "code-output",
+      "question": "What does list(range(2, 10, 3)) return?",
+      "codeSnippet": "print(list(range(2, 10, 3)))",
+      "options": [
+        "[2, 5, 8]",
+        "[2, 5, 8, 11]",
+        "[3, 6, 9]",
+        "[2, 4, 6, 8]"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "Start 2, step 3, stop 10 se pehle.",
+      "explanation": "Generates 2, 5, 8; 11 exceeds stop bound 10."
+    },
+    {
+      "id": "quiz-python-bank-008",
+      "topic": "Python",
+      "subtopic": "Functions",
+      "difficulty": "basic",
+      "type": "bug-hunt",
+      "question": "What is the classic bug in def add(x, bucket=[]):?",
+      "codeSnippet": "def add(x, bucket=[]):\n    bucket.append(x)\n    return bucket",
+      "options": [
+        "The default list is created once and shared across calls",
+        "Cannot append to lists",
+        "SyntaxError on []",
+        "Returns None"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "Mutable default argument har call ke beech share hota hai.",
+      "explanation": "Default args bind once at function definition; default to None instead."
+    },
+    {
+      "id": "quiz-python-bank-009",
+      "topic": "Python",
+      "subtopic": "Comprehensions",
+      "difficulty": "basic",
+      "type": "code-output",
+      "question": "What does [x*x for x in range(4) if x % 2 == 0] evaluate to?",
+      "codeSnippet": "print([x*x for x in range(4) if x % 2 == 0])",
+      "options": [
+        "[0, 4]",
+        "[0, 1, 4, 9]",
+        "[4, 16]",
+        "[0, 2]"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "Even numbers 0 aur 2 ka square nikalo.",
+      "explanation": "Even values in 0..3 are 0 and 2; squaring produces [0, 4]."
+    },
+    {
+      "id": "quiz-python-bank-010",
+      "topic": "Python",
+      "subtopic": "Slicing",
+      "difficulty": "basic",
+      "type": "code-output",
+      "question": "What does [1, 2, 3, 4][::-1] return?",
+      "codeSnippet": "print([1, 2, 3, 4][::-1])",
+      "options": [
+        "[1, 2, 3, 4]",
+        "[4, 3, 2, 1]",
+        "[4, 3]",
+        "Error"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Step -1 poori list ulta kar deta hai.",
+      "explanation": "Step -1 produces a reversed shallow copy."
+    },
+    {
+      "id": "quiz-python-bank-011",
+      "topic": "Python",
+      "subtopic": "Truthiness",
+      "difficulty": "basic",
+      "type": "code-output",
+      "question": "What does [] or 'fallback' evaluate to?",
+      "codeSnippet": "print([] or 'fallback')",
+      "options": [
+        "[]",
+        "'fallback'",
+        "True",
+        "False"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Empty list falsy hai, isliye or right operand deta hai.",
+      "explanation": "or returns the first truthy operand, or the last operand if all are falsy."
+    },
+    {
+      "id": "quiz-python-bank-012",
+      "topic": "Python",
+      "subtopic": "Unpacking",
+      "difficulty": "basic",
+      "type": "code-output",
+      "question": "What are head and tail in head, *tail = [10, 20, 30, 40]?",
+      "codeSnippet": "head, *tail = [10, 20, 30, 40]",
+      "options": [
+        "10 and [20, 30, 40]",
+        "[10] and (20, 30, 40)",
+        "10 and 40",
+        "Error"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "Starred target baki elements ki list banata hai.",
+      "explanation": "Starred unpacking always collects remaining elements into a list."
+    },
+    {
+      "id": "quiz-python-bank-013",
+      "topic": "Python",
+      "subtopic": "Strings",
+      "difficulty": "basic",
+      "type": "architecture",
+      "question": "Why are Python strings immutable?",
+      "codeSnippet": "s = 'ai'",
+      "options": [
+        "Stable hashing for dict/set keys, interning, and safe sharing",
+        "ASCII forbids edits",
+        "Disables slicing",
+        "Saves disk only"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "Dict key banne ke liye hash stable rehna zaroori hai.",
+      "explanation": "Immutability guarantees constant hashes and avoids aliasing surprises."
+    },
+    {
+      "id": "quiz-python-bank-014",
+      "topic": "Python",
+      "subtopic": "Exceptions",
+      "difficulty": "basic",
+      "type": "architecture",
+      "question": "Which block runs whether an exception is raised or not?",
+      "codeSnippet": "try:\n    risky()\nfinally:\n    cleanup()",
+      "options": [
+        "except",
+        "else",
+        "finally",
+        "pass"
+      ],
+      "correctIndex": 2,
+      "hinglishHint": "Cleanup guarantee kis block mein hoti hai?",
+      "explanation": "finally executes unconditionally on exit from try."
+    },
+    {
+      "id": "quiz-python-bank-015",
+      "topic": "Python",
+      "subtopic": "Modules",
+      "difficulty": "basic",
+      "type": "architecture",
+      "question": "What does if __name__ == '__main__': prevent?",
+      "codeSnippet": "if __name__ == '__main__':\n    main()",
+      "options": [
+        "Syntax errors",
+        "Executing script entry code when imported as a module",
+        "Type checking",
+        "GC"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Import karte hi script run hone se rokta hai.",
+      "explanation": "Guards script-only logic from running during imports."
+    },
+    {
+      "id": "quiz-python-bank-016",
+      "topic": "Python",
+      "subtopic": "Builtins",
+      "difficulty": "basic",
+      "type": "code-output",
+      "question": "What does sum([[1, 2], [3]], []) do in Python 3?",
+      "codeSnippet": "print(sum([[1, 2], [3]], []))",
+      "options": [
+        "Returns [1, 2, 3] (works, though O(n^2); prefer itertools.chain)",
+        "Always raises TypeError",
+        "Returns 6",
+        "Returns [[1, 2, 3]]"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "List start ke saath chal jaata hai par slow O(n^2) hai.",
+      "explanation": "Python blocks str in sum(), allows list start (bad O(n^2) perf); use itertools.chain.from_iterable."
+    },
+    {
+      "id": "quiz-python-bank-017",
+      "topic": "Python",
+      "subtopic": "OOP",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "What does @dataclass(frozen=True) give AI config structs?",
+      "codeSnippet": "@dataclass(frozen=True)\nclass CFG:\n    lr: float",
+      "options": [
+        "Async execution",
+        "Immutability + __hash__ support for safe dict/cache keys",
+        "GPU offload",
+        "SQLite ORM"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Frozen dataclass read-only aur hashable ban jaata hai.",
+      "explanation": "Blocks accidental field mutation and synthesizes __hash__ when fields are hashable."
+    },
+    {
+      "id": "quiz-python-bank-018",
+      "topic": "Python",
+      "subtopic": "Closures",
+      "difficulty": "medium",
+      "type": "bug-hunt",
+      "question": "What does [f() for f in [lambda: i for i in range(3)]] print?",
+      "codeSnippet": "fns = [lambda: i for i in range(3)]\nprint([f() for f in fns])",
+      "options": [
+        "[0, 1, 2]",
+        "[2, 2, 2]",
+        "[0, 0, 0]",
+        "NameError"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Late binding closure loop ki final i=2 value padhta hai.",
+      "explanation": "Lambdas capture i by reference; bind early with lambda i=i: i."
+    },
+    {
+      "id": "quiz-python-bank-019",
+      "topic": "Python",
+      "subtopic": "Generators",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "Why use (line for line in big_file) instead of a list comprehension?",
+      "codeSnippet": "gen = (line for line in big_file)",
+      "options": [
+        "Faster regex",
+        "O(1) streaming RAM without loading the whole file at once",
+        "Enables gen[0]",
+        "Auto HTTP retry"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Lazy evaluation RAM bachata hai.",
+      "explanation": "Generators yield items one by one instead of allocating the full list."
+    },
+    {
+      "id": "quiz-python-bank-020",
+      "topic": "Python",
+      "subtopic": "Decorators",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "Why put @functools.wraps(fn) on decorator wrapper functions?",
+      "codeSnippet": "@wraps(fn)\ndef wrapper(*a, **kw): ...",
+      "options": [
+        "Encrypts args",
+        "Preserves wrapped function's __name__, __doc__, and signature metadata",
+        "Parallelizes threads",
+        "Compiles to C"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Asli function ka naam aur docstring bachaye rakhta hai.",
+      "explanation": "Copies metadata from fn onto wrapper for docs, tracebacks, and frameworks."
+    },
+    {
+      "id": "quiz-python-bank-021",
+      "topic": "Python",
+      "subtopic": "Copy",
+      "difficulty": "medium",
+      "type": "bug-hunt",
+      "question": "When does copy.copy(nested) still leak mutations to the original?",
+      "codeSnippet": "import copy\nb = copy.copy(a)",
+      "options": [
+        "Never",
+        "When inner mutable containers (lists/dicts) are mutated",
+        "On integers",
+        "On tuples of ints"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Shallow copy andar ke nested lists share karta hai.",
+      "explanation": "Shallow copy only duplicates the outer container; use deepcopy for nested isolation."
+    },
+    {
+      "id": "quiz-python-bank-022",
+      "topic": "Python",
+      "subtopic": "Typing",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "How does CPython treat type hints like def f(x: int) -> str: at runtime?",
+      "codeSnippet": "def f(x: int) -> str: return str(x)",
+      "options": [
+        "Enforces strict runtime casts",
+        "Stores metadata in __annotations__ without runtime type enforcement",
+        "Compiles to Rust",
+        "Raises TypeError on float"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Type hints static tools (mypy/pyright) ya Pydantic ke liye hote hain.",
+      "explanation": "CPython does not reject mismatched types at runtime unless validated explicitly."
+    },
+    {
+      "id": "quiz-python-bank-023",
+      "topic": "Python",
+      "subtopic": "Itertools",
+      "difficulty": "medium",
+      "type": "code-output",
+      "question": "What does list(itertools.islice(stream, 5)) do?",
+      "codeSnippet": "from itertools import islice\ntop5 = list(islice(stream, 5))",
+      "options": [
+        "Reverses stream",
+        "Consumes at most 5 items lazily from any iterator",
+        "Deletes file",
+        "Sorts descending"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Generator/iterator par safe lazy slicing.",
+      "explanation": "Slices arbitrary iterators without requiring indexing or full materialization."
+    },
+    {
+      "id": "quiz-python-bank-024",
+      "topic": "Python",
+      "subtopic": "Async",
+      "difficulty": "medium",
+      "type": "bug-hunt",
+      "question": "What happens if you write asyncio.sleep(1) without await inside async def?",
+      "codeSnippet": "async def job():\n    asyncio.sleep(1)",
+      "options": [
+        "Sleeps 1s",
+        "Creates an unawaited coroutine object and logs a RuntimeWarning without sleeping",
+        "Blocks OS kernel",
+        "ImportError"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "await ke bina coroutine run hi nahi hoti.",
+      "explanation": "Calling an async function only constructs a coroutine object until awaited."
+    },
+    {
+      "id": "quiz-python-bank-025",
+      "topic": "Python",
+      "subtopic": "Async",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "Why does asyncio.gather() NOT accelerate pure CPU-bound loops?",
+      "codeSnippet": "await asyncio.gather(cpu_a(), cpu_b())",
+      "options": [
+        "Event loop is single-threaded cooperative I/O; use ProcessPoolExecutor for CPU work",
+        "NumPy bans async",
+        "gather serializes strings",
+        "Event loops ban floats"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "Async I/O wait overlap karta hai, CPU cores parallel nahi.",
+      "explanation": "Cooperative scheduling helps network/disk waits, not heavy CPU math."
+    },
+    {
+      "id": "quiz-python-bank-026",
+      "topic": "Python",
+      "subtopic": "NumPy",
+      "difficulty": "medium",
+      "type": "code-output",
+      "question": "What is the output shape of np.ones((4, 3)) + np.ones((1, 3))?",
+      "codeSnippet": "out = np.ones((4, 3)) + np.ones((1, 3))",
+      "options": [
+        "(4, 3)",
+        "(1, 3)",
+        "(4, 6)",
+        "ValueError"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "Axis 0 par 1 stretch hokar 4 ban jaata hai.",
+      "explanation": "Broadcasting aligns trailing axes and expands size-1 dimensions."
+    },
+    {
+      "id": "quiz-python-bank-027",
+      "topic": "Python",
+      "subtopic": "NumPy",
+      "difficulty": "medium",
+      "type": "bug-hunt",
+      "question": "What happens to arr when you execute sub = arr[:, 0]; sub[:] = 0?",
+      "codeSnippet": "sub = arr[:, 0]\nsub[:] = 0",
+      "options": [
+        "arr is modified in place because basic NumPy slices are views",
+        "arr stays unchanged",
+        "Raises IndexError",
+        "Converts to float16"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "NumPy slice copy nahi, memory view deta hai.",
+      "explanation": "Basic slicing shares the underlying buffer; call .copy() to isolate."
+    },
+    {
+      "id": "quiz-python-bank-028",
+      "topic": "Python",
+      "subtopic": "NumPy",
+      "difficulty": "medium",
+      "type": "code-output",
+      "question": "What does np.einsum('ij,jk->ik', A, B) compute?",
+      "codeSnippet": "c = np.einsum('ij,jk->ik', A, B)",
+      "options": [
+        "Elementwise product",
+        "Matrix multiplication A @ B",
+        "Trace of A",
+        "Transpose of B"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Repeated index j par sum = standard matmul.",
+      "explanation": "Einstein summation contracts shared index j, matching A @ B."
+    },
+    {
+      "id": "quiz-python-bank-029",
+      "topic": "Python",
+      "subtopic": "NumPy",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "Which NumPy expression computes Cosine Similarity for non-zero vectors u and v?",
+      "codeSnippet": "sim = ...",
+      "options": [
+        "np.dot(u, v) / (np.linalg.norm(u) * np.linalg.norm(v))",
+        "np.sum(u - v)",
+        "np.cov(u, v)",
+        "np.cross(u, v)"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "Dot product divided by dono L2 norms ka product.",
+      "explanation": "Normalizing dot product by vector magnitudes yields cosine similarity."
+    },
+    {
+      "id": "quiz-python-bank-030",
+      "topic": "Python",
+      "subtopic": "Pandas",
+      "difficulty": "medium",
+      "type": "bug-hunt",
+      "question": "Why does df[df['score'] > 80 & df['passed']] fail without parentheses?",
+      "codeSnippet": "df[df['score'] > 80 & df['passed']]",
+      "options": [
+        "Works fine",
+        "Bitwise & has higher precedence than >, causing TypeError/ValueError",
+        "Returns empty df",
+        "Drops NaNs"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "& operator > se pehle evaluate ho jaata hai.",
+      "explanation": "Wrap each boolean predicate in parentheses: (df['score'] > 80) & (df['passed'])."
+    },
+    {
+      "id": "quiz-python-bank-031",
+      "topic": "Python",
+      "subtopic": "Pandas",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "How do you avoid data leakage when imputing missing ML features?",
+      "codeSnippet": "Pipeline([('imp', SimpleImputer()), ('clf', LogisticRegression())])",
+      "options": [
+        "Fit imputer on train+test",
+        "Fit imputer strictly on training folds inside a Pipeline",
+        "Drop all rows blindly",
+        "Fill with future mean"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Test data ka mean/std training mein leak nahi hona chahiye.",
+      "explanation": "Pipelines fit transformers only on each training split during cross-validation."
+    },
+    {
+      "id": "quiz-python-bank-032",
+      "topic": "Python",
+      "subtopic": "Pandas",
+      "difficulty": "medium",
+      "type": "code-output",
+      "question": "In left.merge(right, how='left', on='id'), can output rows exceed len(left)?",
+      "codeSnippet": "m = left.merge(right, how='left', on='id')",
+      "options": [
+        "No, always equal to len(left)",
+        "Yes, if right has duplicate matching ids (one-to-many expansion)",
+        "Always smaller",
+        "Drops all unmatched"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Right table mein duplicate key hone par rows multiply ho sakti hain.",
+      "explanation": "A left join emits one row per matching combination when right keys repeat."
+    },
+    {
+      "id": "quiz-python-bank-033",
+      "topic": "Python",
+      "subtopic": "Matplotlib",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "Why are LLM Scaling Laws plotted on log-log axes?",
+      "codeSnippet": "ax.set_xscale('log'); ax.set_yscale('log')",
+      "options": [
+        "To hide overfitting",
+        "Power laws L = c * N^-a become straight lines in log-log space",
+        "Converts loss to accuracy",
+        "Removes legends"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Log lene par power-law exponent linear slope ban jaata hai.",
+      "explanation": "Log-log plots turn power-law scaling curves into readable straight lines."
+    },
+    {
+      "id": "quiz-python-bank-034",
+      "topic": "Python",
+      "subtopic": "Sklearn",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "Why put StandardScaler inside a scikit-learn Pipeline during CV?",
+      "codeSnippet": "make_pipeline(StandardScaler(), Ridge())",
+      "options": [
+        "Prevents validation-fold mean/variance leakage into training",
+        "Zeroes RAM",
+        "Converts to clustering",
+        "Skips splitting"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "Har CV fold par scaler fresh fit hona chahiye.",
+      "explanation": "Guarantees validation statistics never influence training preprocessing."
+    },
+    {
+      "id": "quiz-python-bank-035",
+      "topic": "Python",
+      "subtopic": "Sklearn",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "Why is accuracy misleading on 99:1 imbalanced fraud datasets?",
+      "codeSnippet": "y_true = [0]*990 + [1]*10",
+      "options": [
+        "Cannot be computed",
+        "Predicting all 0s gets 99% accuracy while catching 0% of fraud",
+        "Requires GPU",
+        "Ignores probabilities"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Blind majority prediction bhi 99% accuracy de degi.",
+      "explanation": "Evaluate imbalanced tasks with Precision, Recall, F1, or PR-AUC."
+    },
+    {
+      "id": "quiz-python-bank-036",
+      "topic": "Python",
+      "subtopic": "RAG",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "Why L2-normalize embedding vectors before indexing for cosine search?",
+      "codeSnippet": "emb = emb / np.linalg.norm(emb, axis=-1, keepdims=True)",
+      "options": [
+        "Cosine similarity simplifies to a faster inner/dot product",
+        "Doubles dimensions",
+        "Removes punctuation",
+        "Disables top-k"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "Unit vectors par dot product = cosine similarity.",
+      "explanation": "Unit-norm vectors make dot product mathematically identical to cosine similarity."
+    },
+    {
+      "id": "quiz-python-bank-037",
+      "topic": "Python",
+      "subtopic": "FastAPI",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "What does FastAPI return when a request fails Pydantic BaseModel validation?",
+      "codeSnippet": "class Req(BaseModel):\n    top_k: int",
+      "options": [
+        "Silent cast to string",
+        "422 Unprocessable Entity with field error details",
+        "Server crash",
+        "200 empty"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Pydantic boundary par schema validate karta hai.",
+      "explanation": "FastAPI automatically replies with HTTP 422 and structured validation diagnostics."
+    },
+    {
+      "id": "quiz-python-bank-038",
+      "topic": "Python",
+      "subtopic": "Memory",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "How does __slots__ cut RAM usage for millions of small Python objects?",
+      "codeSnippet": "class Token:\n    __slots__ = ('id', 'pos')",
+      "options": [
+        "Compiles to Rust",
+        "Eliminates per-instance __dict__ hash tables in favor of fixed descriptors",
+        "Enables CUDA",
+        "Disables inheritance"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Har object ka alag __dict__ allocation bach jaata hai.",
+      "explanation": "Replaces dynamic attribute dicts with compact fixed-offset slots."
+    },
+    {
+      "id": "quiz-python-bank-039",
+      "topic": "Python",
+      "subtopic": "GC",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "What memory pattern can reference counting alone NOT free?",
+      "codeSnippet": "a.ref = b; b.ref = a",
+      "options": [
+        "Integer overflow",
+        "Reference cycles (requiring Python's cyclic GC)",
+        "Stack underflow",
+        "DNS timeout"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "A->B aur B->A cycle ka refcount kabhi 0 nahi hota.",
+      "explanation": "Python pairs reference counting with a generational cyclic garbage collector."
+    },
+    {
+      "id": "quiz-python-bank-040",
+      "topic": "Python",
+      "subtopic": "Descriptors",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "Which methods define a Python data descriptor (taking priority over instance __dict__)?",
+      "codeSnippet": "class Validated:\n    def __get__(self, obj, cls): ...\n    def __set__(self, obj, val): ...",
+      "options": [
+        "__iter__ and __next__",
+        "__get__ and __set__ (or __delete__)",
+        "__enter__ and __exit__",
+        "__call__"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "__set__ ya __delete__ hone par data descriptor ban jaata hai.",
+      "explanation": "Data descriptors override same-named entries in obj.__dict__ during attribute lookup."
+    },
+    {
+      "id": "quiz-python-bank-041",
+      "topic": "Python",
+      "subtopic": "Metaclasses",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "When is __init_subclass__ preferable to a custom metaclass?",
+      "codeSnippet": "class Plugin:\n    def __init_subclass__(cls, **kw): ...",
+      "options": [
+        "Never",
+        "For simple subclass registration/validation without metaclass conflicts",
+        "For GPU kernels",
+        "For SQL"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Simple hooks ke liye metaclass conflict se bachta hai.",
+      "explanation": "Avoids metaclass layout conflicts when mixing multiple base classes."
+    },
+    {
+      "id": "quiz-python-bank-042",
+      "topic": "Python",
+      "subtopic": "Concurrency",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "Why can ThreadPoolExecutor slow down pure-Python CPU-bound loops?",
+      "codeSnippet": "with ThreadPoolExecutor(8) as ex: ...",
+      "options": [
+        "Threads cannot return values",
+        "GIL serializes bytecode while adding thread-switch contention",
+        "Threads leak sockets",
+        "Needs root"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Standard CPython mein GIL ek waqt mein ek thread ko bytecode chalane deta hai.",
+      "explanation": "CPU-bound Python loops should use multiprocessing, NumPy/C, or PyO3 Rust extensions."
+    },
+    {
+      "id": "quiz-python-bank-043",
+      "topic": "Python",
+      "subtopic": "Async",
+      "difficulty": "advanced",
+      "type": "bug-hunt",
+      "question": "What breaks structured cancellation in asyncio TaskGroup / gather?",
+      "codeSnippet": "except Exception:\n    pass  # vs BaseException",
+      "options": [
+        "Swallowing asyncio.CancelledError without re-raising",
+        "Using await",
+        "Setting timeouts",
+        "JSON logging"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "CancelledError ko dabane se graceful shutdown atak jaata hai.",
+      "explanation": "CancelledError inherits from BaseException; never suppress it silently."
+    },
+    {
+      "id": "quiz-python-bank-044",
+      "topic": "Python",
+      "subtopic": "NumPy",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "Why call np.ascontiguousarray(x, dtype=np.float32) before C/CUDA/WASM FFI?",
+      "codeSnippet": "buf = np.ascontiguousarray(x, dtype=np.float32)",
+      "options": [
+        "Guarantees row-major contiguous bytes with zero stride gaps",
+        "Encrypts weights",
+        "Adds dropout",
+        "Casts to int4"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "Transposed non-contiguous arrays native buffers mein gadbad karte hain.",
+      "explanation": "Native extensions expect flat contiguous memory buffers."
+    },
+    {
+      "id": "quiz-python-bank-045",
+      "topic": "Python",
+      "subtopic": "Vectorization",
+      "difficulty": "advanced",
+      "type": "bug-hunt",
+      "question": "In softmax, why subtract max(logits) before calling np.exp()?",
+      "codeSnippet": "z = logits - logits.max(axis=-1, keepdims=True)",
+      "options": [
+        "Centers mean to 0",
+        "Prevents float overflow (inf/NaN) while leaving softmax output unchanged",
+        "Speeds division",
+        "Drops negatives"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "exp(1000) overflow hokar inf/NaN bana deta hai.",
+      "explanation": "Log-sum-exp shift keeps exponents <= 0 for numerical stability."
+    },
+    {
+      "id": "quiz-python-bank-046",
+      "topic": "Python",
+      "subtopic": "Pandas",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "Why prefer Parquet over CSV for large ML datasets?",
+      "codeSnippet": "df.to_parquet('train.parquet')",
+      "options": [
+        "CSV supports GPU tensors",
+        "Columnar compression, preserved dtypes/schema, predicate pushdown, faster I/O",
+        "CSV encrypts data",
+        "Parquet removes nulls"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Columnar storage + exact schema = fast reads.",
+      "explanation": "Avoids slow string reparsing and lets engines read only needed columns."
+    },
+    {
+      "id": "quiz-python-bank-047",
+      "topic": "Python",
+      "subtopic": "PyTorch",
+      "difficulty": "advanced",
+      "type": "bug-hunt",
+      "question": "Why does calling loss.backward() twice raise an error by default?",
+      "codeSnippet": "loss.backward()\nloss.backward()",
+      "options": [
+        "Autograd frees saved activations after the first backward unless retain_graph=True",
+        "Model is on CPU",
+        "Batch size is 1",
+        "AdamW error"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "Memory bachane ke liye backward ke baad intermediate buffers free ho jaate hain.",
+      "explanation": "Pass retain_graph=True only if multiple backward passes on the same graph are intentional."
+    },
+    {
+      "id": "quiz-python-bank-048",
+      "topic": "Python",
+      "subtopic": "PyTorch",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "What does clip_grad_norm_(params, 1.0) preserve when scaling large gradients?",
+      "codeSnippet": "clip_grad_norm_(model.parameters(), 1.0)",
+      "options": [
+        "Only zero grads",
+        "The global gradient direction while capping its L2 norm at 1.0",
+        "Exact LR",
+        "Batch size"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Direction intact rehti hai, sirf magnitude cap hota hai.",
+      "explanation": "Uniform global scaling prevents exploding steps without distorting update direction."
+    },
+    {
+      "id": "quiz-python-bank-049",
+      "topic": "Python",
+      "subtopic": "Inference",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "What computational bottleneck does KV-Cache eliminate during LLM token generation?",
+      "codeSnippet": "kv_cache = update(kv_cache, k_new, v_new)",
+      "options": [
+        "Tokenization",
+        "Recomputing Keys and Values for all previous context tokens at every step",
+        "Replaces attention",
+        "Removes vocab"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Har naye token par purane K/V dobara compute nahi karne padte.",
+      "explanation": "Caching past K/V states converts per-step decoding into incremental lookup."
+    },
+    {
+      "id": "quiz-python-bank-050",
+      "topic": "Python",
+      "subtopic": "Systems",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "What is the main GPU VRAM trap when launching gunicorn/uvicorn with workers=4 for a local LLM?",
+      "codeSnippet": "uvicorn app:app --workers 4",
+      "options": [
+        "Each worker process loads its own copy of model weights into VRAM",
+        "JSON turns into XML",
+        "Headers shrink",
+        "DNS fails"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "Har separate process apna model copy load karta hai.",
+      "explanation": "Offload weights to a shared inference engine (vLLM/TGI/ONNX server) behind async API workers."
+    }
+  ]
+}

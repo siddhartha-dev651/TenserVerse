@@ -1,0 +1,528 @@
+{
+  "id": "lang-rust-mastery",
+  "language": "Rust",
+  "slug": "rust-mastery",
+  "title": "Rust for High-Performance AI & Systems: Basic to Advanced",
+  "tagline": "From variables and the Borrow Checker to fearless concurrency, PyO3 Python extensions, and WebAssembly.",
+  "model3dSlot": "/models/agent-drone.glb",
+  "stages": [
+    {
+      "id": "stage-1",
+      "name": "Stage 1: Rust Core & Ownership Revolution",
+      "level": "beginner",
+      "description": "Learn immutability-by-default, expressions, Stack vs Heap Ownership, and Borrowing with zero-jargon analogies."
+    },
+    {
+      "id": "stage-2",
+      "name": "Stage 2: Type Safety, Enums, Traits & Lifetimes",
+      "level": "intermediate",
+      "description": "Eliminate null crashes forever using Option/Result, master zero-cost iterators, generics, traits, and lifetimes."
+    },
+    {
+      "id": "stage-3",
+      "name": "Stage 3: Fearless Concurrency & Async Ecosystem",
+      "level": "advanced",
+      "description": "Smart pointers (Box/Arc/Mutex), multi-threaded safety, Serde JSON parsing, and Tokio async networking."
+    },
+    {
+      "id": "stage-4",
+      "name": "Stage 4: Rust in AI Infrastructure, PyO3 & WASM",
+      "level": "advanced",
+      "description": "Build blazing-fast AI inference/vector math, accelerate Python via PyO3, and compile Rust to WebAssembly & Axum servers."
+    }
+  ],
+  "modules": [
+    {
+      "id": "rs-01-basics",
+      "stageId": "stage-1",
+      "level": "beginner",
+      "library": "Rust Core & Cargo",
+      "title": "Variables, Immutability (mut), Shadowing & Static Types",
+      "readTime": "5 min",
+      "pyodideSupported": false,
+      "rustPlaygroundSupported": true,
+      "hinglish": {
+        "analogy": "Python mein variable ek khuli slate jaisa hota hai jise koi bhi mita kar badal de. Rust mein har variable by default **permanent ink (immutable)** mein likha hota hai—agar badalna ho toh explicitly `mut` bolna padta hai!",
+        "concept": "Rust statically typed aur compiled language hai jo C/C++ jitni speed deti hai bina Garbage Collector ke. `cargo new`, `cargo run`, aur `cargo check` Rust ke official package manager aur build tools hain.",
+        "proTip": "Jab bhi koi value change nahi honi chahiye, `mut` mat lagao—compiler aapko accidental bugs se pehle hi bacha lega."
+      },
+      "english": {
+        "analogy": "In Rust, variables are locked vaults by default (immutable). You must explicitly attach the `mut` keyword to grant permission to modify a value.",
+        "concept": "Rust is statically typed and ahead-of-time compiled to native machine code via LLVM, delivering C/C++ speed without a garbage collector. Cargo handles builds, tests, and crates seamlessly.",
+        "proTip": "Keep bindings immutable by default and use shadowing (`let x = ...`) when transforming a value into a new type cleanly."
+      },
+      "codeExample": {
+        "filename": "01_basics.rs",
+        "code": "fn main() {\n    let model_name: &str = \"TensorVerse-RS\";\n    let mut epoch: u32 = 1;\n    let learning_rate: f64 = 0.001;\n\n    epoch += 1;\n    // Shadowing: reuse the same name with a transformed value\n    let learning_rate = learning_rate * 0.5;\n\n    println!(\"{} | Epoch: {} | LR: {:.4}\", model_name, epoch, learning_rate);\n}",
+        "expectedOutput": "TensorVerse-RS | Epoch: 2 | LR: 0.0005",
+        "lineByLine": [
+          "Line 2: Immutable string slice (`&str`)—cannot be modified accidentally.",
+          "Line 3: `mut` explicitly allows `epoch` (unsigned 32-bit int) to increment.",
+          "Line 8: Shadowing creates a fresh immutable `learning_rate` binding."
+        ]
+      },
+      "quiz": {
+        "question": "What happens in Rust if you try to reassign a variable declared with `let count = 5;` without `mut`?",
+        "options": [
+          "It silently converts into a float",
+          "The Rust compiler rejects it with a compile-time immutability error",
+          "It crashes only at runtime",
+          "It deletes the variable automatically"
+        ],
+        "correctIndex": 1,
+        "explanation": "Variables in Rust are immutable by default; mutating without `mut` is caught immediately at compile time."
+      }
+    },
+    {
+      "id": "rs-02-control-flow",
+      "stageId": "stage-1",
+      "level": "beginner",
+      "library": "Rust Core",
+      "title": "Functions, Expressions vs Statements & Loops",
+      "readTime": "6 min",
+      "pyodideSupported": false,
+      "rustPlaygroundSupported": true,
+      "hinglish": {
+        "analogy": "Rust mein semicolon `;` ka matlab sirf line khatam karna nahi hota—agar function ki aakhri line par `;` NA lagao, toh wo expression automatically `return` value ban jaati hai!",
+        "concept": "`if` bhi Rust mein ek expression hai, yaani aap seedhe `let status = if score > 80 { \"Pass\" } else { \"Retry\" };` likh sakte ho. Loops ke liye `loop`, `while`, aur safe iterator `for x in 0..5` milte hain.",
+        "proTip": "Beginner error #1: function ki last return expression ke aage galti se `;` laga dena—isse return type unit `()` ban jaata hai aur compiler mismatch bolta hai."
+      },
+      "english": {
+        "analogy": "Think of expressions as value producers and statements (ending in `;`) as actions. Omitting the trailing semicolon turns the last line of any block into its return value.",
+        "concept": "In Rust, `if/else`, blocks `{ ... }`, and `match` are all expressions that evaluate to values, eliminating verbose temporary variables and ternary syntax.",
+        "proTip": "Always declare explicit parameter and return types (`-> f64`) on functions—Rust enforces clear function contracts everywhere."
+      },
+      "codeExample": {
+        "filename": "02_expressions.rs",
+        "code": "fn relu(x: f64) -> f64 {\n    if x > 0.0 { x } else { 0.0 } // Expression return (no semicolon!)\n}\n\nfn main() {\n    let inputs = [-1.5, 0.0, 2.4, -0.3, 4.1];\n    for (i, &val) in inputs.iter().enumerate() {\n        println!(\"Neuron {} -> ReLU({:.1}) = {:.1}\", i + 1, val, relu(val));\n    }\n}",
+        "expectedOutput": "Neuron 1 -> ReLU(-1.5) = 0.0\nNeuron 2 -> ReLU(0.0) = 0.0\nNeuron 3 -> ReLU(2.4) = 2.4\nNeuron 4 -> ReLU(-0.3) = 0.0\nNeuron 5 -> ReLU(4.1) = 4.1",
+        "lineByLine": [
+          "Lines 1-3: `if/else` returns a `f64` directly without needing the `return` keyword.",
+          "Line 6: Fixed-size stack array of 5 `f64` floats.",
+          "Line 7: Safe `.iter().enumerate()` loop with zero out-of-bounds index risk."
+        ]
+      },
+      "quiz": {
+        "question": "What does adding a semicolon `;` to the final expression `x + 1;` inside `fn add_one(x: i32) -> i32` do?",
+        "options": [
+          "Makes it run 2x faster",
+          "Turns it into a statement returning `()`, causing a compile-time type mismatch error",
+          "Automatically returns `x + 1` anyway",
+          "Converts `i32` to `String`"
+        ],
+        "correctIndex": 1,
+        "explanation": "A semicolon suppresses the expression's value and evaluates to the unit type `()`, which fails to match `-> i32`."
+      }
+    },
+    {
+      "id": "rs-03-ownership",
+      "stageId": "stage-1",
+      "level": "beginner",
+      "library": "Rust Core (Ownership)",
+      "title": "Ownership, Stack vs Heap & Move Semantics",
+      "readTime": "7 min",
+      "pyodideSupported": false,
+      "rustPlaygroundSupported": true,
+      "hinglish": {
+        "analogy": "Ownership ko ek asli physical kitab (book) samjho: ek waqt mein us kitab ka sirf **EK hi owner** ho sakta hai. Agar aapne kitab apne dost (`s2 = s1`) ko de di (**Move**), toh ab wo aapke paas nahi rahi—aur jab owner room (`}`) se bahar nikalta hai, memory automatically clean (**Drop**) ho jaati hai!",
+        "concept": "Yahi Rust ka sabse bada magic hai: C/C++ mein memory leak ya double-free bugs hote hain, aur Python/Java mein slow Garbage Collector pause karta hai. Rust ke 3 Ownership rules compile time par hi 100% memory safety guarantee karte hain—zero runtime overhead!",
+        "proTip": "Simple Stack types (`i32`, `f64`, `bool`) automatically **Copy** hote hain, jabki Heap types (`String`, `Vec`) **Move** hote hain. Duplicate chahiye toh `.clone()` call karo."
+      },
+      "english": {
+        "analogy": "Every Heap value (like a `String` or `Vec`) has one strict legal owner. Assigning `s2 = s1` transfers the deed (Move) rather than copying blindly, and when the owner leaves scope, Rust frees the memory instantly.",
+        "concept": "Ownership eliminates garbage-collector pauses AND C/C++ use-after-free or double-free bugs at compile time: (1) Each value has one owner, (2) Only one owner at a time, (3) Value is dropped when its owner goes out of scope.",
+        "proTip": "Fixed-size Stack scalars implement `Copy`; Heap allocations implement `Move`. Prefer borrowing (`&T`) before reaching for `.clone()`."
+      },
+      "codeExample": {
+        "filename": "03_ownership.rs",
+        "code": "fn consume_prompt(p: String) {\n    println!(\"Owned & processed: {}\", p);\n} // `p` is automatically dropped (freed) right here!\n\nfn main() {\n    let prompt = String::from(\"Explain Transformers\");\n    let backup = prompt.clone(); // Explicit deep copy on Heap\n\n    consume_prompt(prompt);      // Ownership MOVED into function\n    // println!(\"{}\", prompt);   // Compile error: value used after move!\n    println!(\"Backup still valid: {}\", backup);\n}",
+        "expectedOutput": "Owned & processed: Explain Transformers\nBackup still valid: Explain Transformers",
+        "lineByLine": [
+          "Line 6: Allocates a Heap-owned `String`.",
+          "Line 7: `.clone()` makes an explicit separate Heap copy so `backup` stays usable.",
+          "Line 9: `prompt` moves into `consume_prompt` and is deterministically freed at line 3."
+        ]
+      },
+      "quiz": {
+        "question": "Why does Rust forbid using `s1` after executing `let s2 = s1;` on a Heap `String`?",
+        "options": [
+          "To prevent double-free memory corruption when both `s1` and `s2` go out of scope",
+          "Because Rust only allows one String per program",
+          "Because the garbage collector is busy",
+          "To force developers to use Python"
+        ],
+        "correctIndex": 0,
+        "explanation": "Moving ownership ensures only `s2` owns and frees the Heap buffer at scope exit, completely preventing double-free bugs."
+      }
+    },
+    {
+      "id": "rs-04-borrowing",
+      "stageId": "stage-1",
+      "level": "beginner",
+      "library": "Rust Core (Borrow Checker)",
+      "title": "References, Borrowing (&T, &mut T) & Zero-Copy Slices",
+      "readTime": "7 min",
+      "pyodideSupported": false,
+      "rustPlaygroundSupported": true,
+      "hinglish": {
+        "analogy": "Agar aapko dost ko apni notebook sirf padhne ke liye deni hai toh ownership mat do—sirf **Borrow (`&`)** karwao! **Golden Rule of Borrow Checker:** Ek waqt mein ya toh **kitne bhi readers (`&T`)** padh sakte hain, YA sirf **EK akela editor (`&mut T`)** likh sakta hai—dono ek sath kabhi nahi!",
+        "concept": "Ye simple rule data races aur dangling pointers ko compile time par hi namumkin bana deta hai. **Slices (`&str`, `&[f32]`)** bina memory copy kiye kisi vector ya text ke hisse ko zero-cost view dete hain—AI tokenizers mein yahi secret speed booster hai!",
+        "proTip": "Function parameters mein `String` ke bajay `&str`, aur `Vec<f32>` ke bajay `&[f32]` accept karo—isse zero unnecessary allocations honge."
+      },
+      "english": {
+        "analogy": "Borrowing is lending your notebook without giving up ownership: unlimited people can read (`&T`) simultaneously, OR exactly one person can edit (`&mut T`) exclusively—never both at once.",
+        "concept": "Rust's Borrow Checker enforces aliasing-XOR-mutability at compile time, guaranteeing freedom from data races and invalid pointers. Slices (`&str`, `&[T]`) view contiguous memory with zero copying.",
+        "proTip": "Accept `&str` instead of `&String` and `&[T]` instead of `&Vec<T>` in function signatures for maximum flexibility and zero-copy speed."
+      },
+      "codeExample": {
+        "filename": "04_borrowing_slices.rs",
+        "code": "fn mean_score(scores: &[f64]) -> f64 {\n    let sum: f64 = scores.iter().sum();\n    sum / scores.len() as f64\n}\n\nfn scale_in_place(scores: &mut [f64], factor: f64) {\n    for s in scores.iter_mut() {\n        *s *= factor;\n    }\n}\n\nfn main() {\n    let mut weights = vec![0.2, 0.5, 0.8];\n    println!(\"Before mean: {:.2}\", mean_score(&weights)); // Immutable borrow\n    scale_in_place(&mut weights, 2.0);                    // Exclusive mutable borrow\n    println!(\"After slice [0..2]: {:?}\", &weights[0..2]);\n}",
+        "expectedOutput": "Before mean: 0.50\nAfter slice [0..2]: [0.4, 1.0]",
+        "lineByLine": [
+          "Line 1: Borrows a read-only slice `&[f64]`—zero heap copies made.",
+          "Line 6: Exclusively borrows `&mut [f64]` to scale weights in place.",
+          "Line 16: `&weights[0..2]` views the first two elements directly in memory."
+        ]
+      },
+      "quiz": {
+        "question": "Which combination of references to the same variable is FORBIDDEN at the same time by Rust's Borrow Checker?",
+        "options": [
+          "Two immutable references (`&x` and `&x`)",
+          "One immutable reference (`&x`) and one mutable reference (`&mut x`) active simultaneously",
+          "One single mutable reference (`&mut x`)",
+          "Ten immutable references (`&x`)"
+        ],
+        "correctIndex": 1,
+        "explanation": "Aliasing XOR Mutability forbids having an active reader while a writer is mutating the same data, eliminating data races at compile time."
+      }
+    },
+    {
+      "id": "rs-05-structs-enums",
+      "stageId": "stage-2",
+      "level": "intermediate",
+      "library": "Rust Core (ADTs)",
+      "title": "Structs, impl Blocks, Rich Enums & Exhaustive match",
+      "readTime": "7 min",
+      "pyodideSupported": false,
+      "rustPlaygroundSupported": true,
+      "hinglish": {
+        "analogy": "Rust mein OOP classes ki jagah **Structs** (data) aur **`impl`** (methods) hote hain. Aur Rust ke **Enums** superpower hain—har enum variant ke andar alag data chhupa ho sakta hai (jaise AI Agent ke alag tool actions: `Search(String)` ya `Calculate(f64, f64)`), aur `match` aapko har case handle karne par majboor karta hai!",
+        "concept": "Exhaustive pattern matching (`match`) ka fayda: agar aap future mein ek naya Enum variant add karo aur kahin handle karna bhool jao, toh compiler turant yaad dila dega—zero silent bugs!",
+        "proTip": "State machines (jaise Agent Loop states ya HTTP request states) ko hamesha Rust Enums se model karo taaki invalid states represent hi na ho sakein."
+      },
+      "english": {
+        "analogy": "Structs hold structured fields, `impl` attaches behavior, and Rust Enums are Algebraic Data Types—each variant can carry its own typed payload, paired with compiler-checked exhaustive `match`.",
+        "concept": "Instead of fragile inheritance hierarchies, Rust favors composition with Structs and rich Enums. The compiler refuses to build if any `match` arm is forgotten.",
+        "proTip": "Model AI Agent actions, API states, and AST nodes as Enums to make illegal states unrepresentable."
+      },
+      "codeExample": {
+        "filename": "05_structs_enums.rs",
+        "code": "struct Agent { name: String }\n\nenum ToolAction {\n    WebSearch(String),\n    Multiply { a: f64, b: f64 },\n    Finish(String),\n}\n\nimpl Agent {\n    fn execute(&self, action: ToolAction) {\n        match action {\n            ToolAction::WebSearch(q) => println!(\"[{}] Searching: {}\", self.name, q),\n            ToolAction::Multiply { a, b } => println!(\"[{}] Result: {}\", self.name, a * b),\n            ToolAction::Finish(ans) => println!(\"[{}] Final: {}\", self.name, ans),\n        }\n    }\n}\n\nfn main() {\n    let bot = Agent { name: String::from(\"TensorAgent\") };\n    bot.execute(ToolAction::WebSearch(String::from(\"Chinchilla paper\")));\n    bot.execute(ToolAction::Multiply { a: 6.0, b: 70.0 });\n}",
+        "expectedOutput": "[TensorAgent] Searching: Chinchilla paper\n[TensorAgent] Result: 420",
+        "lineByLine": [
+          "Lines 3-7: Each Enum variant carries completely different typed fields.",
+          "Line 11: Exhaustive `match` unpacks payloads safely—forgetting any variant is a compile error.",
+          "Lines 20-22: Instantiates `Agent` and dispatches typed actions cleanly."
+        ]
+      },
+      "quiz": {
+        "question": "What does 'exhaustive pattern matching' mean in a Rust `match` expression?",
+        "options": [
+          "It runs in an infinite loop",
+          "The compiler guarantees every possible variant/value is explicitly handled (or covered by `_`)",
+          "It only works on integers",
+          "It slows down runtime execution"
+        ],
+        "correctIndex": 1,
+        "explanation": "Exhaustiveness ensures you can never accidentally ignore an enum case or state transition."
+      }
+    },
+    {
+      "id": "rs-06-option-result",
+      "stageId": "stage-2",
+      "level": "intermediate",
+      "library": "std::option & std::result",
+      "title": "Zero-Null Safety: Option<T>, Result<T, E> & the ? Operator",
+      "readTime": "7 min",
+      "pyodideSupported": false,
+      "rustPlaygroundSupported": true,
+      "hinglish": {
+        "analogy": "Python ya Java mein `None` / `NullPointerException` production apps ko raat 2 baje crash kar deta hai. Rust mein **NULL exist hi nahi karta!** Value ho sakti hai ya nahi -> `Option<T>` (`Some(v)` / `None`). Kaam pass ho sakta hai ya fail -> `Result<T, E>` (`Ok(v)` / `Err(e)`).",
+        "concept": "Aap `Option` ya `Result` ke andar ki value tab tak use hi nahi kar sakte jab tak missing/error case handle na kar lo. Aur `?` operator error ko bina lambe `if/else` ke seedhe caller tak bubble-up kar deta hai!",
+        "proTip": "Production code mein `.unwrap()` se bacho (ye panic/crash kar sakta hai)—hamesha `?`, `match`, ya `.unwrap_or(default)` use karo."
+      },
+      "english": {
+        "analogy": "Rust deletes the billion-dollar mistake (`null`) and hidden exceptions. Absence is encoded explicitly in `Option<T>`, and recoverable errors live in `Result<T, E>`.",
+        "concept": "Because error states are part of the return type, the compiler forces explicit handling. The `?` operator propagates `Err` or `None` upward cleanly in one character.",
+        "proTip": "Reserve `.unwrap()` for quick tests; use `?`, `.ok_or()`, or `.unwrap_or_else()` in production APIs and CLIs."
+      },
+      "codeExample": {
+        "filename": "06_option_result.rs",
+        "code": "fn safe_divide(a: f64, b: f64) -> Result<f64, String> {\n    if b == 0.0 {\n        Err(String::from(\"Division by zero blocked\"))\n    } else {\n        Ok(a / b)\n    }\n}\n\nfn compute_ratio(x: f64, y: f64) -> Result<f64, String> {\n    let r = safe_divide(x, y)?; // `?` returns Err early if division fails\n    Ok(r * 100.0)\n}\n\nfn main() {\n    let scores = [92, 85];\n    let third = scores.get(2).unwrap_or(&0); // Safe Option handling\n    println!(\"Third score (safe): {}\", third);\n    println!(\"Ratio 1: {:?}\", compute_ratio(45.0, 50.0));\n    println!(\"Ratio 2: {:?}\", compute_ratio(45.0, 0.0));\n}",
+        "expectedOutput": "Third score (safe): 0\nRatio 1: Ok(90.0)\nRatio 2: Err(\"Division by zero blocked\")",
+        "lineByLine": [
+          "Line 1: Returns `Result<f64, String>` instead of crashing or returning NaN silently.",
+          "Line 10: `?` unwraps `Ok(val)` or immediately returns the `Err` upward.",
+          "Line 16: `.get(2)` returns `None` instead of crashing; `.unwrap_or(&0)` provides a safe fallback."
+        ]
+      },
+      "quiz": {
+        "question": "What does the `?` operator do when placed at the end of a `Result`-returning expression?",
+        "options": [
+          "Ignores all errors silently",
+          "Extracts the `Ok` value or immediately returns the `Err` from the enclosing function",
+          "Converts Rust into JavaScript",
+          "Crashes the entire program like `panic!`"
+        ],
+        "correctIndex": 1,
+        "explanation": "`?` provides ergonomic error propagation without hiding control flow like unchecked exceptions."
+      }
+    },
+    {
+      "id": "rs-07-collections-iterators",
+      "stageId": "stage-2",
+      "level": "intermediate",
+      "library": "std::collections & Iterators",
+      "title": "Vec<T>, HashMap, Closures & Zero-Cost Iterator Chains",
+      "readTime": "7 min",
+      "pyodideSupported": false,
+      "rustPlaygroundSupported": true,
+      "hinglish": {
+        "analogy": "Python ki List = Rust ka `Vec<T>`, aur Python ki Dictionary = Rust ka `HashMap<K, V>`. Par Rust ke `.iter().filter().map().sum()` pipelines ko **Zero-Cost Abstractions** kehte hain—likhne mein Python jaise clean, par compile hokar hand-tuned C loop jitne tez!",
+        "concept": "Rust iterators **lazy** hote hain (jab tak `.collect()` ya `.sum()` na bulao, koi extra vector allocate nahi hota). Closures (`|x| x * 2`) inline functions hote hain jo iterator pipelines ko super expressive banate hain.",
+        "proTip": "Word frequency ya token counting mein `map.entry(word).or_insert(0)` pattern use karo—ek hi hash lookup mein insert ya increment dono ho jaate hain!"
+      },
+      "english": {
+        "analogy": "Think of Rust iterator chains (`.filter().map().fold()`) as high-level factory conveyor belts that the LLVM compiler fuses into a single ultra-fast machine-code loop with zero intermediate allocations.",
+        "concept": "`Vec<T>` and `HashMap<K, V>` provide Heap collections, while lazy iterators and closures (`|x| ...`) give functional clarity at raw C performance.",
+        "proTip": "Use `HashMap::entry(key).or_insert(0)` to count tokens or frequencies in a single lookup."
+      },
+      "codeExample": {
+        "filename": "07_iterators_hashmap.rs",
+        "code": "use std::collections::HashMap;\n\nfn main() {\n    let tokens = vec![\"ai\", \"rust\", \"ai\", \"vector\", \"rust\", \"ai\"];\n    let mut freq: HashMap<&str, usize> = HashMap::new();\n    for &tok in &tokens {\n        *freq.entry(tok).or_insert(0) += 1;\n    }\n\n    // Zero-cost dot product using zip + map + sum\n    let a = [0.8_f64, 0.6, 0.0];\n    let b = [0.6_f64, 0.8, 0.0];\n    let dot: f64 = a.iter().zip(b.iter()).map(|(x, y)| x * y).sum();\n\n    println!(\"Freq of 'ai': {}\", freq[\"ai\"]);\n    println!(\"Dot Product: {:.2}\", dot);\n}",
+        "expectedOutput": "Freq of 'ai': 3\nDot Product: 0.96",
+        "lineByLine": [
+          "Line 7: `.entry(tok).or_insert(0)` counts word frequency cleanly in one hash lookup.",
+          "Line 13: `.zip().map().sum()` computes a vector dot product with zero temporary arrays.",
+          "Line 15: Indexes the HashMap for `'ai'` count."
+        ]
+      },
+      "quiz": {
+        "question": "What does 'Zero-Cost Abstraction' mean for Rust iterator chains like `.iter().filter().map().sum()`?",
+        "options": [
+          "Iterators are free to download from GitHub",
+          "High-level iterator chains compile down to the same fast machine code as a manual low-level loop with no extra overhead",
+          "Iterators use zero CPU cycles",
+          "Iterators bypass the Borrow Checker"
+        ],
+        "correctIndex": 1,
+        "explanation": "LLVM optimizes away iterator wrappers and closures at compile time, matching or beating hand-written C loops."
+      }
+    },
+    {
+      "id": "rs-08-generics-traits-lifetimes",
+      "stageId": "stage-2",
+      "level": "intermediate",
+      "library": "Rust Core (Type System)",
+      "title": "Generics, Traits (Interfaces) & Lifetimes ('a)",
+      "readTime": "8 min",
+      "pyodideSupported": false,
+      "rustPlaygroundSupported": true,
+      "hinglish": {
+        "analogy": "**Traits** shared skills ya certificates jaise hain (jaise `Summarizable` ya `Embeddable`) jo alag-alag structs par lag sakte hain. **Lifetimes (`'a`)** library return-slip ki expiry date jaisi hain—ye compiler ko batati hain ki return kiya gaya reference kab tak valid rahega!",
+        "concept": "Rust **Monomorphization** use karta hai: jab aap generic function `fn max<T: PartialOrd>(...)` likhte ho, compiler har concrete type (`i32`, `f64`) ke liye alag optimized version generate kar deta hai—zero dynamic dispatch penalty!",
+        "proTip": "Lifetimes `'a` kisi value ki zindagi badhate nahi hain—wo sirf input aur output references ke beech ka relation compiler ko prove karte hain taaki dangling reference kabhi na bane."
+      },
+      "english": {
+        "analogy": "Traits define shared capabilities across types (like interfaces on steroids), Generics eliminate duplicated logic, and Lifetimes (`'a`) tell the compiler how long borrowed references remain valid relative to each other.",
+        "concept": "Through monomorphization, generic functions bounded by Traits (`T: Embedder`) run at full native speed. Lifetime annotations prevent returning references to dropped memory.",
+        "proTip": "Lifetimes never extend how long data lives; they merely prove to the Borrow Checker that references cannot outlive the data they point to."
+      },
+      "codeExample": {
+        "filename": "08_traits_lifetimes.rs",
+        "code": "trait Scorable {\n    fn score(&self) -> f64;\n}\n\nstruct Paper { title: String, citations: f64 }\nimpl Scorable for Paper {\n    fn score(&self) -> f64 { self.citations.log10() }\n}\n\n// Lifetime 'a guarantees the returned &str lives as long as both inputs\nfn longer_title<'a>(a: &'a str, b: &'a str) -> &'a str {\n    if a.len() >= b.len() { a } else { b }\n}\n\nfn print_rank<T: Scorable>(item: &T) {\n    println!(\"Impact Score: {:.2}\", item.score());\n}\n\nfn main() {\n    let p = Paper { title: String::from(\"ResNet\"), citations: 200_000.0 };\n    print_rank(&p);\n    println!(\"Longer: {}\", longer_title(\"ViT\", \"Transformer\"));\n}",
+        "expectedOutput": "Impact Score: 5.30\nLonger: Transformer",
+        "lineByLine": [
+          "Lines 1-8: Defines a `Scorable` trait and implements it for `Paper`.",
+          "Lines 11-13: Lifetime `'a` links the output slice to the shorter-lived input borrow.",
+          "Line 15: Generic function `print_rank<T: Scorable>` works on any type implementing `Scorable`."
+        ]
+      },
+      "quiz": {
+        "question": "What is the true purpose of explicit Lifetime annotations like `<'a>` in Rust?",
+        "options": [
+          "To keep variables alive in RAM forever",
+          "To describe relationships between input and output reference scopes so the compiler blocks dangling references",
+          "To pause the garbage collector",
+          "To measure execution time in milliseconds"
+        ],
+        "correctIndex": 1,
+        "explanation": "Lifetimes let the Borrow Checker verify that returned references never point to memory that has already been dropped."
+      }
+    },
+    {
+      "id": "rs-09-smart-pointers",
+      "stageId": "stage-3",
+      "level": "advanced",
+      "library": "std::sync / Rayon",
+      "title": "Smart Pointers (Box, Rc, Arc, Mutex) & Fearless Concurrency",
+      "readTime": "8 min",
+      "pyodideSupported": false,
+      "rustPlaygroundSupported": true,
+      "hinglish": {
+        "analogy": "**`Box<T>`** ek simple Heap dabba hai; **`Arc<T>`** (Atomic Reference Count) ek shared room key hai jise multiple CPU threads safely baant sakte hain; aur **`Mutex<T>`** bathroom lock jaisa hai—ek waqt mein sirf ek thread andar jaakar data update karega!",
+        "concept": "Python mein GIL (Global Interpreter Lock) ki wajah se true multi-core CPU threads atak jaate hain, aur C++ mein race conditions silent crash laati hain. Rust mein `Send` aur `Sync` traits compile time par hi race conditions rok dete hain (**Fearless Concurrency**), aur `rayon` crate se ek line (`.par_iter()`) mein code saare CPU cores par daudne lagta hai!",
+        "proTip": "Single-thread shared ownership ke liye `Rc<RefCell<T>>` aur multi-thread shared state ke liye hamesha `Arc<Mutex<T>>` use karo."
+      },
+      "english": {
+        "analogy": "`Box<T>` allocates on the Heap, `Arc<T>` shares read ownership safely across threads via atomic counters, and `Mutex<T>` locks data so only one thread mutates it at a time.",
+        "concept": "Rust's `Send` and `Sync` marker traits turn thread-safety bugs into compile errors—delivering true multi-core parallelism without Python's GIL or C++'s undefined data races.",
+        "proTip": "Drop mutex guards promptly (or wrap lock access in a tight `{ ... }` scope) so other threads aren't blocked needlessly."
+      },
+      "codeExample": {
+        "filename": "09_arc_mutex_threads.rs",
+        "code": "use std::sync::{Arc, Mutex};\nuse std::thread;\n\nfn main() {\n    let total_tokens = Arc::new(Mutex::new(0_usize));\n    let mut handles = vec![];\n\n    for worker_id in 1..=4 {\n        let counter = Arc::clone(&total_tokens);\n        handles.push(thread::spawn(move || {\n            let mut num = counter.lock().unwrap();\n            *num += worker_id * 100;\n        }));\n    }\n\n    for h in handles { h.join().unwrap(); }\n    println!(\"Safely processed tokens across 4 threads: {}\", *total_tokens.lock().unwrap());\n}",
+        "expectedOutput": "Safely processed tokens across 4 threads: 1000",
+        "lineByLine": [
+          "Line 5: Wraps shared counter in `Arc<Mutex<...>>` for thread-safe shared mutation.",
+          "Line 9: `Arc::clone` increments the atomic reference count cheaply (no data copy).",
+          "Lines 10-13: Spawns 4 real OS threads; `Mutex` lock releases automatically when `num` goes out of scope."
+        ]
+      },
+      "quiz": {
+        "question": "Why does Rust require `Arc<T>` instead of `Rc<T>` when sharing ownership across multiple threads?",
+        "options": [
+          "`Rc<T>` uses non-atomic counters that aren't thread-safe, whereas `Arc<T>` uses atomic CPU instructions safe across threads",
+          "`Rc<T>` only works for Strings",
+          "`Arc<T>` disables memory deallocation",
+          "They are completely identical"
+        ],
+        "correctIndex": 0,
+        "explanation": "`Rc` is faster for single-threaded code but does not implement `Send`; `Arc` uses atomic reference counting for safe cross-thread sharing."
+      }
+    },
+    {
+      "id": "rs-10-serde-async",
+      "stageId": "stage-3",
+      "level": "advanced",
+      "library": "Serde / Tokio / Reqwest",
+      "title": "Cargo Crates, Serde JSON & Tokio Async/Await",
+      "readTime": "8 min",
+      "pyodideSupported": false,
+      "rustPlaygroundSupported": false,
+      "hinglish": {
+        "analogy": "**Serde** Rust ka superfast JSON translator hai (`#[derive(Serialize, Deserialize)]` likho aur JSON <-> Struct conversion microseconds mein ready!), aur **Tokio** ek ultra-lightweight async traffic controller hai jo ek hi laptop par hazaaron concurrent AI API requests handle kar sakta hai.",
+        "concept": "Python ke `asyncio` ke mukable Rust ke `Future`s zero-allocation state machines mein compile hote hain. `tokio::join!` se aap ek sath 5 LLM/database API calls fire karke minimum latency pa sakte ho.",
+        "proTip": "Tokio async tasks ke andar heavy CPU math ya `std::thread::sleep` mat chalao—blocking work ke liye `tokio::task::spawn_blocking` use karo."
+      },
+      "english": {
+        "analogy": "Serde is a compile-time macro engine that turns Rust structs into blazing-fast JSON parsers; Tokio is the async runtime powering high-throughput network servers and AI gateways.",
+        "concept": "Rust compiles `async/await` functions into compact zero-overhead state machines. Pairing `serde`, `reqwest`, and `tokio` lets you build resilient, strongly-typed API clients and proxies.",
+        "proTip": "Always deserialize external API JSON into strict `#[derive(Deserialize)]` structs so malformed responses fail cleanly at the boundary."
+      },
+      "codeExample": {
+        "filename": "10_serde_tokio.rs",
+        "code": "// Cargo.toml: serde = { version = \"1\", features = [\"derive\"] }, serde_json = \"1\", tokio = { version = \"1\", features = [\"full\"] }\nuse serde::{Deserialize, Serialize};\n\n#[derive(Serialize, Deserialize, Debug)]\nstruct PromptRequest {\n    model: String,\n    prompt: String,\n    max_tokens: u32,\n}\n\n#[tokio::main]\nasync fn main() -> Result<(), Box<dyn std::error::Error>> {\n    let req = PromptRequest {\n        model: \"gemini-pro\".into(),\n        prompt: \"Explain RAG in 1 line\".into(),\n        max_tokens: 128,\n    };\n    let payload = serde_json::to_string_pretty(&req)?;\n    println!(\"Serialized Payload:\\n{}\", payload);\n    Ok(())\n}",
+        "expectedOutput": "Serialized Payload:\n{\n  \"model\": \"gemini-pro\",\n  \"prompt\": \"Explain RAG in 1 line\",\n  \"max_tokens\": 128\n}",
+        "lineByLine": [
+          "Line 4: `#[derive(Serialize, Deserialize)]` generates ultra-fast JSON code at compile time.",
+          "Line 11: `#[tokio::main]` boots the multi-threaded Tokio async runtime.",
+          "Line 18: Converts the typed struct into JSON with `?` error propagation."
+        ]
+      },
+      "quiz": {
+        "question": "Why is `Serde` significantly faster than typical runtime reflection-based JSON serializers?",
+        "options": [
+          "It skips parsing numbers",
+          "Procedural derive macros generate specialized, zero-reflection serialization code for your exact struct at compile time",
+          "It runs inside a Python interpreter",
+          "It compresses JSON into PNG images"
+        ],
+        "correctIndex": 1,
+        "explanation": "Serde generates direct, statically typed field-by-field parsing code during compilation, avoiding runtime reflection overhead."
+      }
+    },
+    {
+      "id": "rs-11-rust-ai-candle-pyo3",
+      "stageId": "stage-4",
+      "level": "advanced",
+      "library": "PyO3 / Candle / Tokenizers / Polars",
+      "title": "Rust in Modern AI: Vector Search, Hugging Face Candle & PyO3",
+      "readTime": "8 min",
+      "pyodideSupported": false,
+      "rustPlaygroundSupported": false,
+      "hinglish": {
+        "analogy": "**Python = Driver (easy to steer), Rust = Turbo V12 Engine under the hood!** Aaj ke sabse popular Python AI tools—**Hugging Face Tokenizers, Polars, Pydantic v2, Ruff, aur Qdrant Vector DB**—andar se Rust mein likhe hain aur **PyO3** ke zariye Python se judte hain!",
+        "concept": "Jab aapka Python code (jaise text chunking, BPE tokenization, ya cosine similarity over 1 million vectors) slow pad jaye, toh sirf wahi hot loop Rust + `PyO3` (build with `maturin`) mein likh kar **20x–100x speedup** pa sakte ho. Pure-Rust ML inference ke liye Hugging Face ka **Candle** framework bina Python runtime ke chalta hai!",
+        "proTip": "AI career ke liye best superpower: **Python + Rust hybrid**. Prototype Python mein karo, performance bottlenecks ko PyO3 Rust crates mein shift karo."
+      },
+      "english": {
+        "analogy": "Python is the steering wheel; Rust is the V12 engine underneath. Modern AI staples—Hugging Face Tokenizers, Polars, Pydantic v2, Ruff, and Qdrant—are written in Rust and exposed to Python via PyO3.",
+        "concept": "PyO3 + `maturin` lets you write native Rust functions callable directly via `import my_rust_ext` in Python with zero GIL contention, while Hugging Face `candle` runs lightweight Transformer inference natively in Rust.",
+        "proTip": "Profile your Python AI pipeline first—rewrite only the hot CPU loops (tokenization, vector scoring, chunking) in Rust via PyO3."
+      },
+      "codeExample": {
+        "filename": "11_pyo3_cosine_fast.rs",
+        "code": "// Exposed to Python via `maturin develop` (PyO3 crate)\nuse pyo3::prelude::*;\n\n#[pyfunction]\nfn fast_cosine_similarity(a: Vec<f64>, b: Vec<f64>) -> PyResult<f64> {\n    let dot: f64 = a.iter().zip(&b).map(|(x, y)| x * y).sum();\n    let norm_a = a.iter().map(|x| x * x).sum::<f64>().sqrt();\n    let norm_b = b.iter().map(|y| y * y).sum::<f64>().sqrt();\n    if norm_a == 0.0 || norm_b == 0.0 { return Ok(0.0); }\n    Ok(dot / (norm_a * norm_b))\n}\n\n#[pymodule]\nfn tensorverse_fast(_py: Python, m: &PyModule) -> PyResult<()> {\n    m.add_function(wrap_pyfunction!(fast_cosine_similarity, m)?)?;\n    Ok(())\n}\n// In Python: import tensorverse_fast; tensorverse_fast.fast_cosine_similarity([1.0, 0.5], [1.0, 0.5])",
+        "expectedOutput": "# Python call:\n>>> import tensorverse_fast\n>>> tensorverse_fast.fast_cosine_similarity([0.9, 0.1], [0.9, 0.1])\n1.0",
+        "lineByLine": [
+          "Line 4: `#[pyfunction]` exposes a native compiled Rust function directly to Python.",
+          "Lines 6-10: Computes RAG Cosine Similarity at native LLVM speed with zero Python loop overhead.",
+          "Lines 13-17: Registers the native Python extension module `tensorverse_fast`."
+        ]
+      },
+      "quiz": {
+        "question": "Why are major Python AI tools like Hugging Face Tokenizers, Pydantic v2, and Polars written in Rust under the hood?",
+        "options": [
+          "Because Python cannot install packages anymore",
+          "To deliver C-level speed, low memory footprint, and thread safety while keeping Python's simple developer ergonomics via PyO3",
+          "Because Rust runs inside Excel spreadsheets",
+          "Because PyTorch removed support for Python"
+        ],
+        "correctIndex": 1,
+        "explanation": "Rust + PyO3 combines Python's easy API ergonomics with Rust's memory safety, zero-GIL parallelism, and native execution speed."
+      }
+    },
+    {
+      "id": "rs-12-axum-wasm",
+      "stageId": "stage-4",
+      "level": "advanced",
+      "library": "Axum & WebAssembly (wasm-bindgen)",
+      "title": "Ultra-Fast Axum AI Backends & Rust -> WebAssembly (WASM) in Browsers",
+      "readTime": "8 min",
+      "pyodideSupported": false,
+      "rustPlaygroundSupported": false,
+      "hinglish": {
+        "analogy": "**WebAssembly (WASM)** se aap apna fast Rust code (jaise local vector search, 3D physics math, ya audio DSP) seedhe **Chrome/Android browser** mein React ke sath chala sakte ho—zero server bill! Aur jab backend server chahiye, **Axum** tiny RAM mein lakhon requests handle kar leta hai.",
+        "concept": "`wasm-pack` Rust code ko `.wasm` binary + TypeScript bindings mein compile karta hai, jise aap TensorVerse jaise Vite + React + Capacitor apps mein seedha `import` karke offline-first chalate ho!",
+        "proTip": "Offline-first apps (jaise local PDF tools, audio DSP, ya in-browser RAG vector search) ke liye Rust -> WASM + React sabse deadly free-stack architecture hai."
+      },
+      "english": {
+        "analogy": "Axum builds featherweight cloud AI gateways that handle massive concurrency on tiny VPS servers; WebAssembly (`wasm-bindgen`) compiles Rust straight into browser/Android engines running locally alongside React.",
+        "concept": "With `wasm-pack`, Rust functions export cleanly into Vite + TypeScript—enabling real-time local vector search, 3D geometry math, and audio/image processing at near-native speed with zero cloud latency.",
+        "proTip": "Keep the JS <-> WASM boundary coarse (pass whole arrays/structs once) rather than making millions of tiny cross-boundary calls per frame."
+      },
+      "codeExample": {
+        "filename": "12_wasm_browser_engine.rs",
+        "code": "// Compile with `wasm-pack build --target web` for Vite + React!\nuse wasm_bindgen::prelude::*;\n\n#[wasm_bindgen]\npub fn rank_top_chunk(query_vec: &[f32], doc_a: &[f32], doc_b: &[f32]) -> String {\n    let dot = |u: &[f32], v: &[f32]| -> f32 {\n        u.iter().zip(v).map(|(x, y)| x * y).sum()\n    };\n    let score_a = dot(query_vec, doc_a);\n    let score_b = dot(query_vec, doc_b);\n    if score_a >= score_b {\n        format!(\"Doc A wins (score: {:.3})\", score_a)\n    } else {\n        format!(\"Doc B wins (score: {:.3})\", score_b)\n    }\n}\n// In React/TS: import init, { rank_top_chunk } from './pkg/tensorverse_wasm';",
+        "expectedOutput": "// In Browser Console (WebAssembly):\nrank_top_chunk(new Float32Array([0.9, 0.2]), new Float32Array([0.85, 0.25]), new Float32Array([0.1, 0.9]))\n-> \"Doc A wins (score: 0.815)\"",
+        "lineByLine": [
+          "Line 4: `#[wasm_bindgen]` generates JavaScript/TypeScript bindings automatically.",
+          "Line 5: Accepts zero-copy browser `Float32Array` slices (`&[f32]`) directly.",
+          "Lines 9-15: Ranks RAG document vectors locally inside the user's browser with zero server calls."
+        ]
+      },
+      "quiz": {
+        "question": "What major advantage does compiling Rust to WebAssembly (`wasm-bindgen`) give a React/Capacitor web or Android app?",
+        "options": [
+          "It replaces CSS styling",
+          "It runs compute-heavy Rust logic (vector search, 3D physics, DSP) locally in the browser at near-native speed with zero backend server cost",
+          "It forces users to install the Rust compiler on their phone",
+          "It disables JavaScript completely"
+        ],
+        "correctIndex": 1,
+        "explanation": "WASM executes natively inside every modern browser/WebView sandbox, unlocking offline-first high-performance compute."
+      }
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "id": "paper-scaling-laws-kaplan-2020",
+  "title": "Scaling Laws for Neural Language Models (Kaplan et al.)",
+  "slug": "scaling-laws-neural-language-models",
+  "category": "LLMs & Scaling Laws",
+  "level": "beginner-to-advanced",
+  "readTime": "7 min read",
+  "model3dSlot": "/models/cloud-island.glb",
+  "scene3dComponent": "NeuralNet3D",
+  "prestige": {
+    "year": 2020,
+    "authors": "Jared Kaplan, Sam McCandlish, Tom Henighan, Tom B. Brown, Alec Radford, Dario Amodei et al.",
+    "lab": "OpenAI & Johns Hopkins University",
+    "venue": "arXiv:2001.08361 (Jan 2020)",
+    "sourceNote": "Directly converted from Kaplan et al. (2020), the foundational empirical physics paper of LLM scaling.",
+    "whyThisPaperIsLegendary": "This is the paper that convinced the AI industry to invest billions into mega-supercomputers and directly paved the road to GPT-3 and GPT-4. OpenAI discovered that AI intelligence isn't random magic—cross-entropy loss drops along razor-sharp mathematical power-law lines across 7+ orders of magnitude as you scale Model Size (N), Data (D), and Compute (C). Like the Ideal Gas Law in physics, scale mattered far more than tweaking model shape!",
+    "modernAppsPoweredByIt": [
+      "GPT-3 & GPT-4 Training Blueprint",
+      "AI Supercomputer & GPU Cluster Budgeting",
+      "Predictable Frontier Model Pre-Training",
+      "Large-Batch Distributed Training Systems"
+    ]
+  },
+  "levels": {
+    "beginner": {
+      "hinglish": {
+        "hook": "Socho aap exam ki taiyari kar rahi ho aur aapko ek magic formula mil jaye jo exact bata de ki agar aap apni dimaag ki capacity (Model Size), kitabein (Data), aur padhai ka time (Compute) double karogi toh aapke marks kitne badhenge! OpenAI ne AI ke liye bilkul wahi 'physics formula' dhoondh nikala.",
+        "problemBefore": "2020 se pehle AI training tukke (trial-and-error) jaisi lagti thi. Researchers hours laga kar sochte the ki 12 layers rakhein ya 24, heads kitne hon—kisi ko pakka nahi pata tha ki model bada karne se kya सच mein improvement ruk jayegi.",
+        "coreIdea": "Kaplan et al. ne chhote se lekar 1.5 Billion parameter tak ke dher saare Transformers train kiye aur 3 shocking baatein paayi: (1) Scale sab kuch hai—depth/width ke chhote tweaks ka asar bahut kam hota hai, (2) Loss ek smooth straight line (Power Law) mein girti rehti hai, aur (3) Bade models chhote models ke mukable kam data mein hi zyada tezi se seekh lete hain (Sample Efficient)!",
+        "realWorldUse": "Isi paper ke bharose companies ne pehle chhote models par curves check karke predict kiya ki massive GPT-3/4 models kaisa perform karenge—bina croreon rupaye andhe mein waste kiye."
+      },
+      "english": {
+        "hook": "Imagine discovering a crystal-clear law of physics—like gravity or the ideal gas law—for Artificial Intelligence: plug in how big your neural network is, how much text it reads, and how much GPU power you spend, and you can predict its accuracy before you even start training.",
+        "problemBefore": "Before 2020, building better language models felt like guesswork—researchers spent huge effort hand-tuning layer counts, head dimensions, and shapes without knowing whether scaling up would hit a brick wall.",
+        "coreIdea": "OpenAI trained Transformers across 7 orders of magnitude and proved that performance follows remarkably smooth Power Laws governed by just three macroscopic dials: non-embedding Parameters (N), Dataset tokens (D), and Compute (C). Within wide bounds, architectural shape barely mattered—and bigger models proved far more sample-efficient than small ones.",
+        "realWorldUse": "These scaling equations became the investment and engineering compass for the modern LLM boom, letting labs forecast frontier model performance from cheap small-scale experiments."
+      }
+    },
+    "intermediate": {
+      "hinglish": {
+        "architectureSummary": "WebText2 (22.9 Billion tokens, 1024 context) par decoder-only Transformers (768 se 1.5B non-embedding parameters) test kiye gaye. Ek zaroori trick: jab **embedding parameters** ko count se hataya gaya ($N approx 12 * n_{layer} * d_{model}^2$), toh saare alag-alag depth wale models ek hi clean power-law curve par aa gaye! Training compute ka golden rule nikla: $C approx 6N$ FLOPs per token.",
+        "practicalIntuition": "Kaplan et al. ka sabse famous (aur baad mein Chinchilla dwara update kiya gaya) prediction: fixed compute budget mein chhote model ko end tak train karne ke bajay, ek **bahut bada model** banao aur use convergence se kaafi pehle hi stop kar do (optimal data scaling $D propto C^{0.27}$, model size $N propto C^{0.73}$). Saath hi, Transformers poori 1024-token context mein improve karte rahe jabki LSTMs 100 tokens ke baad atak gaye."
+      },
+      "english": {
+        "architectureSummary": "Testing decoder-only Transformers from 768 to 1.5B non-embedding parameters on WebText2 (22.9B tokens, 1024 context), OpenAI uncovered clean power laws ONLY after excluding embedding matrices from parameter count (N ≈ 12 * n_layer * d_model^2). They also popularized the universal training compute rule-of-thumb: C ≈ 6N FLOPs per training token (2N forward + 4N backward).",
+        "practicalIntuition": "Two major engineering insights emerged: (1) Out-of-distribution generalization (Books, Wikipedia, Common Crawl) tracks training-distribution loss with a constant offset, meaning better pre-training loss reliably lifts transfer performance; and (2) Under their setup, compute-optimal training favored spending most extra compute on bigger models (N ∝ C^0.73) and larger batch sizes (B_crit ∝ C^0.24) while stopping early (~10% above converged loss)."
+      },
+      "architectureSteps": [
+        "1. Count only non-embedding parameters N ≈ 12 * n_layer * d_model^2 so architectures of wildly different depths/widths collapse onto one scaling curve.",
+        "2. Estimate total training compute via C ≈ 6 * N * B * S (where B = batch size in tokens, S = update steps; 1 PF-day = 8.64e19 FLOPs).",
+        "3. Scale N and D together to prevent overfitting: keep D >= 5000 * N^0.74 (an 8x bigger model needs ~5x more tokens to avoid overfitting penalty).",
+        "4. Set batch size near the Critical Batch Size B_crit(L) (~1–2M tokens for large models) to balance wall-clock parallelism against compute efficiency.",
+        "5. Extrapolate early learning curves L(N, S) and allocate fixed compute C along the compute-efficient frontier."
+      ],
+      "apiAndVectorLink": "Every LLM API tier you use today (Nano/Flash/Mini vs Pro/Opus) sits directly on these scaling curves: the `C ≈ 2N` forward-pass FLOPs formula directly determines why larger models cost more per million API tokens and have higher time-to-first-token latency.",
+      "keyBenchmarks": [
+        "Power-Law Span: Smooth scaling verified across 8 orders of magnitude in compute C_min, 6 orders in parameters N (768 to 1.5B), and 2+ orders in dataset size D (22M to 23B tokens).",
+        "Shape Independence: Varying aspect ratio (d_model / n_layer) by 40x—e.g., 6-layer wide (6, 4288) vs 48-layer deep (48, 1600)—changed loss by less than 3%.",
+        "Sample Efficiency & Early Stopping: Compute-efficient training (stopping 10% above converged loss vs 2%) used 2.7x larger models, 7.7x fewer parameter updates, and 65% less total compute for the exact same loss.",
+        "Transformer vs LSTM Context: LSTMs matched Transformers early in a sequence but plateaued after <100 tokens, whereas Transformers kept lowering per-token loss all the way to token 1024."
+      ]
+    },
+    "advanced": {
+      "equations": [
+        {
+          "name": "Individual Power-Law Scaling Equations",
+          "formula": "L(N) = (N_c / N)^0.076;  L(D) = (D_c / D)^0.095;  L(C_min) = (C_c_min / C_min)^0.050",
+          "explanation": "Empirical fits on WebText2 (N_c = 8.8e13, D_c = 5.4e13 tokens, C_c_min = 3.1e8 PF-days). Doubling parameters cuts loss by factor 2^-0.076 ≈ 0.95."
+        },
+        {
+          "name": "Joint Model-Data & Overfitting Equation",
+          "formula": "L(N, D) = [ (N_c / N)^(alpha_N / alpha_D) + (D_c / D) ]^(alpha_D),  where alpha_N / alpha_D ≈ 0.74",
+          "explanation": "Captures simultaneous capacity and data bottlenecks; fractional overfitting penalty depends solely on the universal ratio N^0.74 / D."
+        },
+        {
+          "name": "Critical Batch Size & Compute-Optimal Frontier",
+          "formula": "B_crit(L) = (2.1e8) / L^(1 / 0.21);   N_opt ∝ C_min^0.73,  B_opt ∝ C_min^0.24,  S_opt ∝ C_min^0.03,  D_opt ∝ C_min^0.27",
+          "explanation": "Derived by minimizing L(N, S) = (N_c/N)^alpha_N + (S_c/S_min)^alpha_S subject to C = 6*N*B*S; predicts massive priority on scaling N over D."
+        },
+        {
+          "name": "Transformer Compute Approximation",
+          "formula": "C_forward ≈ 2*N + 2*n_layer*n_ctx*d_model  =>  C_train ≈ 6*N FLOPs/token (when d_model >> n_ctx / 12)",
+          "explanation": "Standard multiply-accumulate accounting (2N forward + ~4N backward), ignoring sub-leading context attention terms for moderate context lengths."
+        }
+      ],
+      "tradeOffs": [
+        "Model Size vs Inference Cost: Suboptimal size analysis showed models between 0.6x and 2.2x of N_opt only cost <=20% extra training compute—letting engineers choose slightly smaller models for cheaper inference or 2.2x larger models for 45% fewer serial steps.",
+        "Training Compute vs Theoretical Limits: Extrapolating Kaplan's slow data growth (D ∝ C^0.27) against the overfitting boundary (D ∝ N^0.74) creates an eventual contradiction around N* ~ 10^12 params and D* ~ 10^12 tokens (L* ~ 1.7 nats/token)."
+      ],
+      "limitations": [
+        "No first-principles theoretical derivation yet—the scaling laws are empirical 'thermodynamics' without an underlying 'statistical mechanics' proof.",
+        "Used a fixed cosine learning-rate horizon across runs, which DeepMind's Chinchilla (2022) later proved biased Kaplan's exponents toward oversized, undertrained models (0.73/0.27 instead of 0.50/0.50).",
+        "Omitted context-dependent O(n_ctx^2) attention FLOPs (valid only when n_ctx << 12*d_model) and did not optimize regularization across tiny datasets."
+      ],
+      "researchTakeaways": [
+        "Smooth quantitative drops in cross-entropy loss can mask sudden qualitative leaps in downstream reasoning ('more is different').",
+        "Excluding vocabulary/position embeddings from N is essential to uncover clean, architecture-independent scaling laws."
+      ]
+    }
+  },
+  "glossaryTerms": [
+    {
+      "term": "Power Law",
+      "shortDefinition": "A mathematical relationship y ∝ x^-alpha that plots as a straight line on a log-log graph, enabling reliable extrapolation across orders of magnitude.",
+      "hinglishCue": "Aisa predictable rule jisse log graph par seedhi line banti hai aur future AI score guess ho jaata hai."
+    },
+    {
+      "term": "Non-Embedding Parameters (N)",
+      "shortDefinition": "Model weights inside the Transformer attention and feed-forward layers (≈ 12 * n_layer * d_model^2), excluding token lookup tables.",
+      "hinglishCue": "Word dictionary table chhod kar sirf Transformer ke asli sochne wale brain weights ki ginti."
+    },
+    {
+      "term": "PF-day (PetaFLOP-day)",
+      "shortDefinition": "A massive compute unit equal to 10^15 floating-point operations per second sustained for 24 hours (~8.64 × 10^19 total FLOPs).",
+      "hinglishCue": "Supercomputer ke poore din ki calculate karne ki shakti naapne ka bada unit."
+    },
+    {
+      "term": "Critical Batch Size (B_crit)",
+      "shortDefinition": "The sweet-spot batch size (governed by gradient noise scale) where you maximize GPU parallelism without wasting compute.",
+      "hinglishCue": "Ek step mein kitne tokens saath train karein ki speed bhi tez ho aur compute bhi barbaad na ho."
+    },
+    {
+      "term": "Sample Efficiency",
+      "shortDefinition": "How few training tokens or optimization steps a model needs to reach a target loss—surprisingly much higher for larger models.",
+      "hinglishCue": "Kam examples dekh kar jaldi seekh lene ki kshamta (bade models zyada sample-efficient hote hain)."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q-kaplan-1",
+      "question": "What crucial adjustment did Kaplan et al. make to parameter counting to reveal a clean, depth-independent scaling law?",
+      "options": [
+        "They counted only the Softmax output weights",
+        "They excluded vocabulary and positional embedding parameters, counting only non-embedding parameters N",
+        "They multiplied total parameters by the number of attention heads",
+        "They counted only 1-layer Transformers"
+      ],
+      "correctIndex": 1,
+      "explanation": "Including embedding matrices obscured the trend across depths; excluding embeddings made models of different depths collapse onto one clean power law."
+    },
+    {
+      "id": "q-kaplan-2",
+      "question": "According to Kaplan et al.'s empirical formula, roughly how many FLOPs per token are required to train a Transformer (forward + backward pass)?",
+      "options": [
+        "C ≈ 1 * N",
+        "C ≈ 2 * N",
+        "C ≈ 6 * N",
+        "C ≈ 100 * N"
+      ],
+      "correctIndex": 2,
+      "explanation": "The forward pass takes approximately 2N FLOPs per token and the backward pass takes roughly twice that (~4N), totaling C ≈ 6N FLOPs per training token."
+    },
+    {
+      "id": "q-kaplan-3",
+      "question": "In Kaplan et al. (2020), how did they recommend allocating a 10x larger compute budget for compute-optimal training?",
+      "options": [
+        "Keep model size fixed and train for 10x more epochs",
+        "Put most of the increase into model size (N ∝ C^0.73) and stop significantly short of convergence, growing data slowly (D ∝ C^0.27)",
+        "Shrink the model by half and increase dropout to 90%",
+        "Switch from Transformers back to 4-layer LSTMs"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kaplan et al. predicted N ∝ C^0.73 and D ∝ C^0.27—a conclusion that pushed labs toward huge undertrained models until DeepMind's Chinchilla paper revised it to 50/50 scaling."
+    }
+  ]
+}

@@ -1,0 +1,459 @@
+{
+  "platformName": "TensorVerse",
+  "tagline": "Basic-to-Advanced Visual AI, 3D Systems & Landmark Research Hub",
+  "tracks": [
+    {
+      "id": "track-1",
+      "number": 1,
+      "slug": "ai-basics-and-uses",
+      "title": "AI Basics & Real-World Uses",
+      "shortTitle": "Basics & Uses",
+      "accentColor": "cyan",
+      "levelRange": "Beginner",
+      "description": "Zero-jargon intuition of how AI learns from data, how numbers represent images and words, and how everyday apps use AI under the hood.",
+      "model3dSlot": "/models/ai-brain.glb",
+      "lessons": [
+        {
+          "id": "t1-l1",
+          "title": "AI vs Machine Learning vs Deep Learning",
+          "readTime": "4 min",
+          "level": "beginner",
+          "interactiveWidget": "NeuralNet3D",
+          "hinglishSummary": "Rule-based coding aur data se seekhne wale AI mein asli fark—ek simple Russian-doll analogy ke sath.",
+          "englishSummary": "The clear difference between hand-coded software, traditional ML, and multi-layer Deep Learning."
+        },
+        {
+          "id": "t1-l2",
+          "title": "How Computers See Text & Images as Numbers (Vectors & Tensors)",
+          "readTime": "5 min",
+          "level": "beginner",
+          "interactiveWidget": "VectorSpace3D",
+          "hinglishSummary": "Computer shabd aur photo nahi, sirf numbers samajhta hai—dekho pixels aur words 3D vectors kaise bante hain.",
+          "englishSummary": "Explore how pixels, tokens, and meanings become multi-dimensional vectors and tensors."
+        },
+        {
+          "id": "t1-l3",
+          "title": "AI Around You: YouTube, Maps, Vision & Farming",
+          "readTime": "4 min",
+          "level": "beginner",
+          "interactiveWidget": null,
+          "hinglishSummary": "Recommendations, traffic prediction, medical X-rays aur smart agriculture mein AI ka practical role.",
+          "englishSummary": "Real-world AI systems powering feeds, navigation, healthcare imaging, and precision agriculture."
+        }
+      ]
+    },
+    {
+      "id": "track-2",
+      "number": 2,
+      "slug": "apis-tokens-and-prompts",
+      "title": "APIs, Tokens & Prompts",
+      "shortTitle": "APIs & AI Tech",
+      "accentColor": "indigo",
+      "levelRange": "Beginner to Intermediate",
+      "description": "Master the core developer toolkit: how APIs bridge your app to cloud AI brains, how tokens and context windows work, and how JSON powers every request.",
+      "model3dSlot": "/models/waiter-robot.glb",
+      "lessons": [
+        {
+          "id": "t2-l1",
+          "title": "What is an API? (The Restaurant Waiter Analogy)",
+          "readTime": "5 min",
+          "level": "beginner",
+          "interactiveWidget": "ApiSimulator",
+          "hinglishSummary": "Aapka App = Customer, AI Server = Kitchen, aur API = Waiter jo JSON order le kar jawab laata hai.",
+          "englishSummary": "Understand HTTP endpoints, JSON payloads, and status codes with a live Request-to-Response simulator."
+        },
+        {
+          "id": "t2-l2",
+          "title": "API Keys, Rate Limits, Tokens & Context Windows",
+          "readTime": "5 min",
+          "level": "intermediate",
+          "interactiveWidget": "ApiSimulator",
+          "hinglishSummary": "API key ko secret kyun rakhte hain, AI words ko Lego tokens mein kaise todta hai, aur billing kaise hoti hai.",
+          "englishSummary": "Learn API key security, tokenization mechanics, context memory limits, and latency vs cost trade-offs."
+        },
+        {
+          "id": "t2-l3",
+          "title": "System Prompts, Temperature & Structured JSON Outputs",
+          "readTime": "6 min",
+          "level": "intermediate",
+          "interactiveWidget": "ApiSimulator",
+          "hinglishSummary": "AI ko ek reliable app feature banane ke liye system instructions aur strict JSON schemas kaise design karein.",
+          "englishSummary": "Control model behavior with system prompts, sampling temperature, and deterministic JSON responses."
+        }
+      ]
+    },
+    {
+      "id": "track-3",
+      "number": 3,
+      "slug": "build-web-and-android-ai-apps",
+      "title": "Build Web & Android AI Apps",
+      "shortTitle": "Web & Android Apps",
+      "accentColor": "orange",
+      "levelRange": "Intermediate",
+      "description": "Go from concepts to shipping real products: full-stack AI app architecture, secure backend proxies, streaming UIs, and Web-to-Android APK packaging.",
+      "model3dSlot": "/models/cloud-island.glb",
+      "lessons": [
+        {
+          "id": "t3-l1",
+          "title": "Anatomy of a Real AI Web App (Frontend -> Proxy -> LLM)",
+          "readTime": "6 min",
+          "level": "intermediate",
+          "interactiveWidget": "ApiSimulator",
+          "hinglishSummary": "React frontend se direct API key kyun nahi bhejte? Serverless proxy aur streaming response architecture samjho.",
+          "englishSummary": "Why production apps place a lightweight backend proxy between the React UI and external AI APIs."
+        },
+        {
+          "id": "t3-l2",
+          "title": "Shipping AI on Android: Capacitor Web-to-APK vs Native Kotlin",
+          "readTime": "6 min",
+          "level": "intermediate",
+          "interactiveWidget": null,
+          "hinglishSummary": "Ek hi React codebase se Vercel website aur signed Android APK kaise banta hai, aur kab native Kotlin chahiye.",
+          "englishSummary": "Compare wrapping responsive web apps via Capacitor against native Kotlin + Jetpack Compose pipelines."
+        },
+        {
+          "id": "t3-l3",
+          "title": "Cloud AI vs Local On-Device AI (Hybrid Architecture)",
+          "readTime": "5 min",
+          "level": "advanced",
+          "interactiveWidget": null,
+          "hinglishSummary": "Zero-cost offline models (quantized SLMs / on-device ML) ko cloud LLMs ke sath smartly combine karna.",
+          "englishSummary": "Design offline-first hybrid apps that run lightweight inference locally and escalate complex tasks to cloud APIs."
+        }
+      ]
+    },
+    {
+      "id": "track-4",
+      "number": 4,
+      "slug": "ai-agents-rag-and-rl",
+      "title": "AI Agents, RAG & Reinforcement Learning",
+      "shortTitle": "Agents, RAG & RL",
+      "accentColor": "purple",
+      "levelRange": "Intermediate to Advanced",
+      "description": "Dive into modern intelligence systems: semantic vector search with RAG, tool-calling autonomous AI Agents, and trial-and-error Reinforcement Learning.",
+      "model3dSlot": "/models/agent-drone.glb",
+      "lessons": [
+        {
+          "id": "t4-l1",
+          "title": "Embeddings, Vector Databases & Cosine Similarity",
+          "readTime": "6 min",
+          "level": "intermediate",
+          "interactiveWidget": "VectorSpace3D",
+          "linkedPaperSlug": "hindi-wsd-word-embeddings",
+          "hinglishSummary": "Meaning ko 3D space mein map karna aur Cosine Similarity se exact matching knowledge dhoondhna.",
+          "englishSummary": "Visualize how semantic embeddings cluster related concepts and power ultra-fast vector search."
+        },
+        {
+          "id": "t4-l2",
+          "title": "RAG Pipeline: Giving AI Your Own Books & Live Data",
+          "readTime": "7 min",
+          "level": "intermediate",
+          "interactiveWidget": "RagSimulator",
+          "hinglishSummary": "Chunking -> Embedding -> Vector Retrieval -> Grounded Answer: AI ko hallucinations se bachane ka asli tarika.",
+          "englishSummary": "Step through Retrieval-Augmented Generation interactively from user query to grounded LLM synthesis."
+        },
+        {
+          "id": "t4-l3",
+          "title": "Autonomous AI Agents & The ReAct Loop (Thought -> Tool -> Action)",
+          "readTime": "7 min",
+          "level": "advanced",
+          "interactiveWidget": "AgentLoopSimulator",
+          "hinglishSummary": "Chatbot sirf bolta hai, Agent kaam karta hai—calculator, web search aur APIs call karne ka reasoning loop.",
+          "englishSummary": "See how agentic workflows combine planning, function calling, memory, and tool observation loops."
+        },
+        {
+          "id": "t4-l4",
+          "title": "Reinforcement Learning: Rewards, Penalties & RLHF",
+          "readTime": "7 min",
+          "level": "advanced",
+          "interactiveWidget": "RlGridSimulator",
+          "hinglishSummary": "Game khelkar seekhne wala AI—kaisa reward (+10) aur penalty (-5) agent ko smart policy sikhata hai.",
+          "englishSummary": "Train a live 5x5 grid agent using exploration vs exploitation and connect it to how LLMs learn via RLHF."
+        }
+      ]
+    },
+    {
+      "id": "track-5",
+      "number": 5,
+      "slug": "3d-animation-backend-architecture",
+      "title": "3D Animation Backend Architecture",
+      "shortTitle": "3D Backend",
+      "accentColor": "emerald",
+      "levelRange": "Intermediate to Advanced",
+      "description": "Peek behind interactive 3D web labs and movie render farms: WebGL/Three.js clients, Blender .glb asset pipelines, GPU job queues, and cloud-edge collaborative rendering.",
+      "model3dSlot": "/models/cloud-island.glb",
+      "lessons": [
+        {
+          "id": "t5-l1",
+          "title": "From Blender Mesh to Browser 60 FPS (.glb + Draco + Three.js)",
+          "readTime": "6 min",
+          "level": "intermediate",
+          "interactiveWidget": "RenderPipeline3D",
+          "hinglishSummary": "3D models ko chhote Draco-compressed .glb mein badalkar mobile aur web browser par bina lag kaise chalayein.",
+          "englishSummary": "Understand geometry compression, scene graphs, shaders, and GPU draw calls in real-time WebGL."
+        },
+        {
+          "id": "t5-l2",
+          "title": "Cloud Render Farms & Microservices GPU Job Dispatchers",
+          "readTime": "7 min",
+          "level": "advanced",
+          "interactiveWidget": "RenderPipeline3D",
+          "hinglishSummary": "Heavy 3D animations ko chunks mein tod kar multiple cloud GPU servers par parallel render karne ka backend system.",
+          "englishSummary": "Explore 3-layer render backends: upload gateways, job queues, WebSocket telemetry, and distributed GPU workers."
+        },
+        {
+          "id": "t5-l3",
+          "title": "Hybrid Cloud-Web Collaborative Rendering & LOD Scaling",
+          "readTime": "7 min",
+          "level": "advanced",
+          "interactiveWidget": "RenderPipeline3D",
+          "hinglishSummary": "Heavy lighting cloud par aur smooth interaction user ke phone par—scalable real-time 3D architecture.",
+          "englishSummary": "How octree buffers, multi-resolution meshes (LOD), and edge-cloud streaming maintain smooth frame rates."
+        }
+      ]
+    },
+    {
+      "id": "track-6",
+      "number": 6,
+      "slug": "landmark-research-papers",
+      "title": "Landmark Research Papers (Story + Technical Mode)",
+      "shortTitle": "Research Papers",
+      "accentColor": "amber",
+      "levelRange": "Beginner to Advanced",
+      "description": "Read the exact legendary research papers that invented modern AI—each decoded into Class-9 Story Mode, Engineering Architecture Mode, and PhD Math Mode.",
+      "model3dSlot": "/models/ai-brain.glb",
+      "lessons": [
+        {
+          "id": "t6-p1",
+          "title": "Attention Is All You Need (Transformer, 2017)",
+          "readTime": "7 min",
+          "level": "beginner-to-advanced",
+          "interactiveWidget": "AttentionBeams3D",
+          "linkedPaperSlug": "attention-is-all-you-need",
+          "hinglishSummary": "Wo legendary paper jisne RNN ko hatakar Self-Attention laya aur ChatGPT/Gemini ki neev rakhi.",
+          "englishSummary": "How replacing recurrence with Self-Attention enabled parallel training and launched modern LLMs."
+        },
+        {
+          "id": "t6-p2",
+          "title": "AlexNet: ImageNet Classification with Deep CNNs (2012)",
+          "readTime": "6 min",
+          "level": "beginner-to-advanced",
+          "interactiveWidget": "NeuralNet3D",
+          "linkedPaperSlug": "alexnet-imagenet-cnn",
+          "hinglishSummary": "Deep Learning ka Big Bang: 2 GPUs, ReLU aur Dropout ne computer vision ko hamesha ke liye badal diya.",
+          "englishSummary": "The 2012 ImageNet breakthrough that proved GPUs + deep CNNs crush hand-engineered vision algorithms."
+        },
+        {
+          "id": "t6-p3",
+          "title": "Distributed Word Embeddings & Hindi WSD (Word2Vec / FastText)",
+          "readTime": "6 min",
+          "level": "beginner-to-advanced",
+          "interactiveWidget": "VectorSpace3D",
+          "linkedPaperSlug": "hindi-wsd-word-embeddings",
+          "hinglishSummary": "Shabdon ko vector space mein map karke Hindi ke double-meaning words ('आम', 'उत्तर') ko bina dictionary suljhana.",
+          "englishSummary": "Using unsupervised Word2Vec clusters and Cosine Similarity to solve ambiguous word meanings in Hindi."
+        }
+      ]
+    },
+    {
+      "id": "track-7",
+      "number": 7,
+      "slug": "python-and-ai-libraries",
+      "title": "Python & AI Libraries (Basic to Advanced)",
+      "shortTitle": "Python & AI Stack",
+      "accentColor": "cyan",
+      "levelRange": "Beginner to Advanced",
+      "description": "Master Python from your first variable to OOP, Async, NumPy vectors, Pandas pipelines, Matplotlib plots, PyTorch neural nets, and FastAPI RAG backends.",
+      "model3dSlot": "/models/ai-brain.glb",
+      "languageDataFile": "python-mastery",
+      "lessons": [
+        {
+          "id": "t7-s1",
+          "title": "Stage 1: Python Core (Variables, Loops, Dicts & Functions)",
+          "readTime": "20 min",
+          "level": "beginner",
+          "interactiveWidget": "PythonPlayground",
+          "hinglishSummary": "Zero se shuruat: variables, list comprehensions, JSON-style dictionaries aur reusable functions.",
+          "englishSummary": "Core Python fundamentals: data types, comprehensions, hash-map dictionaries, and modular functions."
+        },
+        {
+          "id": "t7-s2",
+          "title": "Stage 2: Engineering Python (OOP, JSON APIs, Generators & Async)",
+          "readTime": "20 min",
+          "level": "intermediate",
+          "interactiveWidget": "PythonPlayground",
+          "hinglishSummary": "Classes/Dataclasses, safe API calling, decorators, token streaming generators aur asyncio.",
+          "englishSummary": "Software engineering Python: dataclasses, safe JSON/API pipelines, decorators, and lazy generators."
+        },
+        {
+          "id": "t7-s3",
+          "title": "Stage 3: Data & Math Stack (NumPy, Pandas & Matplotlib)",
+          "readTime": "20 min",
+          "level": "intermediate",
+          "interactiveWidget": "PythonPlayground",
+          "hinglishSummary": "NumPy vectorized cosine similarity, Pandas data cleaning aur research-grade Matplotlib loss curves.",
+          "englishSummary": "Vectorized NumPy linear algebra, Pandas DataFrame analytics, and Matplotlib experiment visualization."
+        },
+        {
+          "id": "t7-s4",
+          "title": "Stage 4: AI & Backend Stack (Scikit-Learn, PyTorch & FastAPI RAG)",
+          "readTime": "16 min",
+          "level": "advanced",
+          "interactiveWidget": "PythonPlayground",
+          "hinglishSummary": "PyTorch ResidualBlock + Autograd loop, Scikit-Learn pipelines aur FastAPI + Pydantic AI servers.",
+          "englishSummary": "Deep learning with PyTorch Autograd, Scikit-Learn pipelines, and production FastAPI RAG backends."
+        }
+      ]
+    },
+    {
+      "id": "track-8",
+      "number": 8,
+      "slug": "rust-for-ai-and-systems",
+      "title": "Rust for High-Performance AI & Systems (Basic to Advanced)",
+      "shortTitle": "Rust & AI Systems",
+      "accentColor": "orange",
+      "levelRange": "Beginner to Advanced",
+      "description": "Master Rust from immutability and the Borrow Checker to fearless multi-threading, Serde/Tokio async APIs, PyO3 Python acceleration, and WebAssembly.",
+      "model3dSlot": "/models/agent-drone.glb",
+      "languageDataFile": "rust-mastery",
+      "lessons": [
+        {
+          "id": "t8-s1",
+          "title": "Stage 1: Rust Core, Ownership & The Borrow Checker",
+          "readTime": "25 min",
+          "level": "beginner",
+          "interactiveWidget": "RustOwnershipSim",
+          "hinglishSummary": "Immutable variables, Stack vs Heap Ownership, Move semantics aur Borrowing (&T / &mut T) ka visual intuition.",
+          "englishSummary": "Rust fundamentals: immutability, expressions, Heap ownership moves, borrowing rules, and zero-copy slices."
+        },
+        {
+          "id": "t8-s2",
+          "title": "Stage 2: Type Safety (Enums, Option/Result, Traits & Lifetimes)",
+          "readTime": "29 min",
+          "level": "intermediate",
+          "interactiveWidget": "RustOwnershipSim",
+          "hinglishSummary": "Null crashes ko hamesha ke liye khatam karna (Option/Result + ?), zero-cost iterators, traits aur lifetimes.",
+          "englishSummary": "Algebraic enums, exhaustive match, safe error propagation, zero-cost iterators, generics, traits, and lifetimes."
+        },
+        {
+          "id": "t8-s3",
+          "title": "Stage 3: Fearless Concurrency, Serde JSON & Tokio Async",
+          "readTime": "16 min",
+          "level": "advanced",
+          "interactiveWidget": "RustPlayground",
+          "hinglishSummary": "Arc + Mutex se safe multi-threading, compile-time Serde JSON parsing aur Tokio async networking.",
+          "englishSummary": "Smart pointers (Box/Arc/Mutex), race-free OS threads, Serde serialization, and Tokio async runtimes."
+        },
+        {
+          "id": "t8-s4",
+          "title": "Stage 4: Rust in AI (PyO3, Candle, Axum & WebAssembly)",
+          "readTime": "16 min",
+          "level": "advanced",
+          "interactiveWidget": "RustPlayground",
+          "hinglishSummary": "PyO3 se Python AI ko 50x fast banana, Hugging Face Candle inference aur Rust -> WASM browser engines.",
+          "englishSummary": "Supercharging Python with PyO3, native Rust AI with Candle, Axum APIs, and WebAssembly in Vite/React."
+        }
+      ]
+    },
+    {
+      "id": "track-9",
+      "number": 9,
+      "slug": "sql-and-vector-databases",
+      "title": "SQL & AI Vector Databases (Basic to Advanced)",
+      "shortTitle": "SQL & Vector DB",
+      "accentColor": "emerald",
+      "levelRange": "Beginner to Advanced",
+      "description": "Master SQL from SELECT, Joins, CTEs, and Window Functions to B-Tree indexes, ACID transactions, Supabase RLS, and pgvector RAG search.",
+      "model3dSlot": "/models/cloud-island.glb",
+      "languageDataFile": "sql-mastery",
+      "lessons": [
+        {
+          "id": "t9-s1",
+          "title": "Stage 1: SQL Core (SELECT, NULL Trap, GROUP BY & Constraints)",
+          "readTime": "19 min",
+          "level": "beginner",
+          "interactiveWidget": "SqlPlayground",
+          "hinglishSummary": "Declarative SQL, NULL ka 3-valued trap, GROUP BY vs HAVING execution order aur atomic UPSERT.",
+          "englishSummary": "Core SQL querying, NULL safety, logical execution order, aggregations, and schema constraints."
+        },
+        {
+          "id": "t9-s2",
+          "title": "Stage 2: Relational Power (Joins, CTEs, EXISTS & Window Functions)",
+          "readTime": "22 min",
+          "level": "intermediate",
+          "interactiveWidget": "SqlPlayground",
+          "hinglishSummary": "LEFT JOIN filter trap, clean CTE pipelines, NOT EXISTS vs NOT IN aur RANK/LAG Window Functions.",
+          "englishSummary": "Multi-table joins, anti-joins, readable CTE pipelines, and analytical Window Functions."
+        },
+        {
+          "id": "t9-s3",
+          "title": "Stage 3: Internals (3NF, B-Tree Indexes, EXPLAIN & ACID)",
+          "readTime": "30 min",
+          "level": "advanced",
+          "interactiveWidget": "SqlPlayground",
+          "hinglishSummary": "1NF-3NF design, composite index leftmost-prefix rule, SARGable tuning, keyset pagination aur ACID locks.",
+          "englishSummary": "Schema normalization, B-Tree composite indexes, EXPLAIN ANALYZE query tuning, and ACID transactions."
+        },
+        {
+          "id": "t9-s4",
+          "title": "Stage 4: AI Stack (PostgreSQL JSONB, Supabase RLS & pgvector RAG)",
+          "readTime": "16 min",
+          "level": "advanced",
+          "interactiveWidget": "SqlPlayground",
+          "hinglishSummary": "JSONB + GIN indexes, Supabase Row-Level Security aur pgvector Cosine Distance (<=>) + HNSW RAG search.",
+          "englishSummary": "Modern Postgres with JSONB/GIN, Row-Level Security, and pgvector HNSW semantic RAG search."
+        }
+      ]
+    },
+    {
+      "id": "track-10",
+      "number": 10,
+      "slug": "pytorch-deep-learning-mastery",
+      "title": "PyTorch Deep Learning Mastery (Basic to Advanced)",
+      "shortTitle": "PyTorch Mastery",
+      "accentColor": "orange",
+      "levelRange": "Beginner to Advanced",
+      "description": "Master PyTorch from GPU Tensors, Broadcasting, and Autograd to ResNet Skip Blocks, Multi-Head Attention from scratch, Mixed Precision AMP, LoRA, and ONNX.",
+      "model3dSlot": "/models/ai-brain.glb",
+      "languageDataFile": "pytorch-mastery",
+      "lessons": [
+        {
+          "id": "t10-s1",
+          "title": "Stage 1: GPU Tensors, Shapes, Broadcasting & view() vs reshape()",
+          "readTime": "13 min",
+          "level": "beginner",
+          "interactiveWidget": "NeuralNet3D",
+          "hinglishSummary": "CPU vs CUDA tensors, shape mismatch fixes, permute() aur right-aligned broadcasting.",
+          "englishSummary": "Device-agnostic GPU tensors, memory layouts, axis permutations, and broadcasting rules."
+        },
+        {
+          "id": "t10-s2",
+          "title": "Stage 2: Autograd, nn.Module, CrossEntropy & Universal Training Loop",
+          "readTime": "29 min",
+          "level": "intermediate",
+          "interactiveWidget": "NeuralNet3D",
+          "hinglishSummary": "Dynamic computation graphs, backward(), AdamW, model.eval() + no_grad() aur state_dict checkpointing.",
+          "englishSummary": "Reverse-mode Autograd, modular nn.Module design, raw logits CrossEntropy, and the 5-step training loop."
+        },
+        {
+          "id": "t10-s3",
+          "title": "Stage 3: DataLoader Pipelines, Conv2d & ResNet Skip Blocks",
+          "readTime": "15 min",
+          "level": "advanced",
+          "interactiveWidget": "NeuralNet3D",
+          "hinglishSummary": "Custom Dataset/DataLoader batching, NCHW Conv2d, BatchNorm aur ResNet skip connections.",
+          "englishSummary": "Parallel DataLoader pipelines, spatial Conv2d layers, and residual skip-connection blocks."
+        },
+        {
+          "id": "t10-s4",
+          "title": "Stage 4: Attention from Scratch, AMP (bf16), LoRA & ONNX Export",
+          "readTime": "30 min",
+          "level": "advanced",
+          "interactiveWidget": "AttentionBeams3D",
+          "hinglishSummary": "Causal Multi-Head Attention, Mixed Precision + Gradient Accumulation, LoRA adapters aur INT8/ONNX deploy.",
+          "englishSummary": "Building causal self-attention, mixed-precision AMP, LoRA fine-tuning, and INT8/ONNX deployment."
+        }
+      ]
+    }
+  ]
+}

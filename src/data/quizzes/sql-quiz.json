@@ -1,0 +1,909 @@
+{
+  "id": "quiz-sql-bank",
+  "topic": "SQL",
+  "slug": "sql-quiz",
+  "title": "SQL & Vector Databases Quiz Bank (Basic to Advanced)",
+  "totalQuestions": 50,
+  "questions": [
+    {
+      "id": "quiz-sql-bank-001",
+      "topic": "SQL",
+      "subtopic": "NULL",
+      "difficulty": "basic",
+      "type": "bug-hunt",
+      "question": "What does WHERE license = NULL match in SQL?",
+      "codeSnippet": "SELECT * FROM models WHERE license = NULL;",
+      "options": [
+        "All rows where license is NULL",
+        "Zero rows — NULL = NULL evaluates to UNKNOWN; use IS NULL",
+        "All non-NULL rows",
+        "Syntax error"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "NULL ke saath = kabhi TRUE nahi deta.",
+      "explanation": "Three-valued logic evaluates any = NULL comparison to UNKNOWN; always use IS NULL."
+    },
+    {
+      "id": "quiz-sql-bank-002",
+      "topic": "SQL",
+      "subtopic": "NULL",
+      "difficulty": "basic",
+      "type": "code-output",
+      "question": "What does COALESCE(NULL, NULL, 'Open', 'Closed') return?",
+      "codeSnippet": "SELECT COALESCE(NULL, NULL, 'Open', 'Closed');",
+      "options": [
+        "NULL",
+        "'Open'",
+        "'Closed'",
+        "Error"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "COALESCE pehli non-NULL value return karta hai.",
+      "explanation": "Scans left to right and returns the first non-NULL argument."
+    },
+    {
+      "id": "quiz-sql-bank-003",
+      "topic": "SQL",
+      "subtopic": "Sorting",
+      "difficulty": "basic",
+      "type": "code-output",
+      "question": "If ORDER BY score DESC, name ASC runs on ties (90,'Zoe') and (90,'Aarav'), who comes first?",
+      "codeSnippet": "SELECT name FROM students ORDER BY score DESC, name ASC;",
+      "options": [
+        "Zoe",
+        "Aarav",
+        "Random",
+        "Error"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Tie hone par second column (name ASC) decide karta hai.",
+      "explanation": "Secondary sort orders tied scores alphabetically ascending ('Aarav' first)."
+    },
+    {
+      "id": "quiz-sql-bank-004",
+      "topic": "SQL",
+      "subtopic": "Wildcards",
+      "difficulty": "basic",
+      "type": "code-output",
+      "question": "In LIKE 'A_B%', what does the underscore _ match?",
+      "codeSnippet": "WHERE code LIKE 'A_B%'",
+      "options": [
+        "Zero or more chars",
+        "Exactly one single character",
+        "Only digits",
+        "Only spaces"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "_ exact 1 character aur % 0-ya-zyada characters match karta hai.",
+      "explanation": "_ is a single-character wildcard; % matches any sequence of 0+ characters."
+    },
+    {
+      "id": "quiz-sql-bank-005",
+      "topic": "SQL",
+      "subtopic": "Distinct",
+      "difficulty": "basic",
+      "type": "code-output",
+      "question": "What does SELECT COUNT(DISTINCT category) FROM papers; return?",
+      "codeSnippet": "SELECT COUNT(DISTINCT category) FROM papers;",
+      "options": [
+        "Total rows",
+        "Number of unique non-NULL categories",
+        "List of categories",
+        "Includes NULL as a category"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Unique non-NULL values ki ginti deta hai.",
+      "explanation": "COUNT(DISTINCT col) ignores NULLs and counts unique values."
+    },
+    {
+      "id": "quiz-sql-bank-006",
+      "topic": "SQL",
+      "subtopic": "Count",
+      "difficulty": "basic",
+      "type": "bug-hunt",
+      "question": "How does COUNT(*) differ from COUNT(email)?",
+      "codeSnippet": "SELECT COUNT(*), COUNT(email) FROM users;",
+      "options": [
+        "No difference",
+        "COUNT(*) counts all rows including NULL emails; COUNT(email) skips NULLs",
+        "COUNT(*) is slower only",
+        "COUNT(email) counts distinct only"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "COUNT(col) NULL rows ko ignore kar deta hai.",
+      "explanation": "Always pick COUNT(*) for row counts and COUNT(col) for populated values."
+    },
+    {
+      "id": "quiz-sql-bank-007",
+      "topic": "SQL",
+      "subtopic": "ExecutionOrder",
+      "difficulty": "basic",
+      "type": "architecture",
+      "question": "What is SQL's true logical execution order?",
+      "codeSnippet": "SELECT ... FROM ... WHERE ... GROUP BY ... HAVING ... ORDER BY ... LIMIT ...",
+      "options": [
+        "SELECT -> FROM -> WHERE",
+        "FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY -> LIMIT",
+        "WHERE -> SELECT -> FROM",
+        "ORDER BY -> GROUP BY -> WHERE"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "SELECT lagbhag end mein execute hota hai, FROM aur WHERE pehle.",
+      "explanation": "Explains why WHERE cannot see aggregates or SELECT aliases."
+    },
+    {
+      "id": "quiz-sql-bank-008",
+      "topic": "SQL",
+      "subtopic": "Having",
+      "difficulty": "basic",
+      "type": "bug-hunt",
+      "question": "Why does WHERE COUNT(*) > 5 fail?",
+      "codeSnippet": "SELECT category FROM papers WHERE COUNT(*) > 5 GROUP BY category;",
+      "options": [
+        "COUNT needs a column",
+        "WHERE runs before GROUP BY; group-level filters belong in HAVING",
+        "Missing ORDER BY",
+        "GROUP BY forbids COUNT"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Group banne ke baad filter HAVING se hota hai.",
+      "explanation": "Aggregates are only valid after grouping inside HAVING or SELECT."
+    },
+    {
+      "id": "quiz-sql-bank-009",
+      "topic": "SQL",
+      "subtopic": "Between",
+      "difficulty": "basic",
+      "type": "code-output",
+      "question": "Is BETWEEN 10 AND 20 inclusive of 10 and 20?",
+      "codeSnippet": "WHERE age BETWEEN 10 AND 20",
+      "options": [
+        "Exclusive on both ends",
+        "Inclusive on both ends (age >= 10 AND age <= 20)",
+        "Inclusive 10, exclusive 20",
+        "Exclusive 10, inclusive 20"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "BETWEEN dono boundary values ko include karta hai.",
+      "explanation": "Equivalent to col >= 10 AND col <= 20."
+    },
+    {
+      "id": "quiz-sql-bank-010",
+      "topic": "SQL",
+      "subtopic": "Constraints",
+      "difficulty": "basic",
+      "type": "architecture",
+      "question": "What does a FOREIGN KEY constraint enforce?",
+      "codeSnippet": "lab_id INT REFERENCES labs(lab_id)",
+      "options": [
+        "Fast full-text search",
+        "Referential integrity: every non-NULL lab_id must exist in labs",
+        "Automatic encryption",
+        "Row sorting"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Parent table mein valid ID hona mandatory karta hai.",
+      "explanation": "Blocks orphan references and invalid IDs at the database layer."
+    },
+    {
+      "id": "quiz-sql-bank-011",
+      "topic": "SQL",
+      "subtopic": "DML",
+      "difficulty": "basic",
+      "type": "bug-hunt",
+      "question": "What happens if you run DELETE FROM sessions; without a WHERE clause?",
+      "codeSnippet": "DELETE FROM sessions;",
+      "options": [
+        "Deletes only the first row",
+        "Deletes EVERY row in sessions",
+        "Syntax error",
+        "Deletes only NULL rows"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "WHERE bhoolne par poora table khali ho jaata hai.",
+      "explanation": "Always preview destructive DELETE/UPDATE predicates with SELECT first."
+    },
+    {
+      "id": "quiz-sql-bank-012",
+      "topic": "SQL",
+      "subtopic": "Keys",
+      "difficulty": "basic",
+      "type": "architecture",
+      "question": "How does PRIMARY KEY differ from UNIQUE in standard SQL?",
+      "codeSnippet": "id INT PRIMARY KEY, email TEXT UNIQUE",
+      "options": [
+        "PRIMARY KEY implies NOT NULL and only one per table; UNIQUE allows multiple constraints (and NULLs in Postgres/SQLite)",
+        "Identical",
+        "UNIQUE cannot be indexed",
+        "PRIMARY KEY allows NULL"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "Har table mein 1 PK (never NULL) aur multiple UNIQUE constraints ho sakte hain.",
+      "explanation": "Primary key uniquely identifies every row without NULLs."
+    },
+    {
+      "id": "quiz-sql-bank-013",
+      "topic": "SQL",
+      "subtopic": "Upsert",
+      "difficulty": "basic",
+      "type": "architecture",
+      "question": "What does INSERT ... ON CONFLICT(id) DO UPDATE accomplish?",
+      "codeSnippet": "INSERT INTO users VALUES (1, 50) ON CONFLICT(id) DO UPDATE SET xp = users.xp + excluded.xp;",
+      "options": [
+        "Drops the table",
+        "Atomically inserts a new row or updates the existing conflicting row",
+        "Silently creates duplicates",
+        "Disables primary keys"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Insert ya update ek hi atomic statement mein.",
+      "explanation": "Eliminates race-prone SELECT-then-INSERT application logic."
+    },
+    {
+      "id": "quiz-sql-bank-014",
+      "topic": "SQL",
+      "subtopic": "Union",
+      "difficulty": "basic",
+      "type": "code-output",
+      "question": "How does UNION differ from UNION ALL?",
+      "codeSnippet": "SELECT id FROM a UNION ALL SELECT id FROM b;",
+      "options": [
+        "UNION removes duplicates (extra sort/hash); UNION ALL keeps all rows faster",
+        "UNION ALL sorts descending",
+        "UNION only merges 2 rows",
+        "No difference"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "Duplicates hatana zaroori na ho toh UNION ALL fast hota hai.",
+      "explanation": "UNION performs deduplication whereas UNION ALL concatenates directly."
+    },
+    {
+      "id": "quiz-sql-bank-015",
+      "topic": "SQL",
+      "subtopic": "NullSort",
+      "difficulty": "basic",
+      "type": "architecture",
+      "question": "In PostgreSQL, how do you force NULL values to appear last when sorting DESC?",
+      "codeSnippet": "ORDER BY score DESC NULLS LAST",
+      "options": [
+        "Default DESC already puts NULLs last",
+        "Specify NULLS LAST explicitly (Postgres defaults DESC to NULLS FIRST)",
+        "Use WHERE score IS NULL",
+        "Use GROUP BY"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "PostgreSQL mein DESC by default NULLs ko top par dikha deta hai.",
+      "explanation": "Always add NULLS LAST on nullable metric leaderboards in Postgres."
+    },
+    {
+      "id": "quiz-sql-bank-016",
+      "topic": "SQL",
+      "subtopic": "Joins",
+      "difficulty": "medium",
+      "type": "bug-hunt",
+      "question": "What happens if you put AND right.score >= 80 in WHERE instead of ON for a LEFT JOIN?",
+      "codeSnippet": "SELECT s.name, q.score FROM students s LEFT JOIN quiz q ON s.id = q.sid WHERE q.score >= 80;",
+      "options": [
+        "Preserves unmatched students",
+        "Discards NULL rows and silently turns the LEFT JOIN into an INNER JOIN",
+        "Sets score to 80",
+        "Throws FK error"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "WHERE join ke baad chalta hai aur saare NULL rows uda deta hai.",
+      "explanation": "Filter right-table rows inside the ON clause to keep unmatched left rows."
+    },
+    {
+      "id": "quiz-sql-bank-017",
+      "topic": "SQL",
+      "subtopic": "AntiJoin",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "Which pattern cleanly finds users who have NEVER taken a quiz?",
+      "codeSnippet": "SELECT u.id FROM users u LEFT JOIN quizzes q ON u.id = q.user_id WHERE q.user_id IS NULL;",
+      "options": [
+        "INNER JOIN",
+        "LEFT JOIN ... WHERE right.key IS NULL (or NOT EXISTS)",
+        "CROSS JOIN",
+        "FULL JOIN"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Anti-join unmatched left rows pakadta hai.",
+      "explanation": "LEFT JOIN + IS NULL or NOT EXISTS reliably returns unmatched records."
+    },
+    {
+      "id": "quiz-sql-bank-018",
+      "topic": "SQL",
+      "subtopic": "Subqueries",
+      "difficulty": "medium",
+      "type": "bug-hunt",
+      "question": "Why is NOT IN (SELECT user_id FROM banned) dangerous when banned.user_id is nullable?",
+      "codeSnippet": "WHERE id NOT IN (SELECT user_id FROM banned)",
+      "options": [
+        "Slow only",
+        "If even one NULL appears in the subquery, NOT IN returns ZERO rows",
+        "Deletes NULLs",
+        "Returns banned users"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "x != NULL UNKNOWN deta hai, jisse poora AND fail ho jaata hai.",
+      "explanation": "Use NOT EXISTS instead, which is completely NULL-safe."
+    },
+    {
+      "id": "quiz-sql-bank-019",
+      "topic": "SQL",
+      "subtopic": "CTEs",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "Why wrap Window Functions inside a CTE before filtering by rank = 1?",
+      "codeSnippet": "WITH r AS (SELECT *, ROW_NUMBER() OVER (...) AS rn FROM t) SELECT * FROM r WHERE rn = 1;",
+      "options": [
+        "CTEs encrypt columns",
+        "WHERE executes before SELECT window functions, so you cannot filter rn directly in the same query's WHERE",
+        "SQL bans WHERE with OVER",
+        "To force a seq scan"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Execution order mein WHERE window functions se pehle chalta hai.",
+      "explanation": "Materializing or scoping the window column in a CTE (or QUALIFY where supported) solves this."
+    },
+    {
+      "id": "quiz-sql-bank-020",
+      "topic": "SQL",
+      "subtopic": "Windows",
+      "difficulty": "medium",
+      "type": "code-output",
+      "question": "For scores [95, 95, 90], what do ROW_NUMBER(), RANK(), and DENSE_RANK() give 90?",
+      "codeSnippet": "ORDER BY score DESC",
+      "options": [
+        "3, 3, 2",
+        "2, 2, 2",
+        "3, 2, 3",
+        "3, 3, 3"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "RANK tie ke baad gap chhodta hai (1,1,3); DENSE_RANK nahi (1,1,2).",
+      "explanation": "ROW_NUMBER=3, RANK=3, DENSE_RANK=2."
+    },
+    {
+      "id": "quiz-sql-bank-021",
+      "topic": "SQL",
+      "subtopic": "Windows",
+      "difficulty": "medium",
+      "type": "code-output",
+      "question": "What does LAG(val_loss) OVER (PARTITION BY run ORDER BY epoch) return for epoch 1?",
+      "codeSnippet": "LAG(val_loss) OVER (PARTITION BY run ORDER BY epoch)",
+      "options": [
+        "0",
+        "NULL (unless a default 3rd argument is supplied)",
+        "Next epoch's loss",
+        "Error"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Pehli row se pehle koi row nahi hoti, isliye default NULL milta hai.",
+      "explanation": "Pass LAG(val_loss, 1, 0) if you want a numeric fallback."
+    },
+    {
+      "id": "quiz-sql-bank-022",
+      "topic": "SQL",
+      "subtopic": "Windows",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "What does SUM(revenue) OVER (ORDER BY day ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) compute?",
+      "codeSnippet": "SUM(rev) OVER (ORDER BY day ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)",
+      "options": [
+        "Grand total on every row",
+        "Exact row-by-row running cumulative total",
+        "Daily average",
+        "Previous day only"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Start se current row tak running sum.",
+      "explanation": "Using ROWS instead of RANGE avoids grouping tied dates together unexpectedly."
+    },
+    {
+      "id": "quiz-sql-bank-023",
+      "topic": "SQL",
+      "subtopic": "Pivot",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "How do you count passing vs failing rows in a single table scan?",
+      "codeSnippet": "SELECT SUM(CASE WHEN score >= 80 THEN 1 ELSE 0 END) AS pass_cnt FROM runs;",
+      "options": [
+        "Run two separate queries",
+        "Conditional aggregation with SUM(CASE WHEN ...) or Postgres FILTER (WHERE ...)",
+        "CROSS JOIN",
+        "DELETE failed rows"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Ek hi scan mein multiple conditional counts nikal aate hain.",
+      "explanation": "Postgres also supports clean COUNT(*) FILTER (WHERE score >= 80)."
+    },
+    {
+      "id": "quiz-sql-bank-024",
+      "topic": "SQL",
+      "subtopic": "SelfJoin",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "When is a SELF JOIN used?",
+      "codeSnippet": "SELECT e.name, m.name AS manager FROM emp e LEFT JOIN emp m ON e.mgr_id = m.id;",
+      "options": [
+        "Combining two databases",
+        "Relating rows within the same table (e.g., employee -> manager or parent -> child category)",
+        "Removing duplicates",
+        "Creating indexes"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Same table ke andar hierarchical relation jodne ke liye.",
+      "explanation": "Always alias both instances clearly (e and m)."
+    },
+    {
+      "id": "quiz-sql-bank-025",
+      "topic": "SQL",
+      "subtopic": "Grouping",
+      "difficulty": "medium",
+      "type": "bug-hunt",
+      "question": "Why does SELECT user_id, model, COUNT(*) FROM logs GROUP BY user_id; fail in PostgreSQL?",
+      "codeSnippet": "SELECT user_id, model, COUNT(*) FROM logs GROUP BY user_id;",
+      "options": [
+        "COUNT(*) needs alias",
+        "model is neither in GROUP BY nor wrapped in an aggregate function",
+        "Postgres forbids GROUP BY",
+        "Missing HAVING"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Har non-aggregated SELECT column GROUP BY mein hona chahiye.",
+      "explanation": "Strict SQL rejects ambiguous ungrouped columns."
+    },
+    {
+      "id": "quiz-sql-bank-026",
+      "topic": "SQL",
+      "subtopic": "Dates",
+      "difficulty": "medium",
+      "type": "bug-hunt",
+      "question": "Why is WHERE created_at >= '2026-01-01' AND created_at < '2027-01-01' better than YEAR(created_at) = 2026?",
+      "codeSnippet": "WHERE created_at >= '2026-01-01' AND created_at < '2027-01-01'",
+      "options": [
+        "Shorter only",
+        "Keeps created_at bare (SARGable) so a B-Tree index can be used",
+        "Works only on SQLite",
+        "Ignores timezones"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Indexed column par function lagane se index bypass ho jaata hai.",
+      "explanation": "Half-open date ranges also handle timestamps with fractional seconds cleanly."
+    },
+    {
+      "id": "quiz-sql-bank-027",
+      "topic": "SQL",
+      "subtopic": "Normalization",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "Storing 'Python, Rust, SQL' in one text cell violates which normal form?",
+      "codeSnippet": "skills = 'Python, Rust, SQL'",
+      "options": [
+        "1NF (atomic single values per cell)",
+        "2NF only",
+        "3NF only",
+        "BCNF only"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "1NF kehta hai ek cell mein ek hi atomic value ho.",
+      "explanation": "Split multi-valued attributes into a junction table."
+    },
+    {
+      "id": "quiz-sql-bank-028",
+      "topic": "SQL",
+      "subtopic": "Normalization",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "What dependency does Third Normal Form (3NF) eliminate?",
+      "codeSnippet": "order_id -> customer_id -> customer_city",
+      "options": [
+        "Primary keys",
+        "Transitive dependencies where a non-key column depends on another non-key column",
+        "Foreign keys",
+        "Indexes"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Non-key column sirf Primary Key par depend karna chahiye.",
+      "explanation": "Move customer_city into the customers table to avoid update anomalies."
+    },
+    {
+      "id": "quiz-sql-bank-029",
+      "topic": "SQL",
+      "subtopic": "Joins",
+      "difficulty": "medium",
+      "type": "bug-hunt",
+      "question": "What bug happens when joining Orders -> OrderItems and Orders -> Payments in the same query before summing?",
+      "codeSnippet": "SELECT SUM(i.price), SUM(p.amount) FROM orders o JOIN items i ... JOIN payments p ...",
+      "options": [
+        "Cartesian fan-out inflates both SUMs by multiplying matching rows",
+        "Syntax error",
+        "Drops all rows",
+        "Divides sums by 2"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "Do 1-to-many tables ek saath join karne se rows multiply ho jaati hain.",
+      "explanation": "Pre-aggregate each child table in separate CTEs before joining to orders."
+    },
+    {
+      "id": "quiz-sql-bank-030",
+      "topic": "SQL",
+      "subtopic": "Case",
+      "difficulty": "medium",
+      "type": "code-output",
+      "question": "In CASE WHEN x > 50 THEN 'A' WHEN x > 80 THEN 'S' END, what does x = 95 return?",
+      "codeSnippet": "CASE WHEN x > 50 THEN 'A' WHEN x > 80 THEN 'S' END",
+      "options": [
+        "'S'",
+        "'A' (CASE short-circuits on the first matching WHEN branch)",
+        "Both",
+        "NULL"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "CASE upar se neeche pehla TRUE branch return karke ruk jaata hai.",
+      "explanation": "Put the strictest condition (x > 80) first."
+    },
+    {
+      "id": "quiz-sql-bank-031",
+      "topic": "SQL",
+      "subtopic": "RecursiveCTE",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "What problem does WITH RECURSIVE solve cleanly in SQL?",
+      "codeSnippet": "WITH RECURSIVE tree AS (SELECT ... UNION ALL SELECT ... JOIN tree ...)",
+      "options": [
+        "Sorting floats",
+        "Traversing arbitrary-depth trees/graphs (org charts, category hierarchies, dependency graphs)",
+        "Creating JSONB",
+        "Encrypting passwords"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Unlimited depth parent-child trees query karne ke liye.",
+      "explanation": "Combines a base anchor member with a recursive step."
+    },
+    {
+      "id": "quiz-sql-bank-032",
+      "topic": "SQL",
+      "subtopic": "Strings",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "Why does LIKE '%transformer%' usually ignore a standard B-Tree index?",
+      "codeSnippet": "WHERE title LIKE '%transformer%'",
+      "options": [
+        "% is invalid",
+        "Leading wildcard prevents B-Tree prefix lookup; use Full-Text tsvector + GIN or pg_trgm",
+        "B-Trees only index ints",
+        "Case sensitivity only"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "B-Tree left-to-right prefix order par chalta hai.",
+      "explanation": "Prefix LIKE 'transformer%' can use a B-Tree; substring search needs trigram/FTS GIN."
+    },
+    {
+      "id": "quiz-sql-bank-033",
+      "topic": "SQL",
+      "subtopic": "Nulls",
+      "difficulty": "medium",
+      "type": "code-output",
+      "question": "What does NULLIF(denom, 0) prevent in total / NULLIF(denom, 0)?",
+      "codeSnippet": "SELECT total / NULLIF(denom, 0) FROM metrics;",
+      "options": [
+        "Negative numbers",
+        "Division-by-zero crashes by turning 0 into NULL cleanly",
+        "Rounding errors",
+        "Index scans"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Agar denom 0 ho toh NULLIF use NULL bana deta hai taaki query crash na ho.",
+      "explanation": "Pairs cleanly with COALESCE(..., 0) for safe ratio formulas."
+    },
+    {
+      "id": "quiz-sql-bank-034",
+      "topic": "SQL",
+      "subtopic": "Views",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "How does a Materialized View differ from a standard View in PostgreSQL?",
+      "codeSnippet": "CREATE MATERIALIZED VIEW daily_stats AS ...",
+      "options": [
+        "Identical",
+        "Materialized Views persist query results on disk for fast reads and refresh via REFRESH MATERIALIZED VIEW",
+        "Standard views store copies",
+        "Materialized views forbid indexes"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Materialized View result physically save karke rakhta hai.",
+      "explanation": "Great for expensive analytics dashboards where slight staleness is acceptable."
+    },
+    {
+      "id": "quiz-sql-bank-035",
+      "topic": "SQL",
+      "subtopic": "Indexes",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "Given composite B-Tree index (tenant_id, status, created_at), which query CANNOT use the leading key?",
+      "codeSnippet": "CREATE INDEX idx ON jobs (tenant_id, status, created_at);",
+      "options": [
+        "WHERE tenant_id = 5",
+        "WHERE tenant_id = 5 AND status = 'done'",
+        "WHERE created_at > '2026-12-01' alone",
+        "WHERE tenant_id = 5 AND status = 'done' ORDER BY created_at"
+      ],
+      "correctIndex": 2,
+      "hinglishHint": "Leftmost-Prefix Rule: pehla column tenant_id skip karne par index lead miss hota hai.",
+      "explanation": "Put equality columns first and range/sort columns last."
+    },
+    {
+      "id": "quiz-sql-bank-036",
+      "topic": "SQL",
+      "subtopic": "Indexes",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "What makes a Covering Index (INCLUDE columns) dramatically faster?",
+      "codeSnippet": "CREATE INDEX idx ON logs (user_id) INCLUDE (tokens);",
+      "options": [
+        "Skips WAL logging",
+        "Allows an Index-Only Scan without fetching rows from the main table heap",
+        "Compresses JSON to 0 bytes",
+        "Disables MVCC"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Saare requested columns index mein hi mil jaate hain, main table read bachti hai.",
+      "explanation": "Cuts random disk I/O sharply on read-heavy endpoints."
+    },
+    {
+      "id": "quiz-sql-bank-037",
+      "topic": "SQL",
+      "subtopic": "Pagination",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "Why does Keyset Pagination (WHERE id > :cursor LIMIT 20) beat OFFSET 200000?",
+      "codeSnippet": "SELECT * FROM feed WHERE id > 200000 ORDER BY id LIMIT 20;",
+      "options": [
+        "OFFSET is deprecated",
+        "OFFSET scans and discards 200,000 rows O(N); Keyset jumps via B-Tree in O(log N)",
+        "Keyset skips sorting",
+        "OFFSET locks the table"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "High OFFSET lakhs of rows padh kar phenk deta hai.",
+      "explanation": "Keyset stays constant-time even on page 10,000 and avoids duplicate drift."
+    },
+    {
+      "id": "quiz-sql-bank-038",
+      "topic": "SQL",
+      "subtopic": "Explain",
+      "difficulty": "advanced",
+      "type": "bug-hunt",
+      "question": "In EXPLAIN ANALYZE, what does rows=10 (estimated) vs actual rows=500000 signal?",
+      "codeSnippet": "Seq Scan on events (cost=0..100 rows=10) (actual rows=500000)",
+      "options": [
+        "Perfect plan",
+        "Stale table statistics causing bad planner choices — run ANALYZE or check skewed correlations",
+        "Disk full",
+        "Syntax error"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Planner ka estimate galat hone se wo bura join/scan chun leta hai.",
+      "explanation": "Outdated pg_statistic causes catastrophic Nested Loop choices."
+    },
+    {
+      "id": "quiz-sql-bank-039",
+      "topic": "SQL",
+      "subtopic": "Transactions",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "Which anomaly can occur under Read Committed but is prevented by Repeatable Read (MVCC snapshot) in Postgres?",
+      "codeSnippet": "BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ;",
+      "options": [
+        "Dirty Read",
+        "Non-Repeatable Read (re-reading the same row sees another committed transaction's edit)",
+        "Syntax error",
+        "Null pointer"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Read Committed har statement par fresh snapshot leta hai, Repeatable Read poore transaction ke liye 1 snapshot rakhta hai.",
+      "explanation": "Postgres MVCC never allows Dirty Reads even at Read Committed."
+    },
+    {
+      "id": "quiz-sql-bank-040",
+      "topic": "SQL",
+      "subtopic": "Locking",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "How does SELECT ... FOR UPDATE prevent double-spend in concurrent wallet transfers?",
+      "codeSnippet": "SELECT balance FROM wallets WHERE id = 1 FOR UPDATE;",
+      "options": [
+        "Drops other users",
+        "Acquires a row-level exclusive lock until COMMIT/ROLLBACK so concurrent updaters wait",
+        "Locks entire database",
+        "Disables ACID"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Row lock lagne se doosra transaction commit hone tak wait karta hai.",
+      "explanation": "Combine with consistent ID lock ordering to prevent deadlocks."
+    },
+    {
+      "id": "quiz-sql-bank-041",
+      "topic": "SQL",
+      "subtopic": "Locking",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "What does FOR UPDATE SKIP LOCKED enable in SQL job queues?",
+      "codeSnippet": "SELECT id FROM jobs WHERE status='queued' ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED;",
+      "options": [
+        "Skips ACID",
+        "Multiple workers pull distinct pending jobs concurrently without blocking each other",
+        "Deletes locked rows",
+        "Disables indexes"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Har worker locked row chhod kar agli free job utha leta hai.",
+      "explanation": "The gold-standard PostgreSQL pattern for lightweight distributed queues."
+    },
+    {
+      "id": "quiz-sql-bank-042",
+      "topic": "SQL",
+      "subtopic": "Deadlocks",
+      "difficulty": "advanced",
+      "type": "bug-hunt",
+      "question": "Transaction 1 locks row 1 then row 2; Transaction 2 locks row 2 then row 1. How do you prevent this deadlock?",
+      "codeSnippet": "-- Always lock in ascending PK order",
+      "options": [
+        "Disable transactions",
+        "Acquire row locks in a consistent deterministic key order (e.g., smaller ID first)",
+        "Add more RAM",
+        "Use SELECT *"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Sab transactions same ID order follow karein toh circular wait nahi banega.",
+      "explanation": "Deterministic lock ordering eliminates circular deadlock cycles."
+    },
+    {
+      "id": "quiz-sql-bank-043",
+      "topic": "SQL",
+      "subtopic": "MVCC",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "Why does PostgreSQL need VACUUM / Autovacuum?",
+      "codeSnippet": "VACUUM ANALYZE chat_messages;",
+      "options": [
+        "To delete primary keys",
+        "MVCC updates/deletes leave dead tuple versions that must be reclaimed to prevent table bloat and XID wraparound",
+        "To convert JSON to CSV",
+        "To restart Postgres"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "MVCC purane row versions chhodta hai; VACUUM space reclaim karta hai.",
+      "explanation": "Healthy autovacuum keeps indexes fast and avoids bloat."
+    },
+    {
+      "id": "quiz-sql-bank-044",
+      "topic": "SQL",
+      "subtopic": "JSONB",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "Which index accelerates PostgreSQL JSONB containment queries like metadata @> '{\"tag\":\"rag\"}'?",
+      "codeSnippet": "CREATE INDEX idx_meta ON docs USING GIN (metadata);",
+      "options": [
+        "Standard B-Tree",
+        "GIN (Generalized Inverted Index)",
+        "Hash index",
+        "No index possible"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "JSONB keys/values search karne ke liye GIN index bana hai.",
+      "explanation": "jsonb_path_ops makes @> containment GIN indexes even smaller and faster."
+    },
+    {
+      "id": "quiz-sql-bank-045",
+      "topic": "SQL",
+      "subtopic": "SupabaseRLS",
+      "difficulty": "advanced",
+      "type": "bug-hunt",
+      "question": "In Supabase, what happens if you create a public table and forget ENABLE ROW LEVEL SECURITY?",
+      "codeSnippet": "ALTER TABLE notes ENABLE ROW LEVEL SECURITY;",
+      "options": [
+        "Table is invisible",
+        "Anyone with the public anon key can read/write every row via PostgREST",
+        "Queries run 10x slower",
+        "Primary keys break"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "RLS off hone par anon key se poora table exposed rehta hai.",
+      "explanation": "Always enable RLS and write explicit auth.uid() = owner_id policies."
+    },
+    {
+      "id": "quiz-sql-bank-046",
+      "topic": "SQL",
+      "subtopic": "SupabaseRLS",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "Why index columns referenced inside RLS policies (like owner_id)?",
+      "codeSnippet": "CREATE INDEX idx_notes_owner ON notes (owner_id);",
+      "options": [
+        "RLS adds WHERE owner_id = auth.uid() to every query; without an index it forces Seq Scans",
+        "Postgres requires it to boot",
+        "Reduces JWT size",
+        "Disables Auth"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "RLS har query mein automatic WHERE filter chipka deta hai.",
+      "explanation": "Indexing policy columns keeps multi-tenant queries millisecond-fast."
+    },
+    {
+      "id": "quiz-sql-bank-047",
+      "topic": "SQL",
+      "subtopic": "pgvector",
+      "difficulty": "advanced",
+      "type": "code-output",
+      "question": "In pgvector, which operator computes Cosine Distance for normalized/unnormalized embeddings?",
+      "codeSnippet": "ORDER BY embedding <=> $1 ASC LIMIT 5",
+      "options": [
+        "<-> (L2)",
+        "<=> (Cosine Distance)",
+        "<#> (Negative Inner Product)",
+        "=="
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "<=> Cosine Distance (1 - cosine_similarity) deta hai.",
+      "explanation": "Sorting <=> ASC returns highest semantic similarity chunks first."
+    },
+    {
+      "id": "quiz-sql-bank-048",
+      "topic": "SQL",
+      "subtopic": "pgvector",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "Why choose an HNSW index over IVFFlat in pgvector for dynamic RAG apps?",
+      "codeSnippet": "CREATE INDEX ON chunks USING hnsw (embedding vector_cosine_ops);",
+      "options": [
+        "HNSW works without a pre-training step on empty/growing tables and delivers better recall/latency trade-offs",
+        "HNSW uses zero RAM",
+        "IVFFlat forbids cosine",
+        "HNSW enforces 3NF"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "HNSW empty table par bhi ban sakta hai aur high recall deta hai.",
+      "explanation": "IVFFlat needs representative rows before building centroids; HNSW builds incrementally."
+    },
+    {
+      "id": "quiz-sql-bank-049",
+      "topic": "SQL",
+      "subtopic": "pgvector",
+      "difficulty": "advanced",
+      "type": "bug-hunt",
+      "question": "What classic recall bug happens when combining WHERE category='NLP' with pgvector HNSW ORDER BY ... LIMIT 5?",
+      "codeSnippet": "SELECT * FROM chunks WHERE category='NLP' ORDER BY embedding <=> $1 LIMIT 5;",
+      "options": [
+        "Syntax error",
+        "Post-filtering after ANN search can return fewer than 5 rows if top graph neighbors belong to other categories",
+        "Cosine becomes negative",
+        "Index drops"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "HNSW top candidates mein agar rare category ke rows kam hon toh results kam pad sakte hain.",
+      "explanation": "Use pgvector iterative_scan (0.8+) or partial indexes per major category."
+    },
+    {
+      "id": "quiz-sql-bank-050",
+      "topic": "SQL",
+      "subtopic": "HybridRAG",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "How does Reciprocal Rank Fusion (RRF) combine SQL Full-Text Search (BM25/ts_rank) and pgvector?",
+      "codeSnippet": "score = 1/(k + rank_fts) + 1/(k + rank_vec)",
+      "options": [
+        "Averages raw incomparable scores",
+        "Fuses rank positions (1/(k + rank)) from lexical and vector lists without fragile score calibration",
+        "Drops keyword hits",
+        "Replaces embeddings"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Raw BM25 aur cosine scores ka scale alag hota hai; RRF ranks merge karta hai.",
+      "explanation": "RRF reliably catches exact identifiers/acronyms AND semantic paraphrases."
+    }
+  ]
+}

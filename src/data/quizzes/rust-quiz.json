@@ -1,0 +1,909 @@
+{
+  "id": "quiz-rust-bank",
+  "topic": "Rust",
+  "slug": "rust-quiz",
+  "title": "Rust & Systems Quiz Bank (Basic to Advanced)",
+  "totalQuestions": 50,
+  "questions": [
+    {
+      "id": "quiz-rust-bank-001",
+      "topic": "Rust",
+      "subtopic": "Bindings",
+      "difficulty": "basic",
+      "type": "bug-hunt",
+      "question": "What happens if you write let x = 5; x = 6; in Rust?",
+      "codeSnippet": "fn main() {\n    let x = 5;\n    x = 6;\n}",
+      "options": [
+        "Prints 6",
+        "Compile error: cannot assign twice to immutable variable x",
+        "Runtime panic",
+        "Auto-adds mut"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Rust mein bindings by default immutable hoti hain.",
+      "explanation": "You must write let mut x = 5 to allow mutation."
+    },
+    {
+      "id": "quiz-rust-bank-002",
+      "topic": "Rust",
+      "subtopic": "Shadowing",
+      "difficulty": "basic",
+      "type": "code-output",
+      "question": "What does let s = \"hi\"; let s = s.len(); println!(\"{}\", s); print?",
+      "codeSnippet": "let s = \"hi\";\nlet s = s.len();\nprintln!(\"{}\", s);",
+      "options": [
+        "hi",
+        "2",
+        "Compile error",
+        "()"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Shadowing naye type ke saath same naam reuse karne deta hai.",
+      "explanation": "Shadowing rebinds s to usize value 2."
+    },
+    {
+      "id": "quiz-rust-bank-003",
+      "topic": "Rust",
+      "subtopic": "Expressions",
+      "difficulty": "basic",
+      "type": "bug-hunt",
+      "question": "Why does fn sq(x: i32) -> i32 { x * x; } fail to compile?",
+      "codeSnippet": "fn sq(x: i32) -> i32 {\n    x * x;\n}",
+      "options": [
+        "Missing mut",
+        "Trailing ; turns x * x into a statement returning (), mismatching i32",
+        "Overflow",
+        "Needs macro"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Last expression par semicolon value drop kar deta hai.",
+      "explanation": "Remove the trailing semicolon so x * x is returned."
+    },
+    {
+      "id": "quiz-rust-bank-004",
+      "topic": "Rust",
+      "subtopic": "Ownership",
+      "difficulty": "basic",
+      "type": "bug-hunt",
+      "question": "Why does let s2 = s1; println!(\"{}\", s1); fail for String?",
+      "codeSnippet": "let s1 = String::from(\"ai\");\nlet s2 = s1;\nprintln!(\"{}\", s1);",
+      "options": [
+        "Strings cannot print",
+        "Ownership moved to s2, invalidating s1",
+        "Missing &mut",
+        "Stack overflow"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Heap String assign karne par move hota hai.",
+      "explanation": "Move semantics prevent double-free when both variables leave scope."
+    },
+    {
+      "id": "quiz-rust-bank-005",
+      "topic": "Rust",
+      "subtopic": "Copy",
+      "difficulty": "basic",
+      "type": "code-output",
+      "question": "Does let a = 10_i32; let b = a; invalidate a?",
+      "codeSnippet": "let a = 10_i32;\nlet b = a;\nprintln!(\"{} {}\", a, b);",
+      "options": [
+        "Yes",
+        "No, primitive i32 implements Copy so both stay valid",
+        "Compile error",
+        "Panics"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Stack scalars Copy trait implement karte hain.",
+      "explanation": "Small fixed-size scalars duplicate cheaply on the stack."
+    },
+    {
+      "id": "quiz-rust-bank-006",
+      "topic": "Rust",
+      "subtopic": "Borrowing",
+      "difficulty": "basic",
+      "type": "bug-hunt",
+      "question": "Why does holding r = &v[0] across v.push(3) fail the Borrow Checker?",
+      "codeSnippet": "let mut v = vec![1, 2];\nlet r = &v[0];\nv.push(3);\nprintln!(\"{}\", r);",
+      "options": [
+        "v.push may reallocate the buffer while immutable borrow r is still alive",
+        "vec! is deprecated",
+        "push returns bool",
+        "Missing drop"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "Reallocation par purana pointer r dangling ho sakta hai.",
+      "explanation": "Aliasing XOR mutability blocks mutating v while r is live."
+    },
+    {
+      "id": "quiz-rust-bank-007",
+      "topic": "Rust",
+      "subtopic": "Slices",
+      "difficulty": "basic",
+      "type": "code-output",
+      "question": "What elements are in &[10, 20, 30, 40][1..3]?",
+      "codeSnippet": "let s = &[10, 20, 30, 40][1..3];",
+      "options": [
+        "[10, 20, 30]",
+        "[20, 30]",
+        "[20, 30, 40]",
+        "[1, 2]"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Range 1..3 mein 3 exclusive hota hai.",
+      "explanation": "Half-open range 1..3 selects indices 1 and 2."
+    },
+    {
+      "id": "quiz-rust-bank-008",
+      "topic": "Rust",
+      "subtopic": "Cargo",
+      "difficulty": "basic",
+      "type": "architecture",
+      "question": "Which Cargo command checks compile/borrow errors fastest without linking a binary?",
+      "codeSnippet": "cargo check",
+      "options": [
+        "cargo publish",
+        "cargo check",
+        "cargo clean",
+        "cargo doc"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Codegen skip karke fast error check karta hai.",
+      "explanation": "cargo check validates types and borrows without full binary emission."
+    },
+    {
+      "id": "quiz-rust-bank-009",
+      "topic": "Rust",
+      "subtopic": "Tuples",
+      "difficulty": "basic",
+      "type": "code-output",
+      "question": "How do you access the second item of let t = (1, 'a', true);?",
+      "codeSnippet": "let t = (1, 'a', true);",
+      "options": [
+        "t[1]",
+        "t.1",
+        "t.second()",
+        "get(t, 1)"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Tuple elements dot-index se milte hain.",
+      "explanation": "Rust accesses tuple fields via t.0, t.1, t.2."
+    },
+    {
+      "id": "quiz-rust-bank-010",
+      "topic": "Rust",
+      "subtopic": "IfExpr",
+      "difficulty": "basic",
+      "type": "code-output",
+      "question": "What is bound to label in let label = if true { 1 } else { 0 };?",
+      "codeSnippet": "let label = if true { 1 } else { 0 };",
+      "options": [
+        "1",
+        "true",
+        "Compile error",
+        "()"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "Rust mein if/else ek value-returning expression hai.",
+      "explanation": "Both branches evaluate to i32, binding 1 to label."
+    },
+    {
+      "id": "quiz-rust-bank-011",
+      "topic": "Rust",
+      "subtopic": "Arrays",
+      "difficulty": "basic",
+      "type": "code-output",
+      "question": "What does [0_u8; 4] construct?",
+      "codeSnippet": "let buf = [0_u8; 4];",
+      "options": [
+        "A Vec of 4 zeros",
+        "A fixed-size stack array [0, 0, 0, 0]",
+        "A slice",
+        "A String"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "[value; count] fixed stack array banata hai.",
+      "explanation": "Allocates 4 zero bytes directly on the stack."
+    },
+    {
+      "id": "quiz-rust-bank-012",
+      "topic": "Rust",
+      "subtopic": "Strings",
+      "difficulty": "basic",
+      "type": "architecture",
+      "question": "Why does Rust forbid indexing a String like s[0]?",
+      "codeSnippet": "let s = String::from(\"hello\");",
+      "options": [
+        "Strings are private",
+        "UTF-8 characters have variable byte lengths, so O(1) char indexing is ambiguous",
+        "Strings are immutable",
+        "Requires unsafe"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "UTF-8 multi-byte chars ke karan direct byte index safe nahi hota.",
+      "explanation": "Use .chars() or .bytes() explicitly instead."
+    },
+    {
+      "id": "quiz-rust-bank-013",
+      "topic": "Rust",
+      "subtopic": "Loops",
+      "difficulty": "basic",
+      "type": "code-output",
+      "question": "What does let v = loop { break 42; }; evaluate to?",
+      "codeSnippet": "let v = loop { break 42; };",
+      "options": [
+        "()",
+        "42",
+        "Compile error",
+        "0"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "break ke aage value dene se loop wahi return karta hai.",
+      "explanation": "loop is an expression whose value can be returned via break value."
+    },
+    {
+      "id": "quiz-rust-bank-014",
+      "topic": "Rust",
+      "subtopic": "Shadowing",
+      "difficulty": "basic",
+      "type": "architecture",
+      "question": "Key difference between shadowing (let x = ...) and mut?",
+      "codeSnippet": "let x = \"128\";\nlet x: usize = x.parse().unwrap();",
+      "options": [
+        "Shadowing allows changing the variable's type; mut cannot",
+        "mut frees RAM faster",
+        "Shadowing requires Heap",
+        "No difference"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "Same variable ka type badalna ho toh shadowing use karo.",
+      "explanation": "Shadowing binds a fresh variable that can hold a different type."
+    },
+    {
+      "id": "quiz-rust-bank-015",
+      "topic": "Rust",
+      "subtopic": "Functions",
+      "difficulty": "basic",
+      "type": "architecture",
+      "question": "What does the never return type -> ! represent?",
+      "codeSnippet": "fn fail() -> ! { panic!(\"boom\") }",
+      "options": [
+        "Floats",
+        "A diverging function that never returns normally",
+        "Option::None",
+        "Raw pointer"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Jo function panic ya infinite loop kare aur return na kare.",
+      "explanation": "! coerces cleanly into any expected type inside match/if branches."
+    },
+    {
+      "id": "quiz-rust-bank-016",
+      "topic": "Rust",
+      "subtopic": "Option",
+      "difficulty": "medium",
+      "type": "code-output",
+      "question": "What does Some(10).map(|x| x * 2).unwrap_or(0) evaluate to?",
+      "codeSnippet": "let r = Some(10).map(|x| x * 2).unwrap_or(0);",
+      "options": [
+        "10",
+        "20",
+        "0",
+        "None"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "map Some(10) ko Some(20) bana deta hai.",
+      "explanation": "Transforms inner value to 20, then unwrap_or extracts 20."
+    },
+    {
+      "id": "quiz-rust-bank-017",
+      "topic": "Rust",
+      "subtopic": "Result",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "What does the ? operator do on a Result<T, E> expression?",
+      "codeSnippet": "let val = parse_num(s)?;",
+      "options": [
+        "Panics on Err",
+        "Returns Err(e.into()) early from the function, or unwraps Ok(val)",
+        "Ignores Err",
+        "Retries 3 times"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Clean error propagation + automatic From conversion.",
+      "explanation": "Propagates errors upward without verbose match boilerplate."
+    },
+    {
+      "id": "quiz-rust-bank-018",
+      "topic": "Rust",
+      "subtopic": "Enums",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "Why are Rust enums well-suited for AI Agent tool actions?",
+      "codeSnippet": "enum Tool { Search(String), Calc(f64, f64) }",
+      "options": [
+        "Each variant carries typed payloads and match enforces exhaustive handling",
+        "Bypasses borrowing",
+        "Auto-runs SQL",
+        "Eliminates heap"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "Invalid states compile time par hi block ho jaate hain.",
+      "explanation": "Algebraic data types guarantee every tool case is handled explicitly."
+    },
+    {
+      "id": "quiz-rust-bank-019",
+      "topic": "Rust",
+      "subtopic": "Iterators",
+      "difficulty": "medium",
+      "type": "code-output",
+      "question": "What is vec![1, 2, 3, 4].iter().filter(|&&x| x % 2 == 0).count()?",
+      "codeSnippet": "let c = vec![1, 2, 3, 4].iter().filter(|&&x| x % 2 == 0).count();",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Sirf 2 aur 4 even hain.",
+      "explanation": "Filters to [2, 4], giving count 2."
+    },
+    {
+      "id": "quiz-rust-bank-020",
+      "topic": "Rust",
+      "subtopic": "Iterators",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "What does it mean that Rust iterator adapters like .map() are lazy?",
+      "codeSnippet": "let it = (0..1_000_000).map(|x| x + 1);",
+      "options": [
+        "No work runs until a consumer (collect, sum, for) pulls items",
+        "Cached on disk",
+        "Requires async",
+        "Panics on large ranges"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "Consumer call hone tak kuch allocate ya loop nahi hota.",
+      "explanation": "Laziness lets LLVM fuse pipelines into one zero-allocation loop."
+    },
+    {
+      "id": "quiz-rust-bank-021",
+      "topic": "Rust",
+      "subtopic": "HashMap",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "What does map.entry(k).or_insert(0) return?",
+      "codeSnippet": "*map.entry(k).or_insert(0) += 1;",
+      "options": [
+        "Immutable copy",
+        "Mutable reference &mut V to existing or newly inserted entry",
+        "Option<V>",
+        "Bool"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Single lookup mein in-place increment ke liye &mut V milta hai.",
+      "explanation": "Avoids hashing the same key twice for lookup-and-update."
+    },
+    {
+      "id": "quiz-rust-bank-022",
+      "topic": "Rust",
+      "subtopic": "Traits",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "What does #[derive(Debug, Clone, PartialEq)] do?",
+      "codeSnippet": "#[derive(Debug, Clone, PartialEq)]\nstruct Vec3 { x: f32, y: f32, z: f32 }",
+      "options": [
+        "Adds SQL migrations",
+        "Generates standard trait implementations at compile time",
+        "Enables CUDA",
+        "Disables borrow check"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Compiler standard boilerplate traits khud likh deta hai.",
+      "explanation": "Derive procedural macros synthesize idiomatic trait impls automatically."
+    },
+    {
+      "id": "quiz-rust-bank-023",
+      "topic": "Rust",
+      "subtopic": "Generics",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "What is monomorphization in Rust?",
+      "codeSnippet": "fn id<T>(x: T) -> T { x }",
+      "options": [
+        "Runtime reflection",
+        "Compiler emits specialized native code per concrete type T (zero dispatch cost)",
+        "Dynamic boxing",
+        "GC"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Har concrete type ke liye dedicated fast machine code banta hai.",
+      "explanation": "Gives C++-template-like speed with checked trait bounds."
+    },
+    {
+      "id": "quiz-rust-bank-024",
+      "topic": "Rust",
+      "subtopic": "TraitObjects",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "When should you choose Box<dyn Tool> over generic <T: Tool>?",
+      "codeSnippet": "let tools: Vec<Box<dyn Tool>> = vec![];",
+      "options": [
+        "When storing heterogeneous concrete types in one collection resolved at runtime",
+        "Never",
+        "Only for ints",
+        "To skip Heap"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "Alag-alag concrete structs ek hi Vec mein rakhne ke liye dynamic dispatch chahiye.",
+      "explanation": "Trait objects trade a vtable pointer for runtime polymorphism."
+    },
+    {
+      "id": "quiz-rust-bank-025",
+      "topic": "Rust",
+      "subtopic": "Lifetimes",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "What does fn longest<'a>(x: &'a str, y: &'a str) -> &'a str guarantee?",
+      "codeSnippet": "fn longest<'a>(x: &'a str, y: &'a str) -> &'a str",
+      "options": [
+        "Makes strings 'static",
+        "Returned slice cannot outlive the shorter of x and y",
+        "Clones both",
+        "Allocates on Heap"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Lifetimes scope extend nahi karte, sirf borrow relation prove karte hain.",
+      "explanation": "Prevents returning a dangling reference after either input drops."
+    },
+    {
+      "id": "quiz-rust-bank-026",
+      "topic": "Rust",
+      "subtopic": "Slices",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "Why accept &str instead of &String in function parameters?",
+      "codeSnippet": "fn parse(s: &str) -> usize { s.len() }",
+      "options": [
+        "&str accepts literals, slices, and &String via deref coercion with no double indirection",
+        "&String cannot borrow",
+        "&str is mutable",
+        "Faster push_str"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "&str har string source ke saath cleanly kaam karta hai.",
+      "explanation": "Idiomatic Rust APIs borrow slice types (&str, &[T])."
+    },
+    {
+      "id": "quiz-rust-bank-027",
+      "topic": "Rust",
+      "subtopic": "NLL",
+      "difficulty": "medium",
+      "type": "code-output",
+      "question": "Why does modern Rust allow s.push_str after println!(\"{}\", r) in the same block?",
+      "codeSnippet": "let mut s = String::from(\"hi\");\nlet r = &s;\nprintln!(\"{}\", r);\ns.push_str(\"!\");",
+      "options": [
+        "Borrows are unchecked",
+        "Non-Lexical Lifetimes (NLL) end borrow r at its last actual use",
+        "Strings are Copy",
+        "Unsafe default"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "NLL mein borrow block ke end par nahi, last use par khatam hota hai.",
+      "explanation": "Since r is never used after println!, s is free to be mutably borrowed."
+    },
+    {
+      "id": "quiz-rust-bank-028",
+      "topic": "Rust",
+      "subtopic": "Drop",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "How does RAII via the Drop trait work in Rust?",
+      "codeSnippet": "struct Guard; impl Drop for Guard { ... }",
+      "options": [
+        "Manual free() calls",
+        "Resources (files, sockets, locks) release deterministically when owners leave scope",
+        "Async polling",
+        "JSON schema"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Scope se bahar nikalte hi Drop automatically cleanup karta hai.",
+      "explanation": "Deterministic destruction eliminates resource leaks without GC."
+    },
+    {
+      "id": "quiz-rust-bank-029",
+      "topic": "Rust",
+      "subtopic": "Errors",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "Why pair thiserror for libraries with anyhow for binaries/apps?",
+      "codeSnippet": "use thiserror::Error;",
+      "options": [
+        "Libraries expose matchable typed error enums; apps prefer ergonomic context chains",
+        "No difference",
+        "anyhow is Windows-only",
+        "thiserror disables ?"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "Library callers ko typed variants chahiye; apps ko rich error logs.",
+      "explanation": "Matches consumer needs at library vs application boundaries."
+    },
+    {
+      "id": "quiz-rust-bank-030",
+      "topic": "Rust",
+      "subtopic": "Arithmetic",
+      "difficulty": "medium",
+      "type": "bug-hunt",
+      "question": "What does u8::MAX.checked_add(1) return?",
+      "codeSnippet": "let x = u8::MAX.checked_add(1);",
+      "options": [
+        "None (safely signaling overflow instead of wrapping/panicking)",
+        "Some(0)",
+        "Compile error",
+        "Some(256)"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "Checked math overflow ko Option::None mein badal deta hai.",
+      "explanation": "Explicit checked/saturating/wrapping methods make overflow handling unmistakable."
+    },
+    {
+      "id": "quiz-rust-bank-031",
+      "topic": "Rust",
+      "subtopic": "Iterators",
+      "difficulty": "medium",
+      "type": "code-output",
+      "question": "What is (0..5).sum::<i32>()?",
+      "codeSnippet": "let s: i32 = (0..5).sum();",
+      "options": [
+        "15",
+        "10",
+        "5",
+        "20"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "0 + 1 + 2 + 3 + 4 = 10.",
+      "explanation": "Exclusive range 0..5 sums to 10."
+    },
+    {
+      "id": "quiz-rust-bank-032",
+      "topic": "Rust",
+      "subtopic": "Cloning",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "When is .clone() idiomatic in production Rust?",
+      "codeSnippet": "let shared = Arc::clone(&state);",
+      "options": [
+        "Never",
+        "For cheap Arc refcount bumps, crossing thread/async boundaries, or non-hot paths",
+        "Inside every inner loop",
+        "Blindly fixing every error"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Arc::clone sirf atomic counter badhata hai, data copy nahi.",
+      "explanation": "Profile hot paths before eliminating cheap or boundary clones."
+    },
+    {
+      "id": "quiz-rust-bank-033",
+      "topic": "Rust",
+      "subtopic": "Testing",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "What are Rust doc-tests?",
+      "codeSnippet": "/// ```\n/// assert_eq!(2 + 2, 4);\n/// ```",
+      "options": [
+        "PDF exports",
+        "Code snippets inside /// doc comments automatically compiled and tested by cargo test",
+        "SQL queries",
+        "Lint rules"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Docs ke code examples bhi cargo test mein verify hote hain.",
+      "explanation": "Guarantees documentation examples never rot."
+    },
+    {
+      "id": "quiz-rust-bank-034",
+      "topic": "Rust",
+      "subtopic": "Macros",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "Why are Rust declarative macros (vec!, println!) powerful compared to C macros?",
+      "codeSnippet": "let v = vec![1, 2, 3];",
+      "options": [
+        "They run at runtime",
+        "They operate on parsed token trees at compile time with hygiene against variable capture",
+        "They skip types",
+        "They need Python"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Hygienic AST/token expansion prevents accidental name collisions.",
+      "explanation": "Compile-time expansion keeps type safety intact."
+    },
+    {
+      "id": "quiz-rust-bank-035",
+      "topic": "Rust",
+      "subtopic": "Visibility",
+      "difficulty": "medium",
+      "type": "architecture",
+      "question": "What does pub(crate) mean on a function?",
+      "codeSnippet": "pub(crate) fn helper() {}",
+      "options": [
+        "Public to external crates",
+        "Visible anywhere inside the current crate, private to external consumers",
+        "Private to one fn",
+        "Unsafe"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Sirf apne crate ke andar accessible, bahar se hidden.",
+      "explanation": "Keeps internal helpers accessible across modules without committing to public API."
+    },
+    {
+      "id": "quiz-rust-bank-036",
+      "topic": "Rust",
+      "subtopic": "SmartPointers",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "Why use Arc<Mutex<T>> instead of Rc<RefCell<T>> across OS threads?",
+      "codeSnippet": "let state = Arc::new(Mutex::new(data));",
+      "options": [
+        "Rc/RefCell are !Send/!Sync; Arc uses atomic refcounts and Mutex enforces thread-safe locks",
+        "Arc is slower on single thread so never use",
+        "Mutex skips locking",
+        "Identical"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "Cross-thread safety ke liye atomic Arc + Mutex zaroori hai.",
+      "explanation": "Send/Sync traits catch non-thread-safe Rc/RefCell sharing at compile time."
+    },
+    {
+      "id": "quiz-rust-bank-037",
+      "topic": "Rust",
+      "subtopic": "RefCell",
+      "difficulty": "advanced",
+      "type": "bug-hunt",
+      "question": "What happens if two RefCell::borrow_mut() guards are live simultaneously?",
+      "codeSnippet": "let mut b1 = cell.borrow_mut();\nlet mut b2 = cell.borrow_mut();",
+      "options": [
+        "Compile error",
+        "Runtime panic due to interior-mutability borrow violation",
+        "Silent overwrite",
+        "Deadlock"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "RefCell borrow rules compile time se runtime par check karta hai.",
+      "explanation": "Violating exclusive mutability in RefCell panics immediately."
+    },
+    {
+      "id": "quiz-rust-bank-038",
+      "topic": "Rust",
+      "subtopic": "SendSync",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "What does implementing Sync for T guarantee?",
+      "codeSnippet": "// T: Sync",
+      "options": [
+        "T can move across threads",
+        "&T can be safely shared across multiple threads concurrently",
+        "T is zero-sized",
+        "T is Copy"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Shared reference &T multi-thread safe hai.",
+      "explanation": "By definition, T is Sync if and only if &T is Send."
+    },
+    {
+      "id": "quiz-rust-bank-039",
+      "topic": "Rust",
+      "subtopic": "Async",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "Why avoid std::thread::sleep inside a Tokio async task?",
+      "codeSnippet": "tokio::time::sleep(Duration::from_secs(1)).await;",
+      "options": [
+        "Does not compile",
+        "Blocks the OS worker thread and starves other async tasks on that executor",
+        "Leaks sockets",
+        "Clears RAM"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Worker thread block hone se baaki concurrent tasks ruk jaate hain.",
+      "explanation": "Use non-blocking tokio::time::sleep or spawn_blocking for blocking calls."
+    },
+    {
+      "id": "quiz-rust-bank-040",
+      "topic": "Rust",
+      "subtopic": "Pin",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "Why does std::pin::Pin exist in Rust's Future trait?",
+      "codeSnippet": "use std::pin::Pin;",
+      "options": [
+        "Locks CPU clock",
+        "Prevents moving self-referential async state machines in memory once polled",
+        "Compresses JSON",
+        "Enables SIMD"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Self-referential futures move hone par internal pointers invalid ho jaate hain.",
+      "explanation": "Pinning guarantees stable memory addresses for polled futures."
+    },
+    {
+      "id": "quiz-rust-bank-041",
+      "topic": "Rust",
+      "subtopic": "Serde",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "What does #[serde(deny_unknown_fields)] enforce on API structs?",
+      "codeSnippet": "#[derive(Deserialize)]\n#[serde(deny_unknown_fields)]",
+      "options": [
+        "Faster floats",
+        "Fails deserialization immediately if unexpected/typo JSON keys arrive",
+        "Encrypts TLS",
+        "Caches tokens"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Strict API contract — koi extra ya typo key allow nahi.",
+      "explanation": "Catches client schema typos early at the gateway boundary."
+    },
+    {
+      "id": "quiz-rust-bank-042",
+      "topic": "Rust",
+      "subtopic": "Cow",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "When does Cow<'a, str> shine in RAG/text preprocessing?",
+      "codeSnippet": "use std::borrow::Cow;",
+      "options": [
+        "When most inputs stay borrowed zero-copy and only rare inputs need owned mutation",
+        "For GPU matmul",
+        "For int sorting",
+        "For SQL joins"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "Copy-on-Write: jab edit zaroori ho tabhi Heap allocate karo.",
+      "explanation": "Avoids allocating fresh Strings on clean passthrough text."
+    },
+    {
+      "id": "quiz-rust-bank-043",
+      "topic": "Rust",
+      "subtopic": "Unsafe",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "What does an unsafe { ... } block actually change?",
+      "codeSnippet": "unsafe { /* FFI or raw ptr */ }",
+      "options": [
+        "Disables the Borrow Checker entirely",
+        "Unlocks 5 superpowers (raw ptr deref, unsafe fn, mutable statics, unsafe trait, union field) while keeping borrow checks active",
+        "Disables types",
+        "Enables GC"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "unsafe borrow checker band nahi karta, sirf manual-invariant ops allow karta hai.",
+      "explanation": "Safe Rust rules still apply inside unsafe except for those 5 explicit actions."
+    },
+    {
+      "id": "quiz-rust-bank-044",
+      "topic": "Rust",
+      "subtopic": "SIMD",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "How does chunks_exact(4) help optimize dot-product loops in Rust?",
+      "codeSnippet": "for (x, y) in a.chunks_exact(4).zip(b.chunks_exact(4)) { ... }",
+      "options": [
+        "Eliminates per-element bounds checks on fixed chunks so LLVM auto-vectorizes cleanly",
+        "Runs on GPU",
+        "Converts UTF-16",
+        "Sorts in place"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "Fixed 4-lane chunks par LLVM bounds check hata kar SIMD instructions bana deta hai.",
+      "explanation": "Predictable chunk lengths unlock clean autovectorization."
+    },
+    {
+      "id": "quiz-rust-bank-045",
+      "topic": "Rust",
+      "subtopic": "PyO3",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "How do PyO3 + maturin accelerate Python AI tooling (Tokenizers, Polars, Pydantic v2)?",
+      "codeSnippet": "#[pyfunction]\nfn tokenize_fast(text: &str) -> Vec<u32>",
+      "options": [
+        "Rewrites Python bytecode",
+        "Compiles hot CPU loops to native Rust extensions with optional GIL release",
+        "Replaces PyTorch",
+        "Removes imports"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Easy Python API + turbo native Rust engine underneath.",
+      "explanation": "Eliminates Python interpreter loop overhead on CPU-bound pipelines."
+    },
+    {
+      "id": "quiz-rust-bank-046",
+      "topic": "Rust",
+      "subtopic": "Candle",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "Why use Hugging Face Candle for Rust ML inference?",
+      "codeSnippet": "// candle_core::Tensor",
+      "options": [
+        "Needs Conda + Python",
+        "Compact native Rust ML runtime ideal for serverless, CLI, and edge deployments without Python bloat",
+        "1-bit only",
+        "No GPU"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Bina heavy Python runtime ke fast native ML binaries.",
+      "explanation": "Cuts container size and cold-start latency drastically."
+    },
+    {
+      "id": "quiz-rust-bank-047",
+      "topic": "Rust",
+      "subtopic": "WASM",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "Why batch data across JS <-> WASM boundaries in Vite/React apps?",
+      "codeSnippet": "rank_chunks_batch(query, flat_docs)",
+      "options": [
+        "WASM forbids numbers",
+        "Per-call marshalling overhead adds up; coarse-grained typed-array batches maximize throughput",
+        "WASM cannot read arrays",
+        "Browser blocks loops"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Hazaaron tiny calls ke bajay ek bada typed-array batch pass karo.",
+      "explanation": "Amortizes JS/WASM boundary crossing cost over bulk work."
+    },
+    {
+      "id": "quiz-rust-bank-048",
+      "topic": "Rust",
+      "subtopic": "LTO",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "What does lto = true in Cargo.toml [profile.release] achieve?",
+      "codeSnippet": "[profile.release]\nlto = true\ncodegen-units = 1",
+      "options": [
+        "Faster compile time",
+        "Cross-crate inlining and dead-code elimination for faster, smaller release binaries",
+        "Disables panics",
+        "Dynamic typing"
+      ],
+      "correctIndex": 1,
+      "hinglishHint": "Link-time par poore crate graph ko optimize karta hai.",
+      "explanation": "Improves runtime speed and shrinks WASM/native binary size."
+    },
+    {
+      "id": "quiz-rust-bank-049",
+      "topic": "Rust",
+      "subtopic": "Benchmarking",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "Why must AI/vector benchmarks run with cargo run --release?",
+      "codeSnippet": "cargo run --release",
+      "options": [
+        "Debug builds disable optimizations and add overflow/bounds overhead (10x-50x slower)",
+        "Release skips code",
+        "Debug prints nothing",
+        "Release uses Python"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "Debug build mein LLVM optimizations off hoti hain.",
+      "explanation": "Only release profiles reflect real Rust performance."
+    },
+    {
+      "id": "quiz-rust-bank-050",
+      "topic": "Rust",
+      "subtopic": "Mmap",
+      "difficulty": "advanced",
+      "type": "architecture",
+      "question": "Why memory-map (mmap) large read-only model weight or vector files?",
+      "codeSnippet": "// OS maps file pages lazily on demand",
+      "options": [
+        "Instant startup and OS page-cache sharing without eagerly copying full files into RAM",
+        "Zero disk usage",
+        "Auto-trains weights",
+        "Replaces TCP"
+      ],
+      "correctIndex": 0,
+      "hinglishHint": "OS sirf zaroorat wale pages RAM mein laata hai.",
+      "explanation": "Powers instant-load local LLM runtimes like llama.cpp and Rust vector engines."
+    }
+  ]
+}
